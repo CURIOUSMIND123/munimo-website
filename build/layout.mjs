@@ -79,6 +79,7 @@ function header(path) {
     </a>
     <nav class="nav" aria-label="Main">${NAV.map(link).join('')}</nav>
     <div class="hd-cta">
+      <a class="btn btn-ghost" href="https://live.munimo.online/" rel="noopener">Live demo</a>
       <a class="btn btn-ghost" href="/software.html">Try the software</a>
       <a class="btn btn-em" href="/contact.html">Get a quote</a>
       <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
@@ -87,6 +88,7 @@ function header(path) {
 </header>
 <div class="mnav" id="mnav">
   ${NAV.map(link).join('\n  ')}
+  <a href="https://live.munimo.online/" rel="noopener">Live demo</a>
   <a href="/contact.html">Contact</a>
   <a class="btn btn-em" href="/contact.html">Get a quote</a>
 </div>`;
