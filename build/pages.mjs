@@ -39,7 +39,7 @@ const faq = (list) => `<div class="rv">${list.map(([q, a]) => `<details><summary
 
 /* ═══ HOME ═════════════════════════════════════════════════════════════ */
 const home = {
-  meta: { path: 'index.html', title: 'Munimo — Face and GPS attendance for railway and construction contractors',
+  meta: { path: 'index.html', title: 'Munimo — Face & GPS attendance for railway contractors',
     desc: 'Proof of every duty: face, GPS and time from the worker’s phone, payroll from proven duty. Live on Indian Railways contracts. Works offline, in four languages.', schema: [WF_APP, KH_APP, CP_APP, faqLd(HOME_FAQ)] },
   body: `
 <section class="hero"><div class="wrap hero-grid">
@@ -121,8 +121,8 @@ ${cta()}`,
 
 /* ═══ WORKFORCE ════════════════════════════════════════════════════════ */
 const wf = {
-  meta: { path: 'workforce.html', title: 'Munimo Workforce — face & GPS duty proof and payroll for field crews',
-    desc: 'Attendance for train, station, site and track crews: on-phone face check with blink and photo detection, GPS at the right place, offline, four languages. Payroll, EPF/ESI and bank file from proven duty.', schema: [WF_APP, faqLd(WF_FAQ)] },
+  meta: { path: 'workforce.html', title: 'Munimo Workforce — face & GPS attendance and payroll',
+    desc: 'Attendance for train, station, site and track crews: face check, GPS at the right place, works offline. Payroll, EPF/ESI and bank file from proven duty.', schema: [WF_APP, faqLd(WF_FAQ)] },
   body: `
 <section class="hero center"><div class="wrap">
   <span class="eyebrow">Munimo Workforce</span>
@@ -207,7 +207,7 @@ ${cta('Close every day <em>to the rupee.</em>')}`,
 
 /* ═══ CONSTRUCTPRO ═════════════════════════════════════════════════════ */
 const erp = {
-  meta: { path: 'full-erp.html', title: 'Munimo ConstructPro — ERP for contractors: RA bills, GST, TDS, site P&L',
+  meta: { path: 'full-erp.html', title: 'Munimo ConstructPro — contractor ERP: RA bills, GST, TDS',
     desc: 'Running-account bills, retention, GST returns, TDS 194C, purchases, stock, subcontractors and site-wise P&L in one system built for Indian contractors.', schema: [CP_APP] },
   body: `
 <section class="hero center"><div class="wrap">

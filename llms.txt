@@ -33,10 +33,10 @@ Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · J
 - Full pricing: https://munimo.online/pricing.html
 
 ## Guides (one question each)
-- [How railway OBHS & bedroll contractors prove staff attendance](https://munimo.online/railway-obhs-attendance.html): How on-board housekeeping (OBHS), bedroll and on-train cleaning contractors can prove every attendant’s duty from boarding to destination — with face, GPS and the train’s own timetable — and pay by the days the train ran.
-- [How to stop proxy attendance (buddy punching) for field workers](https://munimo.online/stop-proxy-attendance.html): Practical ways to stop proxy attendance and buddy punching for field and site workers in India: face check with liveness, GPS fences, random re-checks, device binding — and what each one does and does not stop.
-- [Construction site attendance app for labour in India: what to look for](https://munimo.online/construction-site-attendance.html): How to take attendance of construction labour across sites in India: face and GPS, kiosk mode on one supervisor phone, site fences, night shifts, re-checks — and how it flows into wages.
-- [How to run payroll for contract labour from attendance (EPF, ESI, bank file)](https://munimo.online/contract-labour-payroll.html): How contractors can turn field attendance into payroll for daily-wage and salaried contract labour in India: paid days, half and short days, EPF and ESI, deductions, salary slips and the bank payout file.
+- [OBHS & bedroll staff attendance: how to prove it](https://munimo.online/railway-obhs-attendance.html): How OBHS, bedroll and on-train cleaning contractors prove each attendant’s duty from boarding to destination with face, GPS and the timetable.
+- [How to stop proxy attendance of field workers](https://munimo.online/stop-proxy-attendance.html): Ways to stop proxy attendance for field and site workers in India: face check with liveness, GPS fences, random re-checks — and what each stops.
+- [Construction site attendance app for labour](https://munimo.online/construction-site-attendance.html): Attendance for construction labour across sites: face and GPS, one supervisor phone as a kiosk, site fences, night shifts — and how it flows into wages.
+- [Contract labour payroll from attendance](https://munimo.online/contract-labour-payroll.html): Turn field attendance into payroll for contract labour in India: paid days, half days, EPF and ESI, deductions, salary slips and the bank file.
 
 ## Pages
 - [Home](https://munimo.online/)

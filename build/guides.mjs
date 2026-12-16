@@ -42,8 +42,8 @@ const rel = (p) => ALL.filter(([h]) => h !== p);
 export const GUIDES = [
   guide({
     path: 'railway-obhs-attendance.html',
-    title: 'How railway OBHS & bedroll contractors prove staff attendance — Munimo',
-    desc: 'How on-board housekeeping (OBHS), bedroll and on-train cleaning contractors can prove every attendant’s duty from boarding to destination — with face, GPS and the train’s own timetable — and pay by the days the train ran.',
+    title: 'OBHS & bedroll staff attendance: how to prove it — Munimo',
+    desc: 'How OBHS, bedroll and on-train cleaning contractors prove each attendant’s duty from boarding to destination with face, GPS and the timetable.',
     q: 'How do railway OBHS and bedroll contractors prove their staff’s attendance?',
     answer: 'Record each attendant’s duty on a phone at the two moments that matter: <b>boarding</b> (his face plus GPS at the boarding station) and <b>arrival</b> (his face plus GPS at the destination). Check both positions against the train’s own route and timetable, store everything offline because there is no signal on a moving train, and pay by the calendar days the train actually ran. A hand-signed register proves none of this; a phone record does.',
     sections: [
@@ -68,8 +68,8 @@ export const GUIDES = [
 
   guide({
     path: 'stop-proxy-attendance.html',
-    title: 'How to stop proxy attendance (buddy punching) for field workers — Munimo',
-    desc: 'Practical ways to stop proxy attendance and buddy punching for field and site workers in India: face check with liveness, GPS fences, random re-checks, device binding — and what each one does and does not stop.',
+    title: 'How to stop proxy attendance of field workers — Munimo',
+    desc: 'Ways to stop proxy attendance for field and site workers in India: face check with liveness, GPS fences, random re-checks — and what each stops.',
     q: 'How do you stop proxy attendance for field and site workers?',
     answer: 'Combine three checks no one person can fake for another: a <b>face check with a blink</b> (liveness) so a photo will not pass, <b>GPS inside the site or station fence</b> so the mark is made where the work is, and <b>random re-checks during the shift</b> so a man who marked in and left is caught. Add detection of screens and photos held up to the camera, and send every caught attempt to the office with the picture.',
     sections: [
@@ -99,8 +99,8 @@ export const GUIDES = [
 
   guide({
     path: 'construction-site-attendance.html',
-    title: 'Construction site attendance app for labour in India: what to look for — Munimo',
-    desc: 'How to take attendance of construction labour across sites in India: face and GPS, kiosk mode on one supervisor phone, site fences, night shifts, re-checks — and how it flows into wages.',
+    title: 'Construction site attendance app for labour — Munimo',
+    desc: 'Attendance for construction labour across sites: face and GPS, one supervisor phone as a kiosk, site fences, night shifts — and how it flows into wages.',
     q: 'What is the best way to take attendance of construction site labour?',
     answer: 'Use one supervisor phone as a <b>face-scan kiosk</b> at the site gate — each man is marked in and out by his face, with the phone’s GPS inside the <b>site fence</b>. Run one or two <b>random re-checks</b> during the shift, handle night shifts as their own day, and let the day’s attendance flow straight into wages. Labour does not need smartphones, and no register is filled in afterwards.',
     sections: [
@@ -128,8 +128,8 @@ export const GUIDES = [
 
   guide({
     path: 'contract-labour-payroll.html',
-    title: 'How to run payroll for contract labour from attendance (EPF, ESI, bank file) — Munimo',
-    desc: 'How contractors can turn field attendance into payroll for daily-wage and salaried contract labour in India: paid days, half and short days, EPF and ESI, deductions, salary slips and the bank payout file.',
+    title: 'Contract labour payroll from attendance — Munimo',
+    desc: 'Turn field attendance into payroll for contract labour in India: paid days, half days, EPF and ESI, deductions, salary slips and the bank file.',
     q: 'How do contractors run payroll for contract labour from attendance?',
     answer: 'Pay only from <b>approved, proven duty</b>: count paid days per man (full, half and short days by your own rules), price them at his rate — per day, per month or per hour — take off <b>EPF, ESI</b> and recorded deductions, then produce a <b>salary slip</b> for each man and a <b>bank payout file</b> for the transfer. A day absent costs a daily-wage man his wage once; it must never also be deducted.',
     sections: [
