@@ -1,0 +1,122 @@
+/* The new site's chrome: head, header, footer, the phone action bar and the
+   enquiry form. Plain static HTML out; nothing here runs in the browser. */
+export const SITE = {
+  name: 'Munimo', legal: 'Awdhex Technologies', domain: 'https://munimo.online',
+  wa: '919599942248', tel: '+919599942248', telPretty: '+91 95999 42248', email: 'hello@munimo.online',
+  udyam: 'UDYAM-BR-06-0068598', addr: 'Jaypee Aman, Sector 151, Noida, Uttar Pradesh 201310',
+};
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const NAV = [['workforce.html', 'Workforce'], ['cash-book.html', 'Khata'], ['full-erp.html', 'ConstructPro'], ['pricing.html', 'Pricing'], ['clients.html', 'Customers']];
+
+export const ICON = {
+  face: '<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  wifi: '<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/><path d="M3 3l18 18"/>',
+  train: '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M9 13h.01M15 13h.01"/>',
+  rupee: '<path d="M6 4h12M6 9h12M14 20 7 13h2a5 5 0 0 0 0-9"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',
+  lang: '<path d="M4 5h9M8.5 3v2M6 5c0 5 4 8 6 9M11 5c-1 5-4 8-7 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/>',
+  sync: '<path d="M20 11A8 8 0 0 0 6.3 6.3L4 8.6M4 4v4.6h4.6M4 13a8 8 0 0 0 13.7 4.7L20 15.4M20 20v-4.6h-4.6"/>',
+  doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 20V4.5M9 7h7M9 11h5"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+};
+export const ic = (k) => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span>`;
+
+function head({ title, desc, path, schema }) {
+  const url = SITE.domain + '/' + (path === 'index.html' ? '' : path);
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta name="theme-color" content="#fbfbf9">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Munimo">
+<meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE.domain}/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/munimo-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/m.css">
+<script src="/assets/m.js" defer></script>
+${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
+</head>
+<body>`;
+}
+
+function header(path) {
+  const a = ([h, l]) => `<a href="/${h}"${h === path ? ' class="on" aria-current="page"' : ''}>${l}</a>`;
+  return `
+<header class="hd"><div class="wrap hd-in">
+  <a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="28" height="28">Munimo</a>
+  <nav class="nav" aria-label="Main">${NAV.map(a).join('')}</nav>
+  <div class="hd-cta"><a class="btn btn-s" href="tel:${SITE.tel}">Call us</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>
+  <button class="menu-b" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<nav class="mnav" aria-label="Menu">${NAV.map(a).join('')}<a href="/custom-software.html">Custom software</a><a class="btn btn-p" href="/contact.html">Book a demo</a></nav>`;
+}
+
+function footer() {
+  return `
+<footer class="ft"><div class="wrap">
+  <div class="ft-g">
+    <div><a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="26" height="26">Munimo</a>
+      <p style="margin-top:12px;max-width:300px">Software for contractors who run people in the field. A product of ${SITE.legal}.</p></div>
+    <div><h4>Products</h4><a href="/workforce.html">Workforce</a><a href="/cash-book.html">Khata</a><a href="/full-erp.html">ConstructPro</a><a href="/custom-software.html">Custom software</a></div>
+    <div><h4>Company</h4><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a></div>
+    <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+  <div class="legal"><span>© ${new Date().getFullYear()} ${SITE.legal} · ${SITE.addr}</span><span>Udyam ${SITE.udyam} · Prices exclude 18% GST</span></div>
+</div></footer>
+<div class="abar"><a class="btn btn-s" href="tel:${SITE.tel}">Call</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>`;
+}
+
+export function page(meta, body) {
+  return head(meta) + header(meta.path) + '\n<main>' + body + '</main>' + footer() + '\n</body>\n</html>\n';
+}
+
+/* The enquiry form. It posts straight to our server; nothing opens a mail app. */
+export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {}) {
+  const opt = (v, l) => `<option value="${v}"${v === product ? ' selected' : ''}>${l}</option>`;
+  return `<div class="card" style="padding:clamp(22px,3vw,32px)">
+  <form class="form" id="lead" novalidate>
+    <h3 style="font-size:20px">${title}</h3>
+    <div class="f2">
+      <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><div class="err">Please write your name.</div></div>
+      <div class="fld"><label for="f-phone">Mobile</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required><div class="err">10 digits, so we can call you back.</div></div>
+    </div>
+    <div class="f2">
+      <div class="fld"><label for="f-co">Company <em>(optional)</em></label><input id="f-co" name="company" autocomplete="organization"></div>
+      <div class="fld"><label for="f-email">Email <em>(optional)</em></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com"><div class="err">That email does not look right.</div></div>
+    </div>
+    <div class="f2">
+      <div class="fld"><label for="f-p">Interested in</label><select id="f-p" name="product">${opt('Workforce', 'Munimo Workforce')}${opt('Khata', 'Munimo Khata')}${opt('ConstructPro', 'Munimo ConstructPro')}${opt('Custom software', 'Custom software')}${opt('Live demo', 'A live demo link')}</select></div>
+      <div class="fld"><label for="f-size">Field workers <em>(optional)</em></label><select id="f-size" name="size"><option value="">Choose</option><option>Under 100</option><option>100 – 250</option><option>250 – 500</option><option>500+</option></select></div>
+    </div>
+    <div class="fld"><label for="f-msg">What should we know? <em>(optional)</em></label><textarea id="f-msg" name="message" placeholder="e.g. 180 bedroll staff on 6 trains out of Dibrugarh"></textarea></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn btn-p btn-lg" type="submit">Send — we call within one working day <span class="ar">→</span></button>
+    <p class="form-msg" role="alert"></p>
+    <p class="muted" style="font-size:13px">Goes straight to our team. No spam, no mailing list.</p>
+  </form>
+  <div class="sent" role="status"><div class="ok">✓</div><h3>Thank you, <span class="sent-name"></span>.</h3><p class="muted" style="margin-top:6px">We have it. Expect a call from ${SITE.telPretty} within one working day.</p></div>
+</div>`;
+}
+
+export const cta = (h = 'See it on your own crew.', p = 'A 20-minute call on your trains, stations or sites. We show the real thing, not slides.') => `
+<section class="sec-tight"><div class="wrap"><div class="cta rv">
+  <div><h2>${h}</h2><p>${p}</p></div>
+  <div class="acts"><a class="btn btn-g btn-lg" href="/contact.html">Book a demo <span class="ar">→</span></a><a class="btn btn-s btn-lg" href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp us</a></div>
+</div></div></section>`;
+
+export const redirect = (to) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Munimo</title><link rel="canonical" href="${SITE.domain}/${to}"><meta http-equiv="refresh" content="0; url=/${to}"><meta name="robots" content="noindex"></head><body><a href="/${to}">Continue</a></body></html>\n`;

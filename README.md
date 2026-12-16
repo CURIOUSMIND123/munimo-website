@@ -5,37 +5,25 @@ at the custom domain in `CNAME`. No framework, no build step needed to *view* it
 
 ## Editing the site
 
-The `.html` files in the root are **generated** — don't edit them by hand or your
-change will be overwritten. Edit the source in `build/` and regenerate:
+The `.html` files in the root are **generated**. Edit the source in `build/` and run:
 
 ```bash
-node build/build.mjs      # rewrites every .html, plus sitemap.xml and robots.txt
-git add -A && git commit -m "..." && git push
+node build/build.mjs      # rewrites every page, the redirects, sitemap.xml and robots.txt
 ```
 
 | I want to change… | Edit |
 | --- | --- |
-| Header, footer, nav, SEO tags, contact details | `build/layout.mjs` |
-| Homepage | `build/page-home.mjs` |
-| The four product pages | `build/page-products.mjs` |
-| "Try the software" hub | `build/page-software.mjs` |
-| Custom build service page | `build/page-custom.mjs` |
-| Engines page | `build/page-engines.mjs` |
-| Legacy vs custom page | `build/page-legacy.mjs` |
-| **Clients and testimonials** | `build/page-clients.mjs` |
-| Licence / subscription / AMC | `build/page-ownership.mjs` |
-| Enquiry form | `build/page-contact.mjs` |
-| Colours, type, components | `assets/site.css` |
-| The three scroll animations | `assets/motion.css` + `assets/site.js` |
+| Header, footer, the enquiry form, the call-to-action band | `build/site.mjs` |
+| Any page's words or screens | `build/pages.mjs` |
+| Prices | `build/pricing-data.mjs` |
+| Customer quotes (real people only) | `build/clients-data.mjs` |
+| Colours, type, components | `assets/m.css` |
+| Menu, pricing toggle, calculator, form sending | `assets/m.js` |
 
-### Adding a client testimonial
-
-Open `build/page-clients.mjs`. `TESTIMONIALS` holds named, quotable clients and
-`WORK` holds engagements described without a name. When a client agrees to be
-quoted, move them from `WORK` to `TESTIMONIALS` and rebuild. Only put a real
-person in `TESTIMONIALS` — the entries there are published as `Review` structured
-data with a star rating, and invented reviews are illegal in most of the markets
-this site sells into.
+The enquiry form posts straight to `https://live.munimo.online/site-lead` (the Munimo
+server); every enquiry appears in the Awdhex Control Center under **Leads**. Nothing
+opens a mail app or WhatsApp. Old addresses (ownership, engines, clinic-erp, …) are
+small redirect pages so old links keep working.
 
 ## The live demos
 
