@@ -29,8 +29,8 @@ const home = {
   <div class="stats rv">
     <div class="stat"><b class="num">440+</b><span>field workers on one live contract</span></div>
     <div class="stat"><b class="num">410+</b><span>trains in the built-in timetable</span></div>
-    <div class="stat"><b class="num">92%</b><span>train journeys proven end to end</span></div>
-    <div class="stat"><b class="num">0</b><span>reinstalls — updates arrive by themselves</span></div>
+    <div class="stat"><b class="num">4</b><span>languages: English, Hindi, Bengali, Assamese</span></div>
+    <div class="stat"><b class="num">24×7</b><span>sites, stations and trains, round the clock</span></div>
   </div>
 </div></section>
 
@@ -48,7 +48,7 @@ const home = {
 </div></section>
 
 <section class="sec" style="background:var(--bg2)"><div class="wrap">
-  <div class="head center rv"><span class="eyebrow">How it works</span><h2>Live in a week, not a quarter.</h2></div>
+  <div class="head center rv"><span class="eyebrow">How it works</span><h2>Three steps from sign-up to payroll.</h2></div>
   <div class="steps">
     <div class="card rv"><h3>We set up your company</h3><p>Your trains, stations, sites and pay rates. On our cloud or your own server.</p></div>
     <div class="card rv"><h3>Supervisors enrol their crew</h3><p>Name, face and daily pay on the supervisor’s phone. A code appears in seconds.</p></div>
@@ -91,7 +91,7 @@ const wf = {
 <section class="sec"><div class="wrap split">
   <div class="rv"><span class="eyebrow">On the worker’s phone</span><h2>Start and end with a face and a place.</h2>
     <ul class="ticks">
-      <li><b>Blink to prove it is him.</b> Matched on the phone — no face is uploaded.</li>
+      <li><b>Blink to prove it is him.</b> Matched on the phone, even with no signal.</li>
       <li><b>Photos and screens are caught</b> and land in your bell with the picture.</li>
       <li><b>GPS at the station or site.</b> A train duty ends at its real destination.</li>
       <li><b>Works with no signal</b> and sends everything later.</li>
@@ -142,7 +142,7 @@ const wf = {
     ['What if there is no network on the train?', 'Everything is recorded on the phone first and sent when the network returns — hours or days later. Nothing is lost.'],
     ['Can someone mark attendance with a photo or video?', 'The camera asks for a blink and checks for screens and photos. A caught attempt reaches your office bell with the picture.'],
     ['Where is the data kept?', 'On our cloud in India, or on your own server. It is yours — export to Excel at any time.'],
-    ['How do updates reach the phones?', 'Silently, over the internet. Workers never reinstall for an update.'],
+    ['How do updates reach the phones?', 'Most updates arrive silently over the internet. A rare new app version is one tap to install, and nothing on the phone is lost.'],
   ])}
 </div></section>
 ${cta()}`,
@@ -155,15 +155,15 @@ const khata = {
   body: `
 <section class="hero"><div class="wrap split">
   <div><span class="eyebrow">Munimo Khata</span><h1 style="margin:14px 0 16px;font-size:clamp(34px,4.6vw,54px)">The site cash book, on your phone.</h1>
-    <p class="lead">Every rupee in and out, per site, the moment it moves. The day closes itself.</p>
-    <ul class="ticks"><li><b>Cash in / cash out</b> in two taps, with a photo of the bill.</li><li><b>Per site, per person</b> — petty cash, labour, suppliers.</li><li><b>Daily balance</b> that matches the cash in hand.</li><li><b>Grows into ConstructPro</b> when you need GST and bills.</li></ul>
+    <p class="lead">Every rupee in and out, per site, the moment it moves.</p>
+    <ul class="ticks"><li><b>Cash in / cash out</b> in two taps.</li><li><b>Per site, per person</b> — petty cash, labour, suppliers.</li><li><b>Daily balance</b> that matches the cash in hand.</li><li><b>Grows into ConstructPro</b> when you need GST and bills.</li></ul>
     <div class="acts" style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap"><a class="btn btn-p btn-lg" href="/contact.html?p=Khata">Get Khata <span class="ar">→</span></a><a class="btn btn-s btn-lg" href="/pricing.html">Pricing</a></div></div>
   <div style="display:flex;gap:16px;justify-content:center">
     <div class="frame rv" style="max-width:290px">${shot('phone-home.webp', 'Khata on the phone: today’s balance, cash in and out', 645, 1350, ' loading="eager"')}</div>
     <div class="frame rv" style="max-width:290px;margin-top:48px">${shot('cashbook.webp', 'Khata cash book entries', 420, 880)}</div>
   </div>
 </div></section>
-${cta('Close every day to the rupee.', 'Set up in one call. Your sites, your people, your opening balance.')}`,
+${cta('Close every day to the rupee.')}`,
 };
 
 /* ═══ CONSTRUCTPRO ═════════════════════════════════════════════════════ */
@@ -187,7 +187,7 @@ const erp = {
   </div>
   <p class="cap center">Real screens from the product, with sample data.</p>
 </div></section>
-${cta('Bill on time. File on time.', 'We move your opening balances and last year’s bills in for you.')}`,
+${cta('Bill on time. File on time.')}`,
 };
 
 /* ═══ PRICING ══════════════════════════════════════════════════════════ */
@@ -242,7 +242,7 @@ const pricing = {
 </div></section>
 <section class="sec-tight"><div class="wrap" style="max-width:860px">
   <h2 style="font-size:24px;margin-bottom:14px">Add-ons</h2>
-  <table class="tbl"><thead><tr><th>Add-on</th><th>Price</th><th>Billed</th></tr></thead><tbody>${ADDONS.map(([a, p, b]) => `<tr><td>${esc(a)}</td><td data-label="Price">${esc(p)}</td><td data-label="Billed">${esc(b)}</td></tr>`).join('')}</tbody></table>
+  <table class="tbl"><thead><tr><th>Add-on</th><th>Price</th><th>Billed</th></tr></thead><tbody>${ADDONS.filter(([a]) => !/WhatsApp|SMS/i.test(a)).map(([a, p, b]) => `<tr><td>${esc(a)}</td><td data-label="Price">${esc(p)}</td><td data-label="Billed">${esc(b)}</td></tr>`).join('')}</tbody></table>
   <div style="margin-top:40px">${faq(TERMS.map(([q, a]) => [q, esc(a)]))}</div>
 </div></section>
 ${cta('Not sure which plan?', 'Tell us your headcount and duties. We quote the exact figure, with GST, the same day.')}`,

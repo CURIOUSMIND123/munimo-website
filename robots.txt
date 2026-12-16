@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /web-app/
-Disallow: /lite-app/
-Disallow: /demos/
 
 Sitemap: https://munimo.online/sitemap.xml

@@ -25,21 +25,6 @@ server); every enquiry appears in the Awdhex Control Center under **Leads**. Not
 opens a mail app or WhatsApp. Old addresses (ownership, engines, clinic-erp, …) are
 small redirect pages so old links keep working.
 
-## The live demos
-
-`/web-app/` and `/lite-app/` are the **real applications**, running entirely in
-the browser with no server behind them:
-
-- `web-app/demo-data.js` — a snapshot of genuine API responses captured from a
-  seeded demo company (58 operations, 226 calls).
-- `web-app/demo-backend.js` — replays that snapshot and applies writes in memory,
-  so a visitor who adds a payment sees balances move. Resets on reload.
-- `web-app/erp-web.js` — the app's own bridge, patched at build time so its single
-  `fetch` chokepoint routes to the demo backend.
-
-To refresh the demo after the product changes, re-run the capture and rebuild
-scripts against a locally running server (see the ERP repo), then commit the
-regenerated `web-app/`.
-
-Both are excluded in `robots.txt` so the app screens don't compete with the
-marketing pages in search results. That does not affect the embeds.
+The old in-browser demo apps (web-app, lite-app, demos) were removed on 16 Dec 2026:
+only what is real and available is on the site. Live demos are links from the
+Control Center (live.munimo.online).
