@@ -60,7 +60,7 @@ function head({ title, desc, path, schema }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#05080a"><meta name="color-scheme" content="dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Munimo">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE.domain}/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Munimo — every duty proven, every rupee backed"><meta property="og:locale" content="en_IN">
@@ -74,10 +74,10 @@ function head({ title, desc, path, schema }) {
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/m.css">
 <script src="/assets/m.js" defer></script>
-<noscript><style>.rv{opacity:1;transform:none}.shot-hero .frame{transform:none}.story-pic{display:none}.story-txt .mob{display:block}.story-txt>div{opacity:1;min-height:0}</style></noscript>
+<noscript><style>.rv,.chip{opacity:1;transform:none}.shot-hero .frame{transform:none}.js{opacity:1}</style></noscript>
 <script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema })).replace(/</g, '\\u003c')}</script>
 </head>
 <body>`;

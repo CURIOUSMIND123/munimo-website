@@ -38,65 +38,141 @@ const quoteCard = (c) => `<div class="card quote"><q>${esc(c.quote)}</q><div cla
 const faq = (list) => `<div class="rv">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`;
 
 /* ═══ HOME ═════════════════════════════════════════════════════════════ */
+const VIDEO = { '@type': 'VideoObject', name: 'Munimo Workforce — the real product in 3 minutes', description: 'A worker’s phone and the office dashboard side by side: train duty with face and GPS, a photo held up to the camera caught, no signal, and payroll.', thumbnailUrl: SITE.domain + '/assets/video/demo-wide.jpg', contentUrl: SITE.domain + '/assets/video/demo-wide.mp4', uploadDate: '2026-12-14', duration: 'PT3M26S', publisher: ORG };
+const FACE = '<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="22" fill="#2a3a3f"/><path d="M12 110c2-26 18-40 38-40s36 14 38 40z" fill="#2a3a3f"/><circle cx="42" cy="36" r="2.4" fill="#9fb3ab"/><circle cx="58" cy="36" r="2.4" fill="#9fb3ab"/><path d="M43 47q7 5 14 0" stroke="#9fb3ab" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+export const phoneVideo = (eager) => `<div class="phone" id="ph"><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" autoplay muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" aria-label="Recording of the Munimo Workforce app on a worker’s phone"></video><div class="scan" aria-hidden="true"></div></div>`;
+const chips = `
+    <div class="chip c1"><i>✓</i><div>Face matched<small>he blinked — not a photo</small></div></div>
+    <div class="chip c2"><i>⌖</i><div>At New Delhi platform<small>his train’s real destination</small></div></div>
+    <div class="chip c3"><i>⇅</i><div>No signal? Saved<small>sent when network returns</small></div></div>
+    <div class="chip c4"><i>₹</i><div>Added to payroll<small>proven duty only</small></div></div>`;
+const CMP = [
+  ['Proof he was there', ['n', 'A signature'], ['m', 'A photo anyone can send'], 'His face + GPS, matched'],
+  ['A friend marks for him', ['n', 'Easy'], ['n', 'Easy'], 'Face does not match — refused'],
+  ['No network on the train', ['m', 'Paper works'], ['n', 'Nothing arrives'], 'Saved on the phone, sent later'],
+  ['Train runs 10 hours late', ['n', 'Argue later'], ['n', 'Argue later'], 'Paid by the train’s own days'],
+  ['Month-end payroll', ['n', 'Days of typing'], ['m', 'Days of checking'], 'Slips + bank file in one click'],
+  ['Auditor asks for proof', ['n', 'Hope'], ['m', 'Scroll WhatsApp'], 'Every duty: time, place, face'],
+];
+const mark = { y: '✓', n: '✕', m: '~' };
+export const compare = `<div class="cmp rv" role="table" aria-label="Paper register, Excel and WhatsApp, and Munimo compared">
+  <div class="cmp-r cmp-h" role="row"><span role="columnheader"></span><span role="columnheader">Paper register</span><span role="columnheader">Excel + WhatsApp</span><span role="columnheader">Munimo</span></div>
+  ${CMP.map(([k, a, b, c]) => `<div class="cmp-r" role="row"><span role="rowheader">${k}</span><span role="cell"><i class="${a[0]}">${mark[a[0]]}</i>${a[1]}</span><span role="cell"><i class="${b[0]}">${mark[b[0]]}</i>${b[1]}</span><span role="cell"><i class="y">✓</i>${c}</span></div>`).join('')}
+</div>`;
+export const watch = `<div class="vid rv" data-src="/assets/video/demo-wide.mp4" role="button" tabindex="0" aria-label="Play the 3-minute product recording">
+    <img src="/assets/video/demo-wide.jpg" alt="Munimo live demo: a worker’s phone beside the office dashboard" width="1280" height="720" loading="lazy">
+    <div class="play"><span></span></div><div class="vt">▶ 3:26 · the real product · no slides</div>
+  </div>`;
+const PZ = JSON.stringify(SLABS.map((s) => ({ name: s.name, max: s.max === Infinity ? 1e9 : s.max, mf: s.monthFloor, mr: s.monthRate, yf: s.yearFloor, yr: s.yearRate, setup: s.setup, lic: s.licence, amc: s.amc })));
+export const pricer = (id) => `<div class="pz rv" data-pz='${PZ}' id="${id}">
+  <div class="pz-in">
+    <span class="pz-q">How many workers?</span>
+    <div class="pz-n"><span data-o="w">150</span><small>workers</small></div>
+    <input class="range" type="range" min="10" max="1500" step="10" value="150" aria-label="Number of workers">
+    <div class="marks">${[50, 100, 250, 500, 1000].map((n) => `<button type="button" data-w="${n}">${n}</button>`).join('')}</div>
+    <div class="ways" role="group" aria-label="How you pay">
+      <button type="button" class="way" data-m="m" aria-pressed="true"><span><b>Pay every month</b><span>Stop any time</span></span><em data-o="em-m"></em></button>
+      <button type="button" class="way" data-m="y" aria-pressed="false"><span><b>Pay once a year</b><span>Costs less</span></span><em data-o="em-y"></em></button>
+      <button type="button" class="way" data-m="l" aria-pressed="false"><span><b>Buy it once</b><span>Own the licence</span></span><em data-o="em-l"></em></button>
+    </div>
+  </div>
+  <div class="pz-out" aria-live="polite">
+    <span class="pz-q">Your price</span>
+    <div class="big-p" data-o="big">₹15,000<small>/month</small></div>
+    <p class="gst" data-o="gst"></p>
+    <span class="per-day" data-o="day"></span>
+    <p class="pz-note" data-o="setup"></p>
+    <ul class="incl"><li>Worker app + office</li><li>Payroll, EPF/ESI, bank file</li><li>Face, GPS, works offline</li><li>Support and updates</li></ul>
+    <a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Get this exact quote <span class="ar"></span></a>
+  </div>
+</div>`;
+
 const home = {
   meta: { path: 'index.html', title: 'Munimo — Face & GPS attendance for railway contractors',
-    desc: 'Proof of every duty: face, GPS and time from the worker’s phone, payroll from proven duty. Live on Indian Railways contracts. Works offline, in four languages.', schema: [WF_APP, KH_APP, CP_APP, faqLd(HOME_FAQ)] },
+    desc: 'Proof of every duty: face, GPS and time from the worker’s phone, payroll from proven duty. Live on Indian Railways contracts. Works offline, in four languages.', schema: [WF_APP, KH_APP, CP_APP, faqLd(HOME_FAQ), VIDEO] },
   body: `
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hx">
   <div>
     <span class="pill"><span class="dot"></span><b>Live</b> on Indian Railways contracts</span>
-    <h1 data-split>Every duty, <em>proven.</em></h1>
-    <p class="lead rv">Face, GPS and time from the worker’s own phone — on trains, at stations, on sites. Payroll comes straight from duty that is proven.</p>
-    <div class="acts rv"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="/workforce.html">See the product</a></div>
-    <div class="trust"><span>Works with no signal</span><span>Four languages</span><span>Your data, your server</span></div>
+    <h1 data-split>Every duty. <em>Proven.</em></h1>
+    <p class="lead rv">Your people mark duty with their face and GPS — on trains, at stations, on sites. You pay only for duty that is proven.</p>
+    <div class="acts rv"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="#watch">▶ Watch it work</a></div>
+    <div class="trust rv"><span>Works with no signal</span><span>Hindi · Bengali · Assamese</span><span>Your data</span></div>
   </div>
-  <div class="rv">
-    <div class="board" data-rows='${JSON.stringify(BOARD)}'><div class="board-in">
-      <div class="b-top"><span><b>●</b> Today’s runs</span><span class="b-clock"></span></div>
-      <div class="b-head"><span>Train</span><span>Service</span><span>To</span><span>Status</span></div>
-      ${BOARD.slice(0, 6).map(() => '<div class="b-row"><span data-c></span><span data-c></span><span data-c></span><span class="b-st" data-c></span></div>').join('')}
-    </div></div>
-    <p class="cap">Illustration — how the office sees a day of train runs</p>
-  </div>
+  <div class="stage" id="stage"><div class="orbit" aria-hidden="true"></div>${phoneVideo(true)}${chips}</div>
 </div></section>
 
-<div class="marquee" aria-hidden="true"><div class="mq">${[0, 1].map(() => STATIONS.map((x) => `<span>${x}</span><i>●</i>`).join('')).join('')}</div></div>
+<div class="marquee" aria-hidden="true"><div class="mq">${[0, 1].map(() => STATIONS.map((x) => `<span>${x}</span><i>◆</i>`).join('')).join('')}</div></div>
 
 <section class="sec-tight"><div class="wrap">
   <div class="stats">
     <div class="stat rv"><b data-count="440" data-suf="+">440+</b><span>field workers on one live contract</span></div>
     <div class="stat rv"><b data-count="410" data-suf="+">410+</b><span>trains in the built-in timetable</span></div>
-    <div class="stat rv"><b data-count="4">4</b><span>languages: English, Hindi, Bengali, Assamese</span></div>
-    <div class="stat rv"><b>24×7</b><span>trains, stations and sites, round the clock</span></div>
+    <div class="stat rv"><b data-count="4">4</b><span>languages on the worker’s phone</span></div>
+    <div class="stat rv"><b>0</b><span>paper registers</span></div>
   </div>
 </div></section>
+
+<section class="sec" id="watch"><div class="wrap">
+  <div class="head center"><span class="eyebrow">See it, don’t read it</span><h2 class="rv">Three minutes. <em>The real thing.</em></h2><p class="rv">The worker’s phone on the left, your office on the right — recorded on our live demo.</p></div>
+  ${watch}
+</div></section>
+
+<section class="sec"><div class="wrap cheat">
+  <div>
+    <span class="eyebrow">Your turn</span><h2 class="rv" style="margin-top:16px">Go on. <em>Try to cheat it.</em></h2>
+    <p class="lead rv">The three tricks contractors lose money to. Tap one.</p>
+    <div class="tries" style="margin-top:28px">
+      <button class="try" data-t="friend"><span class="e">👥</span><span><b>A friend marks for him</b><span class="k">Ramesh is at home. Suresh shows his face.</span></span></button>
+      <button class="try" data-t="photo"><span class="e">📱</span><span><b>Hold up his photo</b><span class="k">His picture, on another phone.</span></span></button>
+      <button class="try" data-t="home"><span class="e">🏠</span><span><b>Mark from home</b><span class="k">74 km away from the site.</span></span></button>
+    </div>
+    <p class="score" aria-live="polite">Got through: <b id="got">0</b> of 3</p>
+  </div>
+  <div class="screen rv" id="screen">
+    <div class="idle"><b>Pick a trick.</b>Watch what the phone does.</div>
+    <div class="sim" data-s="friend"><div class="cam"><span class="lbl">MATCHING · RAMESH KUMAR</span>${FACE}<div class="box"></div></div>
+      <div class="verdict"><b>✕ Not Ramesh. Nothing recorded.</b><span>The face does not match the face on file. No duty, no pay.</span></div></div>
+    <div class="sim" data-s="photo"><div class="held">${FACE}<div class="glare"></div></div>
+      <div class="verdict"><b>✕ Screen caught.</b><span>The picture goes to your office bell, with the name he tried.</span></div></div>
+    <div class="sim" data-s="home"><div class="mapsim"><svg viewBox="0 0 300 300" aria-hidden="true">
+        <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgb(232 255 245 / .07)"/></pattern></defs>
+        <rect width="300" height="300" fill="url(#g)"/><path d="M0 210 C80 190 140 230 300 170" stroke="rgb(232 255 245 / .14)" stroke-width="8" fill="none"/>
+        <circle cx="90" cy="200" r="40" fill="rgb(45 212 163 / .1)" stroke="#2dd4a3" stroke-dasharray="5 5"/><text x="90" y="256" fill="#7f918a" font-size="11" text-anchor="middle" font-family="monospace">SITE FENCE</text>
+        <line class="far" x1="90" y1="200" x2="240" y2="70" stroke="#ff5d52" stroke-dasharray="4 5" stroke-width="2"/>
+        <g class="pin"><circle cx="240" cy="70" r="9" fill="#ff5d52"/><circle cx="240" cy="70" r="18" fill="none" stroke="#ff5d52" opacity=".5"/></g>
+        <text x="182" y="128" fill="#ff5d52" font-size="13" font-family="monospace" font-weight="700">74 km</text></svg></div>
+      <div class="verdict"><b>✕ 74 km from the site.</b><span>A day starts only inside the fence your office approved.</span></div></div>
+  </div>
+</div></section>
+
+<section class="journey" id="journey"><div class="pin"><div class="wrap">
+  <div class="head" style="margin-bottom:28px"><span class="eyebrow">Keep scrolling</span><h2>One duty. <em>Start to payroll.</em></h2></div>
+  <div class="jgrid">
+    <div>
+      <svg class="route" viewBox="20 50 770 310" aria-label="Train route from Dibrugarh to New Delhi">
+        <path id="rt" class="base" d="M745 90 C690 110 650 150 600 160 S500 170 470 190 S330 250 250 270 S110 300 60 320"/>
+        <path class="lit" id="rtl" d="M745 90 C690 110 650 150 600 160 S500 170 470 190 S330 250 250 270 S110 300 60 320"/>
+        <path class="nosig" id="nosig" d="M440 205 C380 240 330 250 300 258"/>
+        <g class="stn" data-t="0" data-name="DIBRUGARH" data-dy="-22"></g><g class="stn" data-t=".26" data-name="GUWAHATI" data-dy="-22"></g>
+        <g class="stn" data-t=".45" data-name="NEW JALPAIGURI" data-dy="34"></g><g class="stn" data-t="1" data-name="NEW DELHI" data-dy="34"></g>
+        <circle class="train" id="trn" r="9" cx="745" cy="90"/>
+      </svg>
+      <div class="jhud"><div>Time<b id="jt">Day 1 · 18:10</b></div><div>Distance<b id="jk">0 km</b></div><div class="pay">Payroll<b id="jp">₹0</b></div></div>
+    </div>
+    <div class="jsteps">
+      <div class="js" data-at="0"><small>18:10 · DIBRUGARH</small><b>Face + GPS at the platform</b><span>He boards 20505. The duty starts.</span></div>
+      <div class="js" data-at=".35"><small>NIGHT · NO SIGNAL</small><b>Six hours with no network</b><span>Everything is saved on his phone.</span></div>
+      <div class="js" data-at=".7"><small>MORNING · BACK ONLINE</small><b>It all reaches your office</b><span>In order. Nothing lost.</span></div>
+      <div class="js" data-at=".96"><small>13:38 · NEW DELHI</small><b>Ends at the real destination</b><span>Face + GPS again. Duty proven, payroll done.</span></div>
+    </div>
+  </div>
+  <p class="cap">Illustration of a real train duty. Wage shown at ₹600 a day.</p>
+</div></div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head"><span class="eyebrow">How a duty is proven</span><h2 class="rv">Three moments. <em>No paper.</em></h2></div>
-  <div class="story">
-    <div class="story-txt">
-      <div class="on"><span class="n">01 — THE FACE</span><h3>He blinks. The phone knows it’s him.</h3><p>Matched on the phone, even with no signal. A photo or a screen held up to the camera is caught — and lands in your office with the picture.</p><div class="frame mob">${shot('wf-caught.webp', 'A photo held up to the camera, caught', 1034, 492)}</div></div>
-      <div><span class="n">02 — THE PLACE</span><h3>At the station. On the train. Inside the fence.</h3><p>GPS checks him against the train’s own route, the station, or the site fence. A supervisor’s phone can mark a whole crew.</p><div class="frame mob">${shot('wf-phones.webp', 'Supervisor phone: duties at his station', 1200, 1010)}</div></div>
-      <div><span class="n">03 — THE OFFICE</span><h3>Only what needs you. The rest settles itself.</h3><p>Every train run and site on one board — crew, cost and risk. Clean duties go straight to payroll, slips and the bank file.</p><div class="frame mob">${shot('wf-office.webp', 'Office board: train runs, crew and cost', 1100, 1249)}</div></div>
-    </div>
-    <div class="story-pic">
-      <div class="frame on">${shot('wf-caught.webp', 'A photo held up to the camera, caught and shown to the office', 1034, 492)}</div>
-      <div class="frame">${shot('wf-phones.webp', 'Station supervisor phone: every run at his station', 1200, 1010)}</div>
-      <div class="frame">${shot('wf-office.webp', 'Office board: every train run with supervisor, crew and cost', 1100, 1249)}</div>
-    </div>
-  </div>
-  <p class="cap">${REAL}</p>
-</div></section>
-
-<section class="sec dark"><div class="wrap">
-  <div class="head"><span class="eyebrow">Built on real duties</span><h2 class="rv">Made with a railway contractor, <em>one problem at a time.</em></h2></div>
-  <div class="bento">
-    <div class="card w3 rv">${ic('chart')}<h3>It tells you what stands out</h3><p>The train that cost three times its usual. The supervisor who skipped a re-check.</p><div class="img">${shot('wf-insights.webp', 'What stands out: unusual costs and repeat problems', 890, 330)}</div></div>
-    <div class="card w3 rv">${ic('pin')}<h3>Every man, every site, on the map</h3><p>Site fences you approve, his full record and his trail — one click away.</p><div class="img">${shot('wf-maps.webp', 'Worker profile beside the site fence map', 1200, 572)}</div></div>
-    <div class="card rv">${ic('wifi')}<h3>No signal, no loss</h3><p>Saved on the phone first, sent when the network returns.</p></div>
-    <div class="card rv">${ic('train')}<h3>Paid by the train’s own days</h3><p>Late trains answered once, for the whole run.</p></div>
-    <div class="card rv">${ic('rupee')}<h3>Payroll from proof</h3><p>Slips, EPF / ESI and the bank file from proven duty.</p></div>
-  </div>
+  <div class="head"><span class="eyebrow">Side by side</span><h2 class="rv">What changes <em>on day one.</em></h2></div>
+  ${compare}
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -112,6 +188,12 @@ const home = {
   <p class="feat-q rv">“${esc(CLIENTS[0].quote)}”</p>
   <div class="who rv" style="margin-top:28px"><i style="background:${CLIENTS[0].tint}">${CLIENTS[0].initials}</i><div><b>${esc(CLIENTS[0].name)}</b><span>${esc(CLIENTS[0].role)} · ${esc(CLIENTS[0].sector)}</span></div></div>
 </div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><span class="eyebrow">Price</span><h2 class="rv">Your price, <em>in one move.</em></h2></div>
+  ${pricer('home-pz')}
+</div></section>
+
 <section class="sec"><div class="wrap" style="max-width:900px">
   <div class="head"><span class="eyebrow">Plain answers</span><h2 class="rv">Questions, <em>answered.</em></h2></div>
   ${faq(HOME_FAQ)}
@@ -124,14 +206,14 @@ const wf = {
   meta: { path: 'workforce.html', title: 'Munimo Workforce — face & GPS attendance and payroll',
     desc: 'Attendance for train, station, site and track crews: face check, GPS at the right place, works offline. Payroll, EPF/ESI and bank file from proven duty.', schema: [WF_APP, faqLd(WF_FAQ)] },
   body: `
-<section class="hero center"><div class="wrap">
-  <span class="eyebrow">Munimo Workforce</span>
-  <h1 data-split>Attendance you can put in front of an <em>auditor.</em></h1>
-  <p class="lead">For contractors whose people work on trains, at stations, on sites and on the track — where a register signed by hand proves nothing.</p>
-  <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="/pricing.html">See pricing</a></div>
-  <div class="shot-hero"><div class="frame">${shot('wf-phones.webp', 'Supervisor phone and the duties running at his station', 1200, 1010, ' loading="eager"')}</div></div>
-  <p class="cap">${REAL}</p>
+<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hx">
+  <div><span class="eyebrow">Munimo Workforce</span>
+  <h1 data-split style="font-size:clamp(44px,6.4vw,96px)">Attendance you can show an <em>auditor.</em></h1>
+  <p class="lead">For people on trains, at stations, on sites and on the track — where a signed register proves nothing.</p>
+  <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="#watch">▶ Watch it work</a></div></div>
+  <div class="stage" id="stage"><div class="orbit" aria-hidden="true"></div>${phoneVideo(true)}${chips}</div>
 </div></section>
+<section class="sec-tight" id="watch"><div class="wrap">${watch}<p class="cap center">${REAL}</p></div></section>
 
 <section class="sec"><div class="wrap split">
   <div class="rv"><span class="eyebrow">On the worker’s phone</span><h2>A face and a <em>place.</em></h2>
@@ -168,7 +250,7 @@ const wf = {
   <div class="frame rv">${shot('wf-office.webp', 'Office dashboard: train runs with supervisor, crew and cost', 1100, 1249, ' style="max-height:520px;object-fit:cover;object-position:top;width:100%"')}</div>
 </div></section>
 
-<section class="sec" style="background:var(--bg2)"><div class="wrap">
+<section class="sec"><div class="wrap">
   <div class="head center rv"><h2>Built for the work you <em>actually</em> do.</h2></div>
   <div class="bento">
     <div class="card rv">${ic('train')}<h3>Bedroll & on-train cleaning</h3><p>Boarding to destination, by GPS and the train’s route. Pay by the days the train ran.</p></div>
@@ -180,6 +262,10 @@ const wf = {
   </div>
 </div></section>
 
+<section class="sec"><div class="wrap">
+  <div class="head"><span class="eyebrow">Side by side</span><h2 class="rv">What changes <em>on day one.</em></h2></div>
+  ${compare}
+</div></section>
 <section class="sec"><div class="wrap" style="max-width:820px">
   <div class="head rv"><h2>Questions contractors <em>ask</em></h2></div>
   ${faq(WF_FAQ)}
@@ -197,7 +283,7 @@ const khata = {
     <p class="lead">Every rupee in and out, per site, the moment it moves.</p>
     <ul class="ticks"><li><b>Cash in / cash out</b> in two taps.</li><li><b>Per site, per person</b> — petty cash, labour, suppliers.</li><li><b>Daily balance</b> that matches the cash in hand.</li><li><b>Grows into ConstructPro</b> when you need GST and bills.</li></ul>
     <div class="acts" style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap"><a class="btn btn-p btn-lg" href="/contact.html?p=Khata">Get Khata <span class="ar"></span></a><a class="btn btn-s btn-lg" href="/pricing.html">Pricing</a></div></div>
-  <div style="display:flex;gap:16px;justify-content:center">
+  <div style="display:flex;gap:16px;justify-content:center;align-items:flex-start">
     <div class="frame rv" style="max-width:290px">${shot('phone-home.webp', 'Khata on the phone: today’s balance, cash in and out', 645, 1350, ' loading="eager"')}</div>
     <div class="frame rv" style="max-width:290px;margin-top:48px">${shot('cashbook.webp', 'Khata cash book entries', 420, 880)}</div>
   </div>
@@ -230,61 +316,32 @@ ${cta('Bill on time. <em>File on time.</em>')}`,
 };
 
 /* ═══ PRICING ══════════════════════════════════════════════════════════ */
-const planMode = (s) => JSON.stringify({
-  m: [s.monthFloor, '/month', `${inr(s.monthFloor * 1.18)} with GST · covers ${s.monthIncl} workers`],
-  y: [s.yearFloor, '/year', `${inr(s.yearFloor * 1.18)} with GST · covers ${s.yearIncl} workers`],
-  l: [s.licence, ' once', `${inr(s.licence * 1.18)} with GST · AMC from year 2: ${inr(s.amc)}`],
-});
-const cpMode = (p) => JSON.stringify({
-  m: [p.monthly, '/month', `${inr(p.monthly * 1.18)} with GST`], y: [p.yearly, '/year', `${inr(p.yearly * 1.18)} with GST`],
-  l: [p.licence, ' once', `${inr(p.licence * 1.18)} with GST · AMC from year 2: ${inr(p.amc)}`],
-});
-const seg = (g) => `<div class="center"><div class="seg" data-seg="${g}" role="group" aria-label="How you pay"><button data-mode="m" aria-pressed="true">Monthly</button><button data-mode="y" aria-pressed="false">Yearly · save ~18%</button><button data-mode="l" aria-pressed="false">Buy once</button></div></div>`;
 const pricing = {
   meta: { path: 'pricing.html', title: 'Munimo pricing — Workforce from ₹6,500 a month',
-    desc: 'Clear prices for Munimo Workforce and ConstructPro: monthly, yearly or a one-time licence. Every figure shown with and without GST.', schema: [WF_APP, CP_APP, faqLd(TERMS)] },
+    desc: 'Move one slider to your number of workers and see your Munimo price, with GST. Pay monthly, yearly or buy the licence once.', schema: [WF_APP, CP_APP, faqLd(TERMS)] },
   body: `
-<section class="hero center" style="padding-bottom:0"><div class="wrap">
-  <span class="eyebrow">Pricing</span><h1 data-split>One price. <em>With GST.</em></h1>
-  <p class="lead">Pay monthly, yearly, or buy the licence once and own it. No per-feature extras.</p>
+<section class="hero center" style="padding-bottom:30px"><div class="wrap">
+  <span class="eyebrow">Pricing</span><h1 data-split>Your price. <em>No maths.</em></h1>
+  <p class="lead">Move the slider to your number of workers. That’s it.</p>
 </div></section>
 <section class="sec-tight"><div class="wrap">
-  <h2 class="center" style="font-size:26px;margin-bottom:18px">Munimo Workforce</h2>
-  ${seg('wf')}
-  <div class="plans" data-g="wf">${SLABS.map((s) => `<div class="card plan${s.popular ? ' pop' : ''}" data-p='${planMode(s)}'>${s.popular ? '<span class="badge">Most chosen</span>' : ''}<h3>${s.name}</h3><span class="band">${s.band}</span>
-    <div class="price"><span class="amt">${inr(s.monthFloor)}</span><small class="per">/month</small></div><span class="tot">${inr(s.monthFloor * 1.18)} with GST · covers ${s.monthIncl} workers</span>
-    <ul><li>Every feature included</li><li>Setup ${inr(s.setup)} once</li><li>Then ${inr(s.monthRate)} a worker a month</li><li>Phone + office + payroll</li></ul>
-    <a class="btn ${s.popular ? 'btn-p' : 'btn-s'}" href="/contact.html?p=Workforce">Start with ${s.name}</a></div>`).join('')}</div>
-</div></section>
-<section class="sec-tight"><div class="wrap">
-  <div class="card calc rv" id="calc" data-slabs='${JSON.stringify(SLABS.map((s) => ({ name: s.name, max: s.max === Infinity ? 1e9 : s.max, monthFloor: s.monthFloor, monthRate: s.monthRate, yearFloor: s.yearFloor, yearRate: s.yearRate, setup: s.setup })))}'>
-    <div><h3 style="font-size:22px">What will it cost me?</h3><p class="muted" style="margin:6px 0 22px">Move the slider to your headcount.</p>
-      <label for="c-r" style="font-weight:600"><span id="c-n" class="num">150</span> workers · <span id="c-s"></span></label>
-      <input id="c-r" type="range" min="20" max="1200" step="10" value="150" style="margin-top:12px"></div>
-    <div class="out">
-      <div class="row"><span>Monthly</span><b><span id="c-m"></span> <span class="muted">· <span id="c-mg"></span> with GST</span></b></div>
-      <div class="row"><span>Yearly</span><b><span id="c-y"></span> <span class="muted">· <span id="c-yg"></span> with GST</span></b></div>
-      <div class="row"><span>Per worker, yearly plan</span><b id="c-pw"></b></div>
-      <div class="row"><span>One-time setup</span><b id="c-set"></b></div>
-      <div class="row big"><span>Yearly saves</span><b id="c-sv" style="color:var(--brand)"></b></div>
-    </div>
-  </div>
+  ${pricer('pz')}
+  <p class="cap center">Munimo Workforce. Prices exclude 18% GST; the line under each price includes it.</p>
 </div></section>
 <section class="sec-tight" id="erp"><div class="wrap">
-  <h2 class="center" style="font-size:26px;margin-bottom:18px">Munimo ConstructPro</h2>
-  ${seg('cp')}
-  <div class="plans plans-3" data-g="cp">${CONSTRUCTPRO.map((p, i) => `<div class="card plan${i === 1 ? ' pop' : ''}" data-p='${cpMode(p)}'>${i === 1 ? '<span class="badge">Most chosen</span>' : ''}<h3>${p.name}</h3><span class="band">${p.band}</span>
-    <div class="price"><span class="amt">${inr(p.monthly)}</span><small class="per">/month</small></div><span class="tot">${inr(p.monthly * 1.18)} with GST</span>
-    <ul><li>Setup ${inr(p.setup)} once</li><li>RA bills, GST, TDS</li><li>Purchases, stock, site P&amp;L</li></ul>
-    <a class="btn ${i === 1 ? 'btn-p' : 'btn-s'}" href="/contact.html?p=ConstructPro">Choose ${esc(p.name)}</a></div>`).join('')}</div>
-  <p class="center muted" style="margin-top:16px;font-size:14px">Take Workforce and ConstructPro together: 25% off ConstructPro.</p>
+  <div class="head center"><span class="eyebrow">Munimo ConstructPro</span><h2 class="rv" style="font-size:clamp(32px,4vw,52px)">Bills, GST and site P&amp;L. <em>Three sizes.</em></h2></div>
+  <div class="plans">${CONSTRUCTPRO.map((p, i) => `<div class="card plan rv${i === 1 ? ' pop' : ''}">${i === 1 ? '<span class="badge">Most chosen</span>' : ''}<h3>${esc(p.name)}</h3><span class="band">${esc(p.band)}</span>
+    <span class="amt">${inr(p.monthly)}<small>/month</small></span><span class="tot">${inr(p.monthly * 1.18)} with GST</span>
+    <ul><li>Or buy once: ${inr(p.licence)}</li><li>Setup ${inr(p.setup)}, one time</li><li>RA bills, GST, TDS, site P&amp;L</li></ul>
+    <a class="btn ${i === 1 ? 'btn-p' : 'btn-s'}" href="/contact.html?p=ConstructPro">Choose this</a></div>`).join('')}</div>
+  <p class="center muted" style="margin-top:18px;font-size:15px">Take Workforce and ConstructPro together: <b style="color:var(--go)">25% off ConstructPro</b>.</p>
 </div></section>
 <section class="sec-tight"><div class="wrap" style="max-width:860px">
-  <h2 style="font-size:24px;margin-bottom:14px">Add-ons</h2>
+  <h2 style="font-size:28px;margin-bottom:14px">Add-ons</h2>
   <table class="tbl"><thead><tr><th>Add-on</th><th>Price</th><th>Billed</th></tr></thead><tbody>${ADDONS.filter(([a]) => !/WhatsApp|SMS/i.test(a)).map(([a, p, b]) => `<tr><td>${esc(a)}</td><td data-label="Price">${esc(p)}</td><td data-label="Billed">${esc(b)}</td></tr>`).join('')}</tbody></table>
   <div style="margin-top:40px">${faq(TERMS.map(([q, a]) => [q, esc(a)]))}</div>
 </div></section>
-${cta('Not sure which <em>plan?</em>', 'Tell us your headcount and duties. We quote the exact figure, with GST, the same day.')}`,
+${cta('Want it in <em>writing?</em>', 'Tell us your headcount. We send the exact quote, with GST, the same day.')}`,
 };
 
 /* ═══ CUSTOM SOFTWARE ══════════════════════════════════════════════════ */
