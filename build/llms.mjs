@@ -4,6 +4,7 @@
 import { SITE } from './site.mjs';
 import { SLABS, CONSTRUCTPRO, TERMS } from './pricing-data.mjs';
 import { CLIENTS } from './clients-data.mjs';
+import { GUIDES } from './guides.mjs';
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const U = (p) => SITE.domain + '/' + p;
 
@@ -37,6 +38,9 @@ ${SLABS.map((s) => `- Workforce ${s.name} (${s.band}): ${inr(s.monthFloor)}/mont
 ${CONSTRUCTPRO.map((p) => `- ConstructPro ${p.name} (${p.band}): ${inr(p.monthly)}/month, ${inr(p.yearly)}/year, or ${inr(p.licence)} one-time + ${inr(p.amc)}/year AMC. Setup ${inr(p.setup)}.`).join('\n')}
 - Workforce and ConstructPro together: 25% off ConstructPro.
 - Full pricing: ${U('pricing.html')}
+
+## Guides (one question each)
+${GUIDES.map((g) => `- [${g.meta.title.split(' — ')[0]}](${U(g.meta.path)}): ${g.meta.desc}`).join('\n')}
 
 ## Pages
 - [Home](${SITE.domain}/)

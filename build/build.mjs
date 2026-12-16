@@ -6,10 +6,11 @@ import { fileURLToPath } from 'url';
 import { page, redirect, SITE } from './site.mjs';
 import { PAGES, REDIRECTS } from './pages.mjs';
 import { llms } from './llms.mjs';
+import { GUIDES } from './guides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const built = [];
-for (const { meta, body } of PAGES) {
+for (const { meta, body } of [...PAGES, ...GUIDES]) {
   const html = page(meta, body);
   fs.writeFileSync(path.join(ROOT, meta.path), html);
   built.push([meta.path, html.length]);

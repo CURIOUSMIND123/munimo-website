@@ -15,6 +15,8 @@ node build/build.mjs      # rewrites every page, the redirects, sitemap.xml and 
 | --- | --- |
 | Header, footer, the enquiry form, the call-to-action band | `build/site.mjs` |
 | Any page's words or screens | `build/pages.mjs` |
+| Guides (one search question per page) | `build/guides.mjs` |
+| Facts for AI assistants (`llms.txt`) | `build/llms.mjs` (built from the same prices) |
 | Prices | `build/pricing-data.mjs` |
 | Customer quotes (real people only) | `build/clients-data.mjs` |
 | Colours, type, components | `assets/m.css` |
@@ -28,3 +30,11 @@ small redirect pages so old links keep working.
 The old in-browser demo apps (web-app, lite-app, demos) were removed on 16 Dec 2026:
 only what is real and available is on the site. Live demos are links from the
 Control Center (live.munimo.online).
+
+## Being found (Google and AI assistants)
+
+- Every page carries one JSON-LD graph (organisation, page, breadcrumb, products with prices, FAQ).
+- `robots.txt` allows every search and AI crawler by name; `llms.txt` / `llms-full.txt` are the facts.
+- Guides answer one question each, answer first — add one per real question customers ask.
+- After publishing: `node build/indexnow.mjs` tells Bing and others at once. Google: add the site
+  in Search Console (owner's Google account) and submit `sitemap.xml`.

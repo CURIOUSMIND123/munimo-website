@@ -103,6 +103,7 @@ function footer() {
       <p style="margin-top:12px;max-width:300px">Software for contractors who run people in the field. A product of ${SITE.legal}.</p></div>
     <div><h4>Products</h4><a href="/workforce.html">Workforce</a><a href="/cash-book.html">Khata</a><a href="/full-erp.html">ConstructPro</a><a href="/custom-software.html">Custom software</a></div>
     <div><h4>Company</h4><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a></div>
+    <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a></div>
     <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
   <div class="big" aria-hidden="true">Munimo<em>.</em></div>
