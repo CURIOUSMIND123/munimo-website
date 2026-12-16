@@ -27,29 +27,58 @@ export const ICON = {
 };
 export const ic = (k) => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span>`;
 
+const ORG_ID = SITE.domain + '/#org';
+/* One graph per page: who we are, the site, this page and where it sits, plus
+   whatever the page adds (products with prices, FAQ, reviews). Search engines
+   and AI assistants read this, so it only ever states what is on the page. */
+export function graph({ title, desc, path, schema }) {
+  const url = SITE.domain + '/' + (path === 'index.html' ? '' : path);
+  const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.domain + '/' }];
+  if (path !== 'index.html') crumbs.push({ '@type': 'ListItem', position: 2, name: title.split(' — ')[0], item: url });
+  return { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Organization', '@id': ORG_ID, name: SITE.legal, alternateName: 'Munimo', url: SITE.domain + '/', logo: SITE.domain + '/assets/munimo-logo.svg',
+      email: SITE.email, telephone: SITE.tel, foundingLocation: 'Noida, India', areaServed: 'IN',
+      address: { '@type': 'PostalAddress', streetAddress: 'Jaypee Aman, Sector 151', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', postalCode: '201310', addressCountry: 'IN' },
+      contactPoint: [{ '@type': 'ContactPoint', telephone: SITE.tel, contactType: 'sales', areaServed: 'IN', availableLanguage: ['en', 'hi'] }],
+      identifier: { '@type': 'PropertyValue', propertyID: 'Udyam', value: SITE.udyam },
+      brand: { '@type': 'Brand', name: 'Munimo' } },
+    { '@type': 'WebSite', '@id': SITE.domain + '/#site', url: SITE.domain + '/', name: 'Munimo', publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
+    { '@type': 'WebPage', '@id': url + '#page', url, name: title, description: desc, isPartOf: { '@id': SITE.domain + '/#site' }, about: { '@id': ORG_ID }, inLanguage: 'en-IN',
+      primaryImageOfPage: SITE.domain + '/assets/og-cover.png', dateModified: new Date().toISOString().slice(0, 10),
+      breadcrumb: { '@type': 'BreadcrumbList', itemListElement: crumbs } },
+    ...(schema || []),
+  ] };
+}
+
 function head({ title, desc, path, schema }) {
   const url = SITE.domain + '/' + (path === 'index.html' ? '' : path);
   return `<!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#fbfbf9">
+<meta name="theme-color" content="#f4f1ea">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Munimo">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE.domain}/assets/og-cover.png">
+<meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE.domain}/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Munimo — every duty proven, every rupee backed"><meta property="og:locale" content="en_IN">
+<meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE.domain}/assets/og-cover.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="alternate" hreflang="en-IN" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
+<link rel="alternate" type="text/markdown" title="Munimo facts for AI assistants" href="/llms.txt">
+<meta name="author" content="${SITE.legal}"><meta name="geo.region" content="IN-UP"><meta name="geo.placename" content="Noida">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/munimo-icon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/m.css">
 <script src="/assets/m.js" defer></script>
-${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
+<noscript><style>.rv{opacity:1;transform:none}.shot-hero .frame{transform:none}.story-pic{display:none}.story-txt .mob{display:block}.story-txt>div{opacity:1;min-height:0}</style></noscript>
+<script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema })).replace(/</g, '\\u003c')}</script>
 </head>
 <body>`;
 }
@@ -76,6 +105,7 @@ function footer() {
     <div><h4>Company</h4><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a></div>
     <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
+  <div class="big" aria-hidden="true">Munimo<em>.</em></div>
   <div class="legal"><span>© ${new Date().getFullYear()} ${SITE.legal} · ${SITE.addr}</span><span>Udyam ${SITE.udyam} · Prices exclude 18% GST</span></div>
 </div></footer>
 <div class="abar"><a class="btn btn-s" href="tel:${SITE.tel}">Call</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>`;
@@ -105,7 +135,7 @@ export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {})
     </div>
     <div class="fld"><label for="f-msg">What should we know? <em>(optional)</em></label><textarea id="f-msg" name="message" placeholder="e.g. 180 bedroll staff on 6 trains out of Dibrugarh"></textarea></div>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn btn-p btn-lg" type="submit">Send — we call within one working day <span class="ar">→</span></button>
+    <button class="btn btn-p btn-lg" type="submit">Send — we call within one working day <span class="ar"></span></button>
     <p class="form-msg" role="alert"></p>
     <p class="muted" style="font-size:13px">Goes straight to our team. No spam, no mailing list.</p>
   </form>
@@ -113,10 +143,10 @@ export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {})
 </div>`;
 }
 
-export const cta = (h = 'See it on your own crew.', p = 'A 20-minute call on your trains, stations or sites. We show the real thing, not slides.') => `
+export const cta = (h = 'See it on your <em>own</em> crew.', p = 'A 20-minute call on your trains, stations or sites. We show the real thing, not slides.') => `
 <section class="sec-tight"><div class="wrap"><div class="cta rv">
-  <div><h2>${h}</h2><p>${p}</p></div>
-  <div class="acts"><a class="btn btn-g btn-lg" href="/contact.html">Book a demo <span class="ar">→</span></a><a class="btn btn-s btn-lg" href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp us</a></div>
+  <h2>${h}</h2><p>${p}</p>
+  <div class="acts"><a class="btn btn-g btn-lg" href="/contact.html">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp us</a></div>
 </div></div></section>`;
 
-export const redirect = (to) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Munimo</title><link rel="canonical" href="${SITE.domain}/${to}"><meta http-equiv="refresh" content="0; url=/${to}"><meta name="robots" content="noindex"></head><body><a href="/${to}">Continue</a></body></html>\n`;
+export const redirect = (to) => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Munimo</title><link rel="canonical" href="${SITE.domain}/${to}"><meta http-equiv="refresh" content="0; url=/${to}"><meta name="robots" content="noindex"></head><body><a href="/${to}">Continue</a></body></html>\n`;

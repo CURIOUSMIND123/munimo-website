@@ -1,0 +1,52 @@
+/* llms.txt — the facts an AI assistant needs to answer questions about Munimo
+   correctly, in plain Markdown (https://llmstxt.org). Built from the same data
+   as the pages, so it can never say a different price. Only what is real. */
+import { SITE } from './site.mjs';
+import { SLABS, CONSTRUCTPRO, TERMS } from './pricing-data.mjs';
+import { CLIENTS } from './clients-data.mjs';
+const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+const U = (p) => SITE.domain + '/' + p;
+
+export function llms(full) {
+  const out = [];
+  out.push(`# Munimo
+
+> Munimo is software for Indian contractors whose people work in the field, made by ${SITE.legal} (Noida, Uttar Pradesh, India). Its main product, Munimo Workforce, proves each duty with the worker's face and GPS from a phone and turns proven duty into payroll. It is in use on Indian Railways contracts (bedroll / on-board housekeeping, station duty, track) and on construction sites.
+
+Contact: ${SITE.telPretty} · ${SITE.email} · WhatsApp ${SITE.telPretty} · ${SITE.addr} · Udyam ${SITE.udyam}
+
+## Products
+- [Munimo Workforce](${U('workforce.html')}): face + GPS attendance and payroll for field crews — bedroll attendants and on-train cleaning (OBHS), station duty and station sanitation, construction sites, engineering workshops, offices and track patrol (trackman). Android app for workers and supervisors; web dashboard for the office.
+- [Munimo Khata](${U('cash-book.html')}): site cash book on the phone — money in and out per site and per person.
+- [Munimo ConstructPro](${U('full-erp.html')}): contractor ERP — running-account (RA) bills, retention, GST returns (GSTR-1, GSTR-3B), TDS section 194C, purchases, stock, subcontractors, site P&L.
+- [Custom software](${U('custom-software.html')}): software built to order by ${SITE.legal} (clinics, schools, HR firms, retailers).
+
+## Key facts about Munimo Workforce
+- Face check on the phone with a blink; photos and screens held up to the camera are detected and sent to the office with the picture.
+- GPS at the start and end: a train duty is checked against the train's own route and timetable (410+ trains built in); stations and sites use fences.
+- One supervisor phone can mark a whole crew by face (kiosk mode); train supervisors start and end their crew on the platform.
+- Works offline: everything is saved on the phone and sent when the network returns.
+- Languages: English, Hindi, Bengali, Assamese.
+- Office: live board of every train run and site, a "Needs you" list of only the duties with a real question, payroll with salary slips, EPF/ESI, bank payout file, reports in Excel and PDF.
+- Train duty is paid by the calendar days the train ran; a late train is answered once for the whole run.
+- Runs on Munimo's cloud in India or on the client's own server; data belongs to the client and exports to Excel.
+- In live use on an Indian Railways contract with 440+ field workers (Adidev Commercials).
+
+## Prices (exclude 18% GST)
+${SLABS.map((s) => `- Workforce ${s.name} (${s.band}): ${inr(s.monthFloor)}/month covering ${s.monthIncl} workers, then ${inr(s.monthRate)} per worker; or ${inr(s.yearFloor)}/year; or ${inr(s.licence)} one-time licence + ${inr(s.amc)}/year AMC from year 2. Setup ${inr(s.setup)}.`).join('\n')}
+${CONSTRUCTPRO.map((p) => `- ConstructPro ${p.name} (${p.band}): ${inr(p.monthly)}/month, ${inr(p.yearly)}/year, or ${inr(p.licence)} one-time + ${inr(p.amc)}/year AMC. Setup ${inr(p.setup)}.`).join('\n')}
+- Workforce and ConstructPro together: 25% off ConstructPro.
+- Full pricing: ${U('pricing.html')}
+
+## Pages
+- [Home](${SITE.domain}/)
+- [Pricing](${U('pricing.html')})
+- [Customers](${U('clients.html')})
+- [Book a demo](${U('contact.html')}): the form goes straight to the team; they call back within one working day.
+`);
+  if (full) {
+    out.push(`## Terms\n${TERMS.map(([k, v]) => `- **${k}:** ${v}`).join('\n')}\n`);
+    out.push(`## What customers say (real, named with permission)\n${CLIENTS.map((c) => `- "${c.quote}" — ${c.name}, ${c.role} (${c.sector})`).join('\n')}\n`);
+  } else out.push(`## Optional\n- [Full facts, terms and customer quotes](${U('llms-full.txt')})\n`);
+  return out.join('\n');
+}

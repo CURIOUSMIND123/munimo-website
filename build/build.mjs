@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { page, redirect, SITE } from './site.mjs';
 import { PAGES, REDIRECTS } from './pages.mjs';
+import { llms } from './llms.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const built = [];
@@ -21,6 +22,13 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="
 ${built.map(([p]) => `  <url><loc>${SITE.domain}/${p === 'index.html' ? '' : p}</loc><lastmod>${today}</lastmod><priority>${p === 'index.html' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
 </urlset>
 `);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
+/* Every search engine and every AI assistant is welcome, by name, so no default
+   block in somebody's crawler can leave Munimo out of an answer. */
+const BOTS = ['Googlebot', 'Bingbot', 'DuckDuckBot', 'YandexBot', 'Applebot', 'Applebot-Extended', 'Google-Extended', 'GoogleOther',
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User',
+  'Meta-ExternalAgent', 'meta-externalfetcher', 'Amazonbot', 'CCBot', 'cohere-ai', 'MistralAI-User', 'YouBot', 'DuckAssistBot', 'Bytespider'];
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n') + `\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n# Facts for AI assistants: ${SITE.domain}/llms.txt\n`);
+fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms());
+fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llms(true));
 console.log('Built ' + built.length + ' pages, ' + Object.keys(REDIRECTS).length + ' redirects');
 for (const [p, n] of built) console.log('  ' + p.padEnd(24) + (n / 1024).toFixed(1) + ' KB');

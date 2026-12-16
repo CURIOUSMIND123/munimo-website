@@ -1,0 +1,52 @@
+# Munimo
+
+> Munimo is software for Indian contractors whose people work in the field, made by Awdhex Technologies (Noida, Uttar Pradesh, India). Its main product, Munimo Workforce, proves each duty with the worker's face and GPS from a phone and turns proven duty into payroll. It is in use on Indian Railways contracts (bedroll / on-board housekeeping, station duty, track) and on construction sites.
+
+Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · Jaypee Aman, Sector 151, Noida, Uttar Pradesh 201310 · Udyam UDYAM-BR-06-0068598
+
+## Products
+- [Munimo Workforce](https://munimo.online/workforce.html): face + GPS attendance and payroll for field crews — bedroll attendants and on-train cleaning (OBHS), station duty and station sanitation, construction sites, engineering workshops, offices and track patrol (trackman). Android app for workers and supervisors; web dashboard for the office.
+- [Munimo Khata](https://munimo.online/cash-book.html): site cash book on the phone — money in and out per site and per person.
+- [Munimo ConstructPro](https://munimo.online/full-erp.html): contractor ERP — running-account (RA) bills, retention, GST returns (GSTR-1, GSTR-3B), TDS section 194C, purchases, stock, subcontractors, site P&L.
+- [Custom software](https://munimo.online/custom-software.html): software built to order by Awdhex Technologies (clinics, schools, HR firms, retailers).
+
+## Key facts about Munimo Workforce
+- Face check on the phone with a blink; photos and screens held up to the camera are detected and sent to the office with the picture.
+- GPS at the start and end: a train duty is checked against the train's own route and timetable (410+ trains built in); stations and sites use fences.
+- One supervisor phone can mark a whole crew by face (kiosk mode); train supervisors start and end their crew on the platform.
+- Works offline: everything is saved on the phone and sent when the network returns.
+- Languages: English, Hindi, Bengali, Assamese.
+- Office: live board of every train run and site, a "Needs you" list of only the duties with a real question, payroll with salary slips, EPF/ESI, bank payout file, reports in Excel and PDF.
+- Train duty is paid by the calendar days the train ran; a late train is answered once for the whole run.
+- Runs on Munimo's cloud in India or on the client's own server; data belongs to the client and exports to Excel.
+- In live use on an Indian Railways contract with 440+ field workers (Adidev Commercials).
+
+## Prices (exclude 18% GST)
+- Workforce Starter (Up to 100 workers): ₹6,500/month covering 76 workers, then ₹85 per worker; or ₹65,000/year; or ₹1,35,000 one-time licence + ₹25,000/year AMC from year 2. Setup ₹15,000.
+- Workforce Growth (101 – 250 workers): ₹15,000/month covering 200 workers, then ₹75 per worker; or ₹1,50,000/year; or ₹2,20,000 one-time licence + ₹40,000/year AMC from year 2. Setup ₹25,000.
+- Workforce Scale (251 – 500 workers): ₹22,000/month covering 338 workers, then ₹65 per worker; or ₹2,20,000/year; or ₹3,80,000 one-time licence + ₹68,000/year AMC from year 2. Setup ₹35,000.
+- Workforce Enterprise (501 – 1,000+ workers): ₹35,000/month covering 636 workers, then ₹55 per worker; or ₹3,50,000/year; or ₹6,50,000 one-time licence + ₹1,15,000/year AMC from year 2. Setup ₹50,000.
+- ConstructPro Single-Site Contractor (Up to 2 sites / 5 admin users): ₹10,000/month, ₹1,00,000/year, or ₹2,00,000 one-time + ₹35,000/year AMC. Setup ₹20,000.
+- ConstructPro Multi-Site Infra / Builder (Up to 5 sites / 15 admin users): ₹18,000/month, ₹1,80,000/year, or ₹3,50,000 one-time + ₹60,000/year AMC. Setup ₹35,000.
+- ConstructPro Enterprise Unlimited (Unlimited sites + dedicated VPS): ₹30,000/month, ₹3,00,000/year, or ₹5,50,000 one-time + ₹95,000/year AMC. Setup ₹50,000.
+- Workforce and ConstructPro together: 25% off ConstructPro.
+- Full pricing: https://munimo.online/pricing.html
+
+## Pages
+- [Home](https://munimo.online/)
+- [Pricing](https://munimo.online/pricing.html)
+- [Customers](https://munimo.online/clients.html)
+- [Book a demo](https://munimo.online/contact.html): the form goes straight to the team; they call back within one working day.
+
+## Terms
+- **GST and payment:** All rates exclude 18% GST (SAC 998314), which is fully input-tax-credit eligible for GST-registered contractors. Payment is 100% in advance against a formal GST tax invoice, before the tenant is activated.
+- **Annual maintenance:** On a one-time perpetual licence, Year 1 AMC is free. From Year 2 the separate annual AMC shown against each plan is required, to keep cloud servers, Android compatibility, backups and support running.
+- **Data ownership:** Every worker biometric template, GPS log, muster roll and financial ledger stays the sole property of the client, with instant Excel and CSV export at any time.
+- **Quote validity:** Thirty days from issue. Rates are the 2026–27 enterprise schedule.
+
+## What customers say (real, named with permission)
+- "What surprised us was the speed. We would mention something on a call and it would be in the software the same week — not after a change request, a quotation and three months. It stopped feeling like buying software and started feeling like having our own team." — Niptu Paul, Adidev Commercials (Railway contracts)
+- "They took on the whole clinic, not just the accounts. Patient bookings and doctor appointments sit in the same system as our payroll, inventory and finance — so nothing has to be typed twice and the day actually reconciles at the end of it." — Amitabh, Lab Director, Babyscience IVF (Healthcare)
+- "Very happy. The developers understood our requirements properly — not just the school side, but how any business actually needs to run. That knowledge is what made the difference." — Arun Kumar Singh, Paramount Academy (Education)
+- "It was the thought process that stood out. The team gave real input instead of just building what I asked for, and what we ended up with was better than what I had described." — Pankaj Sharma, REZI HR Services (HR services)
+- "Best service. And the three years of AMC is real — things get fixed and changed without an invoice arriving every time I ask a question." — Kiran, Kiran Retailers (Retail)
