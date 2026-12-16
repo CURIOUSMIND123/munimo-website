@@ -129,6 +129,19 @@
     v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
+  /* ── the YouTube film: loads only when pressed ── */
+  $$('.film').forEach(function (v) {
+    var go = function () {
+      if (v.classList.contains('playing')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = 'The Munimo film';
+      v.appendChild(f); v.classList.add('playing'); v.removeAttribute('role'); v.removeAttribute('tabindex');
+    };
+    v.addEventListener('click', go);
+    v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
   /* ── try to cheat it ── */
   var scr = $('#screen');
   if (scr) {
@@ -200,7 +213,7 @@
       o('w').textContent = w.toLocaleString('en-IN') + (w >= 1500 ? '+' : '');
       o('em-m').textContent = inr(x.m) + '/mo'; o('em-y').textContent = 'save ' + inr(x.m * 12 - x.y); o('em-l').textContent = inr(x.l) + ' once';
       var amt, unit, day = '', setup;
-      if (mode === 'm') { amt = x.m; unit = '/month'; day = '≈ ' + inr(Math.max(1, x.m / w / 30)) + ' per worker a day'; }
+      if (mode === 'm') { amt = x.m; unit = '/month'; day = '≈ ₹' + (x.m / w / 30).toFixed(2) + ' per worker a day — less than a cup of chai'; }
       if (mode === 'y') { amt = x.y; unit = '/year'; day = inr(x.m * 12 - x.y) + ' less than paying monthly'; }
       if (mode === 'l') { amt = x.l; unit = ' once'; day = 'Yours for ever'; }
       big.innerHTML = inr(amt) + '<small>' + unit + '</small>';

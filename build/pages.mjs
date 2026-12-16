@@ -23,7 +23,7 @@ const HOME_FAQ = [
   ['What is Munimo?', 'Munimo is software by Awdhex Technologies, Noida, for contractors whose people work in the field. Munimo Workforce proves each duty with the worker’s face and GPS and turns proven duty into payroll; Munimo Khata is a site cash book; Munimo ConstructPro is a contractor ERP for bills, GST and TDS.'],
   ['Which attendance app works for Indian Railways contract staff?', 'Munimo Workforce is used on Indian Railways contracts for bedroll attendants, on-train cleaning (OBHS), station duty and track staff. It checks the boarding station and destination by GPS against the train’s own route, works with no signal on moving trains, and pays by the days the train ran.'],
   ['Does it work on construction sites?', 'Yes. Site fences approved by the office, a supervisor’s phone that marks a whole crew by face (kiosk mode), random re-checks during the shift, night shifts and 24-hour sites.'],
-  ['How much does it cost?', 'Munimo Workforce starts at ₹6,500 a month (plus 18% GST) for up to 76 workers, or can be bought once as a perpetual licence. Exact prices for every size are on the pricing page.'],
+  ['How much does it cost?', 'Between ₹55 and ₹85 a worker a month depending on team size (plus 18% GST) — less than one burger meal. The smallest plan is ₹6,500 a month for up to 76 workers. It can also be bought once as a perpetual licence. Exact prices for every size are on the pricing page.'],
   ['Can a photo or video fool the face check?', 'The camera asks for a blink and checks for screens and photos held up to it. Caught attempts are sent to the office with the picture.'],
 ];
 const WF_FAQ = [
@@ -87,88 +87,64 @@ export const pricer = (id) => `<div class="pz rv" data-pz='${PZ}' id="${id}">
   </div>
 </div>`;
 
+export const film = `<div class="film rv" data-yt="TcsdlIyAut0" role="button" tabindex="0" aria-label="Play the 60-second Munimo film">
+    <img src="https://i.ytimg.com/vi/TcsdlIyAut0/oar2.jpg" alt="The Munimo film" loading="lazy" width="360" height="640" onerror="this.src='https://i.ytimg.com/vi/TcsdlIyAut0/hqdefault.jpg'">
+    <div class="play"><span></span></div><div class="vt">▶ The film · 60 s</div>
+  </div>`;
+const GAPS = [
+  ['01', 'Proxy attendance', 'A friend cannot mark for him. The face must match the face on file.'],
+  ['02', 'Photos and screens', 'He must blink. A picture held up is caught and sent to you.'],
+  ['03', 'Wrong place', 'GPS checks the site fence, the station, or the train’s own route.'],
+  ['04', 'No network', 'Recorded on the phone first. Sent when the signal returns.'],
+  ['05', 'Late trains', 'Paid by the train’s own running days, not by argument.'],
+  ['06', 'Payroll errors', 'Slips, EPF/ESI and the bank file come from proven duty only.'],
+];
+const TEAMS = [
+  ['Railway contractors', 'Bedroll, OBHS, station and track staff — boarding to destination.'],
+  ['Construction & infra', 'Site fences, one supervisor phone for the whole crew, night shifts.'],
+  ['Facility & housekeeping', 'Fixed posts with random face checks through the shift.'],
+  ['Security staffing', 'Guards at their post, proven by face and place, round the clock.'],
+  ['Workshops & plants', 'Shift attendance without a punching machine on the wall.'],
+  ['Field teams', 'Anyone who works away from a desk and is paid by the day.'],
+];
 const home = {
-  meta: { path: 'index.html', title: 'Munimo — Face & GPS attendance for railway contractors',
-    desc: 'Proof of every duty: face, GPS and time from the worker’s phone, payroll from proven duty. Live on Indian Railways contracts. Works offline, in four languages.', schema: [WF_APP, KH_APP, CP_APP, faqLd(HOME_FAQ), VIDEO] },
+  meta: { path: 'index.html', title: 'Munimo — Face & GPS attendance with no gaps',
+    desc: 'Attendance with no gaps: face, GPS and time from every worker’s phone, payroll from proven duty. Railways, construction, facility, security and any field team. From ₹55 a worker a month.', schema: [WF_APP, KH_APP, CP_APP, faqLd(HOME_FAQ), VIDEO] },
   body: `
-<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hx">
+<section class="hero"><div class="wrap hx">
   <div>
     <span class="pill"><span class="dot"></span><b>Live</b> on Indian Railways contracts</span>
-    <h1 data-split>Every duty. <em>Proven.</em></h1>
-    <p class="lead rv">Your people mark duty with their face and GPS — on trains, at stations, on sites. You pay only for duty that is proven.</p>
-    <div class="acts rv"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="#watch">▶ Watch it work</a></div>
-    <div class="trust rv"><span>Works with no signal</span><span>Hindi · Bengali · Assamese</span><span>Your data</span></div>
+    <h1 data-split>Attendance with <em>no gaps.</em></h1>
+    <p class="lead rv">Face, GPS and time from every worker’s own phone — on trains, sites, posts and roads. You pay only for duty that is proven.</p>
+    <div class="acts rv"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="#watch">▶ Watch the film</a></div>
+    <p class="hero-price rv">From <b>₹55</b> a worker a month. <span>Less than one burger.</span></p>
   </div>
-  <div class="stage" id="stage"><div class="orbit" aria-hidden="true"></div>${phoneVideo(true)}${chips}</div>
+  <div class="stage" id="stage">${phoneVideo(true)}${chips}</div>
 </div></section>
 
-<div class="marquee" aria-hidden="true"><div class="mq">${[0, 1].map(() => STATIONS.map((x) => `<span>${x}</span><i>◆</i>`).join('')).join('')}</div></div>
-
-<section class="sec-tight"><div class="wrap">
-  <div class="stats">
-    <div class="stat rv"><b data-count="440" data-suf="+">440+</b><span>field workers on one live contract</span></div>
-    <div class="stat rv"><b data-count="410" data-suf="+">410+</b><span>trains in the built-in timetable</span></div>
-    <div class="stat rv"><b data-count="4">4</b><span>languages on the worker’s phone</span></div>
-    <div class="stat rv"><b>0</b><span>paper registers</span></div>
-  </div>
+<section class="proof"><div class="wrap proof-in">
+  <div><b data-count="440" data-suf="+">440+</b><span>workers on one live contract</span></div>
+  <div><b data-count="410" data-suf="+">410+</b><span>trains in the timetable</span></div>
+  <div><b>24×7</b><span>trains, sites and posts</span></div>
+  <div><b>4</b><span>languages on the phone</span></div>
+  <div><b>0</b><span>paper registers</span></div>
 </div></section>
 
 <section class="sec" id="watch"><div class="wrap">
-  <div class="head center"><span class="eyebrow">See it, don’t read it</span><h2 class="rv">Three minutes. <em>The real thing.</em></h2><p class="rv">The worker’s phone on the left, your office on the right — recorded on our live demo.</p></div>
-  ${watch}
+  <div class="head"><span class="eyebrow">Watch</span><h2 class="rv">See it work. <em>Then decide.</em></h2></div>
+  <div class="films">${film}<div>${watch}<p class="cap">Right: the real product, 3:26 — the worker’s phone and your office side by side.</p></div></div>
 </div></section>
 
-<section class="sec"><div class="wrap cheat">
-  <div>
-    <span class="eyebrow">Your turn</span><h2 class="rv" style="margin-top:16px">Go on. <em>Try to cheat it.</em></h2>
-    <p class="lead rv">The three tricks contractors lose money to. Tap one.</p>
-    <div class="tries" style="margin-top:28px">
-      <button class="try" data-t="friend"><span class="e">👥</span><span><b>A friend marks for him</b><span class="k">Ramesh is at home. Suresh shows his face.</span></span></button>
-      <button class="try" data-t="photo"><span class="e">📱</span><span><b>Hold up his photo</b><span class="k">His picture, on another phone.</span></span></button>
-      <button class="try" data-t="home"><span class="e">🏠</span><span><b>Mark from home</b><span class="k">74 km away from the site.</span></span></button>
-    </div>
-    <p class="score" aria-live="polite">Got through: <b id="got">0</b> of 3</p>
-  </div>
-  <div class="screen rv" id="screen">
-    <div class="idle"><b>Pick a trick.</b>Watch what the phone does.</div>
-    <div class="sim" data-s="friend"><div class="cam"><span class="lbl">MATCHING · RAMESH KUMAR</span>${FACE}<div class="box"></div></div>
-      <div class="verdict"><b>✕ Not Ramesh. Nothing recorded.</b><span>The face does not match the face on file. No duty, no pay.</span></div></div>
-    <div class="sim" data-s="photo"><div class="held">${FACE}<div class="glare"></div></div>
-      <div class="verdict"><b>✕ Screen caught.</b><span>The picture goes to your office bell, with the name he tried.</span></div></div>
-    <div class="sim" data-s="home"><div class="mapsim"><svg viewBox="0 0 300 300" aria-hidden="true">
-        <defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgb(232 255 245 / .07)"/></pattern></defs>
-        <rect width="300" height="300" fill="url(#g)"/><path d="M0 210 C80 190 140 230 300 170" stroke="rgb(232 255 245 / .14)" stroke-width="8" fill="none"/>
-        <circle cx="90" cy="200" r="40" fill="rgb(45 212 163 / .1)" stroke="#2dd4a3" stroke-dasharray="5 5"/><text x="90" y="256" fill="#7f918a" font-size="11" text-anchor="middle" font-family="monospace">SITE FENCE</text>
-        <line class="far" x1="90" y1="200" x2="240" y2="70" stroke="#ff5d52" stroke-dasharray="4 5" stroke-width="2"/>
-        <g class="pin"><circle cx="240" cy="70" r="9" fill="#ff5d52"/><circle cx="240" cy="70" r="18" fill="none" stroke="#ff5d52" opacity=".5"/></g>
-        <text x="182" y="128" fill="#ff5d52" font-size="13" font-family="monospace" font-weight="700">74 km</text></svg></div>
-      <div class="verdict"><b>✕ 74 km from the site.</b><span>A day starts only inside the fence your office approved.</span></div></div>
-  </div>
+<section class="sec caught-sec"><div class="wrap">
+  <div class="head"><span class="eyebrow red">Caught on camera</span><h2 class="rv">They tried. <em>The phone said no.</em></h2>
+    <p class="rv">Real attempts from a live contract — a photo or a screen held up to the camera instead of a face. Each one was refused and sent to the office with the picture. Blurred here; your office sees them clearly, with the name.</p></div>
+  <div class="caught rv" aria-label="Eight real attempts, caught">${Array.from({ length: 8 }, (_, i) => `<figure style="--i:${i}"><div class="ct" style="background-position:${(i % 4) * 33.333}% ${i < 4 ? 0 : 100}%"></div><figcaption>Refused · sent to office</figcaption></figure>`).join('')}</div>
 </div></section>
 
-<section class="journey" id="journey"><div class="pin"><div class="wrap">
-  <div class="head" style="margin-bottom:28px"><span class="eyebrow">Keep scrolling</span><h2>One duty. <em>Start to payroll.</em></h2></div>
-  <div class="jgrid">
-    <div>
-      <svg class="route" viewBox="20 50 770 310" aria-label="Train route from Dibrugarh to New Delhi">
-        <path id="rt" class="base" d="M745 90 C690 110 650 150 600 160 S500 170 470 190 S330 250 250 270 S110 300 60 320"/>
-        <path class="lit" id="rtl" d="M745 90 C690 110 650 150 600 160 S500 170 470 190 S330 250 250 270 S110 300 60 320"/>
-        <path class="nosig" id="nosig" d="M440 205 C380 240 330 250 300 258"/>
-        <g class="stn" data-t="0" data-name="DIBRUGARH" data-dy="-22"></g><g class="stn" data-t=".26" data-name="GUWAHATI" data-dy="-22"></g>
-        <g class="stn" data-t=".45" data-name="NEW JALPAIGURI" data-dy="34"></g><g class="stn" data-t="1" data-name="NEW DELHI" data-dy="34"></g>
-        <circle class="train" id="trn" r="9" cx="745" cy="90"/>
-      </svg>
-      <div class="jhud"><div>Time<b id="jt">Day 1 · 18:10</b></div><div>Distance<b id="jk">0 km</b></div><div class="pay">Payroll<b id="jp">₹0</b></div></div>
-    </div>
-    <div class="jsteps">
-      <div class="js" data-at="0"><small>18:10 · DIBRUGARH</small><b>Face + GPS at the platform</b><span>He boards 20505. The duty starts.</span></div>
-      <div class="js" data-at=".35"><small>NIGHT · NO SIGNAL</small><b>Six hours with no network</b><span>Everything is saved on his phone.</span></div>
-      <div class="js" data-at=".7"><small>MORNING · BACK ONLINE</small><b>It all reaches your office</b><span>In order. Nothing lost.</span></div>
-      <div class="js" data-at=".96"><small>13:38 · NEW DELHI</small><b>Ends at the real destination</b><span>Face + GPS again. Duty proven, payroll done.</span></div>
-    </div>
-  </div>
-  <p class="cap">Illustration of a real train duty. Wage shown at ₹600 a day.</p>
-</div></div></section>
+<section class="sec"><div class="wrap">
+  <div class="head"><span class="eyebrow">Every gap, closed</span><h2 class="rv">Six ways money leaks. <em>Six answers.</em></h2></div>
+  <div class="gaps">${GAPS.map(([n, h, p]) => `<div class="gap rv"><span>${n}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+</div></section>
 
 <section class="sec"><div class="wrap">
   <div class="head"><span class="eyebrow">Side by side</span><h2 class="rv">What changes <em>on day one.</em></h2></div>
@@ -176,29 +152,38 @@ const home = {
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head"><span class="eyebrow">Three products, one company</span><h2 class="rv">Start with what <em>hurts</em> most.</h2></div>
-  <div class="prods">
-    <a class="card prod rv" href="/workforce.html">${ic('shield')}<span class="tag">Field attendance & payroll</span><h3>Workforce</h3><p>Face and GPS duty proof for train, station, site and track crews.</p><span class="link">Explore Workforce →</span></a>
-    <a class="card prod rv" href="/cash-book.html">${ic('book')}<span class="tag">Cash book</span><h3>Khata</h3><p>Money in, money out, per site — on the phone.</p><span class="link">Explore Khata →</span></a>
-    <a class="card prod rv" href="/full-erp.html">${ic('doc')}<span class="tag">Contractor ERP</span><h3>ConstructPro</h3><p>RA bills, GST, TDS, purchases, stock and site P&amp;L.</p><span class="link">Explore ConstructPro →</span></a>
-  </div>
-</div></section>
-
-<section class="sec-tight"><div class="wrap" style="max-width:1080px">
-  <p class="feat-q rv">“${esc(CLIENTS[0].quote)}”</p>
-  <div class="who rv" style="margin-top:28px"><i style="background:${CLIENTS[0].tint}">${CLIENTS[0].initials}</i><div><b>${esc(CLIENTS[0].name)}</b><span>${esc(CLIENTS[0].role)} · ${esc(CLIENTS[0].sector)}</span></div></div>
+  <div class="head"><span class="eyebrow">Who it is for</span><h2 class="rv">Any team that works <em>away from a desk.</em></h2></div>
+  <div class="teams">${TEAMS.map(([h, p]) => `<div class="team rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head"><span class="eyebrow">Price</span><h2 class="rv">Your price, <em>in one move.</em></h2></div>
-  ${pricer('home-pz')}
+  <div class="burger rv">
+    <div><span class="eyebrow">Price</span><h2>Less than a burger.<br><em>Per worker. Per month.</em></h2>
+      <p>One fast-food meal costs about ₹200. Munimo costs ₹55 to ₹85 a worker for the whole month — about ₹2.50 a day. Less than a cup of chai.</p></div>
+    <div class="vs"><div class="vs-a"><small>One burger meal</small><b>≈ ₹200</b><span>gone in ten minutes</span></div><div class="vs-b"><small>Munimo, one worker</small><b>₹55–85</b><span>every duty, a whole month</span></div></div>
+  </div>
+  <div style="margin-top:40px">${pricer('home-pz')}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><span class="eyebrow">Three products, one company</span><h2 class="rv">Start with what <em>hurts</em> most.</h2></div>
+  <div class="prods">
+    <a class="card prod rv" href="/workforce.html"><span class="tag">Field attendance & payroll</span><h3>Workforce</h3><p>Face and GPS duty proof for any team in the field.</p><span class="link">Explore →</span></a>
+    <a class="card prod rv" href="/cash-book.html"><span class="tag">Cash book</span><h3>Khata</h3><p>Money in, money out, per site — on the phone.</p><span class="link">Explore →</span></a>
+    <a class="card prod rv" href="/full-erp.html"><span class="tag">Contractor ERP</span><h3>ConstructPro</h3><p>RA bills, GST, TDS, purchases, stock and site P&amp;L.</p><span class="link">Explore →</span></a>
+  </div>
+</div></section>
+
+<section class="sec-tight"><div class="wrap" style="max-width:980px">
+  <p class="feat-q rv">“${esc(CLIENTS[0].quote)}”</p>
+  <div class="who rv" style="margin-top:28px"><i style="background:${CLIENTS[0].tint}">${CLIENTS[0].initials}</i><div><b>${esc(CLIENTS[0].name)}</b><span>${esc(CLIENTS[0].role)} · ${esc(CLIENTS[0].sector)}</span></div></div>
 </div></section>
 
 <section class="sec"><div class="wrap" style="max-width:900px">
   <div class="head"><span class="eyebrow">Plain answers</span><h2 class="rv">Questions, <em>answered.</em></h2></div>
   ${faq(HOME_FAQ)}
 </div></section>
-${cta()}`,
+${cta('See it on your <em>own</em> team.')}`,
 };
 
 /* ═══ WORKFORCE ════════════════════════════════════════════════════════ */
@@ -206,14 +191,14 @@ const wf = {
   meta: { path: 'workforce.html', title: 'Munimo Workforce — face & GPS attendance and payroll',
     desc: 'Attendance for train, station, site and track crews: face check, GPS at the right place, works offline. Payroll, EPF/ESI and bank file from proven duty.', schema: [WF_APP, faqLd(WF_FAQ)] },
   body: `
-<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hx">
+<section class="hero"><div class="wrap hx">
   <div><span class="eyebrow">Munimo Workforce</span>
   <h1 data-split style="font-size:clamp(44px,6.4vw,96px)">Attendance you can show an <em>auditor.</em></h1>
   <p class="lead">For people on trains, at stations, on sites and on the track — where a signed register proves nothing.</p>
   <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="#watch">▶ Watch it work</a></div></div>
-  <div class="stage" id="stage"><div class="orbit" aria-hidden="true"></div>${phoneVideo(true)}${chips}</div>
+  <div class="stage" id="stage">${phoneVideo(true)}${chips}</div>
 </div></section>
-<section class="sec-tight" id="watch"><div class="wrap">${watch}<p class="cap center">${REAL}</p></div></section>
+<section class="sec-tight" id="watch"><div class="wrap"><div class="films">${film}<div>${watch}<p class="cap">${REAL}</p></div></div></div></section>
 
 <section class="sec"><div class="wrap split">
   <div class="rv"><span class="eyebrow">On the worker’s phone</span><h2>A face and a <em>place.</em></h2>
