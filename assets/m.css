@@ -389,3 +389,8 @@ body::before{display:none}
 .guide>div>p,.guide li{font-size:17px;line-height:1.7}
 .guide .tbl td:first-child{font-weight:600}
 .guide .tbl td,.guide .tbl th{text-align:left!important}@media(max-width:640px){.guide .tbl td{text-align:right!important}}
+
+/* last of the soft shadows and frosted glass */
+.plan{box-shadow:none}.plan.pop{box-shadow:8px 8px 0 var(--amber)}
+.prod:hover{box-shadow:none}
+.hd.sc{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 0 var(--ink)}
