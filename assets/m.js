@@ -74,7 +74,7 @@
       btn.disabled = true; var label = btn.innerHTML; btn.textContent = 'Sending…'; msg.textContent = '';
       var data = {}; $$('input,select,textarea', f).forEach(function (el) { if (el.name) data[el.name] = el.value; });
       data.page = location.pathname;
-      fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.success, j: j }; }); })
         .then(function (x) {
           if (!x.ok) throw new Error((x.j && x.j.error) || 'x');
