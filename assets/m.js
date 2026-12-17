@@ -18,16 +18,6 @@
   var mb = $('.menu-b'), mn = $('.mnav');
   if (mb && mn) mb.addEventListener('click', function () { var o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
 
-  /* ── light that follows the pointer (page grid and every card) ── */
-  if (fine && !still) {
-    addEventListener('pointermove', function (e) {
-      document.body.style.setProperty('--mx', e.clientX + 'px'); document.body.style.setProperty('--my', e.clientY + 'px');
-    }, { passive: true });
-    $$('.card').forEach(function (c) {
-      c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--cx', (e.clientX - r.left) + 'px'); c.style.setProperty('--cy', (e.clientY - r.top) + 'px'); });
-    });
-  }
-
   /* ── headlines rise word by word; sections reveal ── */
   $$('[data-split]').forEach(function (h) {
     var i = 0;
@@ -49,7 +39,7 @@
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
-  $$('.rv,[data-split],.shot-hero .frame').forEach(function (el) { if (io && !still) io.observe(el); else el.classList.add('in'); });
+  $$('.rv,[data-split],.shot-hero .frame,.survey').forEach(function (el) { if (io && !still) io.observe(el); else el.classList.add('in'); });
 
   /* ── count-up ── */
   $$('[data-count]').forEach(function (el) {

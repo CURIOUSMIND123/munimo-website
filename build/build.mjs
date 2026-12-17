@@ -7,8 +7,10 @@ import { page, redirect, SITE } from './site.mjs';
 import { PAGES, REDIRECTS } from './pages.mjs';
 import { llms } from './llms.mjs';
 import { GUIDES } from './guides.mjs';
+import { surveySvg } from './survey.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+fs.writeFileSync(path.join(ROOT, 'assets/site-map.svg'), surveySvg());
 const built = [];
 for (const { meta, body } of [...PAGES, ...GUIDES]) {
   const html = page(meta, body);
