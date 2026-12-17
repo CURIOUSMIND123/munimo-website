@@ -46,19 +46,25 @@ const chips = `
     <div class="chip c2"><i>⌖</i><div>At New Delhi platform<small>his train’s real destination</small></div></div>
     <div class="chip c3"><i>⇅</i><div>No signal? Saved<small>sent when network returns</small></div></div>
     <div class="chip c4"><i>₹</i><div>Added to payroll<small>proven duty only</small></div></div>`;
+/* The market, by kind of product (no company names). Prices are the published
+   ones as listed in December 2026, before GST, worked out per worker per month;
+   what each kind does and lacks is from the owner's competitor research. Prices
+   change: re-check before quoting them in a deal. */
+const MKT = ['Face attendance app for contract staff', 'Staff attendance and payroll app', 'GPS tracker for field staff', 'Time-tracking kiosk app'];
 const CMP = [
-  ['Proof he was there', ['n', 'A signature'], ['m', 'A photo anyone can send'], 'His face + GPS, matched'],
-  ['A friend marks for him', ['n', 'Easy'], ['n', 'Easy'], 'Face does not match — refused'],
-  ['No network on the train', ['m', 'Paper works'], ['n', 'Nothing arrives'], 'Saved on the phone, sent later'],
-  ['Train runs 10 hours late', ['n', 'Argue later'], ['n', 'Argue later'], 'Paid by the train’s own days'],
-  ['Month-end payroll', ['n', 'Days of typing'], ['m', 'Days of checking'], 'Slips + bank file in one click'],
-  ['Auditor asks for proof', ['n', 'Hope'], ['m', 'Scroll WhatsApp'], 'Every duty: time, place, face'],
+  ['Price a worker a month', ['m', 'About ₹55–60 for 200 workers (₹69,000 a year base fee)'], ['m', 'About ₹58; ₹117 with face kiosk; about ₹500 more for live GPS'], ['m', '₹270–575'], ['m', 'Free basic; paid about ₹220–970, priced in dollars'], '₹55–85, everything below included'],
+  ['Catches a photo or screen held up', ['y', 'Yes'], ['n', 'No on-phone check'], ['n', 'No face check'], ['m', 'Only on some iPhones'], 'Yes, on budget Android phones'],
+  ['One supervisor phone for a crew with no phones', ['y', 'Shared kiosk'], ['m', 'Kiosk device you buy'], ['n', 'Every worker needs a smartphone'], ['y', 'Shared kiosk'], 'Yes, and men are re-checked during the shift'],
+  ['Train duty, boarding to destination', ['n', 'No'], ['n', 'No'], ['n', 'No'], ['n', 'No'], 'Paid by the train’s own running days'],
+  ['Location switched off on duty', ['n', 'Not rung'], ['n', 'Not rung'], ['m', 'Shown in a report'], ['n', 'Not rung'], 'His phone is rung until it is back on'],
+  ['Payroll with EPF, ESI and bank file', ['n', 'Exports timesheets'], ['y', 'Yes'], ['n', 'No'], ['n', 'No Indian payroll'], 'Yes, from proven duty only'],
 ];
 const mark = { y: '✓', n: '✕', m: '~' };
-export const compare = `<div class="cmp rv" role="table" aria-label="Paper register, Excel and WhatsApp, and Munimo compared">
-  <div class="cmp-r cmp-h" role="row"><span role="columnheader"></span><span role="columnheader">Paper register</span><span role="columnheader">Excel + WhatsApp</span><span role="columnheader">Munimo</span></div>
-  ${CMP.map(([k, a, b, c]) => `<div class="cmp-r" role="row"><span role="rowheader">${k}</span><span role="cell"><i class="${a[0]}">${mark[a[0]]}</i>${a[1]}</span><span role="cell"><i class="${b[0]}">${mark[b[0]]}</i>${b[1]}</span><span role="cell"><i class="y">✓</i>${c}</span></div>`).join('')}
-</div>`;
+export const compare = `<div class="cmp mkt" role="table" aria-label="Munimo compared with four kinds of product on the market">
+  <div class="cmp-r cmp-h" role="row"><span role="columnheader"></span>${MKT.map((m) => `<span role="columnheader">${m}</span>`).join('')}<span role="columnheader">Munimo</span></div>
+  ${CMP.map(([k, ...cols]) => { const mine = cols.pop(); return `<div class="cmp-r" role="row"><span role="rowheader">${k}</span>${cols.map((c, i) => `<span role="cell" data-k="${MKT[i]}"><i class="${c[0]}" aria-hidden="true">${mark[c[0]]}</i>${c[1]}</span>`).join('')}<span role="cell" data-k="Munimo"><i class="y" aria-hidden="true">✓</i>${mine}</span></div>`; }).join('')}
+</div>
+<p class="cap">Kinds of product contractors already use, at their published prices in December 2026, before GST. Prices change; ask each seller.</p>`;
 export const watch = `<div class="vid rv" data-src="/assets/video/demo-wide.mp4" role="button" tabindex="0" aria-label="Play the 3-minute product recording">
     <img src="/assets/video/demo-wide.jpg" alt="Munimo live demo: a worker’s phone beside the office dashboard" width="1280" height="720" loading="lazy">
     <div class="play"><span></span></div><div class="vt">The real product, 3:26, no slides</div>
@@ -186,7 +192,7 @@ const home = {
 </div></section>
 
 <section class="sec sheet-sec"><div class="wrap">
-  <div class="head"><h2>What changes on day one.</h2></div>
+  <div class="head"><h2>What else is on the market.</h2><p class="lead">Four kinds of product contractors already use. Each does part of the job.</p></div>
   ${compare}
 </div></section>
 
@@ -287,7 +293,7 @@ const wf = {
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="head"><span class="eyebrow">Side by side</span><h2 class="rv">What changes <em>on day one.</em></h2></div>
+  <div class="head"><h2>What else is on the market.</h2><p class="lead">Four kinds of product contractors already use. Each does part of the job.</p></div>
   ${compare}
 </div></section>
 <section class="sec"><div class="wrap" style="max-width:820px">
