@@ -31,7 +31,7 @@
     };
     if (btn) btn.addEventListener('click', function () { st.held = !st.held; sync(); });
     if (snd) snd.addEventListener('click', function () { v.muted = false; v.controls = true; v.currentTime = 0; st.held = false; el.classList.add('sound'); sync(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { st.seen = es[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(el);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { st.seen = es[0].isIntersecting; sync(); }, { rootMargin: '300px 0px' }).observe(el);
     else { st.seen = true; sync(); }
   });
 

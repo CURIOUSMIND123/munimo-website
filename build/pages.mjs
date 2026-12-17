@@ -87,9 +87,9 @@ export const pricer = (id) => `<div class="pz rv" data-pz='${PZ}' id="${id}">
   </div>
 </div>`;
 
-export const film = `<div class="film rv" data-yt="TcsdlIyAut0" role="button" tabindex="0" aria-label="Play the 60-second Munimo film">
-    <img src="https://i.ytimg.com/vi/TcsdlIyAut0/oar2.jpg" alt="The Munimo film" loading="eager" width="360" height="640" onerror="this.src='https://i.ytimg.com/vi/TcsdlIyAut0/hqdefault.jpg'">
-    <div class="play"><span></span></div><div class="vt">The film, 60 seconds</div>
+export const film = `<div class="film" data-yt="RXZDZ7Rdojk" role="button" tabindex="0" aria-label="Play the Munimo film on YouTube">
+    <img src="https://i.ytimg.com/vi/RXZDZ7Rdojk/maxresdefault.jpg" alt="The Munimo film: workforce management for every kind of duty" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='https://i.ytimg.com/vi/RXZDZ7Rdojk/hqdefault.jpg'">
+    <div class="play"><span></span></div><div class="vt">The film</div>
   </div>`;
 const GAPS = [
   ['01', 'Proxy attendance', 'A friend cannot mark for him. The face must match the face on file.'],
@@ -108,7 +108,7 @@ const TEAMS = [
   ['Field teams', 'Anyone who works away from a desk and is paid by the day.'],
 ];
 const heroApp = `<figure class="stagex" data-loop aria-label="The Munimo app on a worker’s phone: a train duty with his crew, started by face">
-    <div class="hand"><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" muted loop playsinline preload="metadata" aria-label="Recording of the Munimo Workforce app: train 20503, Dibrugarh to New Delhi, with five crew on duty"></video></div>
+    <div class="hand"><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" autoplay muted loop playsinline preload="auto" aria-label="Recording of the Munimo Workforce app: train 20503, Dibrugarh to New Delhi, with five crew on duty"></video></div>
     <div class="entry" role="group" aria-label="The same duty, as the office receives it">
       <div class="entry-h"><span>Train duty 20503</span><span class="num">05:10 pm</span></div>
       <div class="entry-t">Dibrugarh → New Delhi</div>
@@ -123,7 +123,7 @@ const heroApp = `<figure class="stagex" data-loop aria-label="The Munimo app on 
     <button class="loop-btn" type="button" data-loop-toggle>Pause</button>
   </figure>`;
 const reel = `<figure class="reel" data-loop>
-    <video src="/assets/video/demo-wide.mp4" poster="/assets/video/demo-wide.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="The real product, 3:26: a worker’s phone beside the office dashboard"></video>
+    <video src="/assets/video/demo-wide.mp4" poster="/assets/video/demo-wide.jpg" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="The real product, 3:26: a worker’s phone beside the office dashboard"></video>
     <div class="reel-bar"><button class="btn btn-s" type="button" data-sound>Watch with sound</button><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div>
   </figure>`;
 const home = {
@@ -176,8 +176,8 @@ const home = {
 </div></section>
 
 <section class="sec" id="watch"><div class="wrap">
-  <div class="head split-head"><h2>See it work, then decide.</h2><p class="lead">The real product, 3:26: the worker’s phone and your office side by side. It plays here as you scroll; press for sound.</p></div>
-  <div class="films">${reel}${film}</div>
+  <div class="head split-head"><h2>See it work, then decide.</h2><p class="lead">Left, the film. Right, the real product: the worker’s phone and your office side by side, playing as you scroll.</p></div>
+  <div class="films">${film}${reel}</div>
 </div></section>
 
 <section class="sec"><div class="wrap gaps-w">
@@ -237,7 +237,7 @@ const wf = {
   <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="#watch">▶ Watch it work</a></div></div>
   <div class="stage" id="stage">${phoneVideo(true)}${chips}</div>
 </div></section>
-<section class="sec-tight" id="watch"><div class="wrap"><div class="films">${film}<div>${watch}<p class="cap">${REAL}</p></div></div></div></section>
+<section class="sec-tight" id="watch"><div class="wrap"><div class="films">${film}${reel}</div><p class="cap">${REAL}</p></div></section>
 
 <section class="sec"><div class="wrap split">
   <div class="rv"><span class="eyebrow">On the worker’s phone</span><h2>A face and a <em>place.</em></h2>
