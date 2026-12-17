@@ -18,6 +18,23 @@
   var mb = $('.menu-b'), mn = $('.mnav');
   if (mb && mn) mb.addEventListener('click', function () { var o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
 
+  /* ── videos that play themselves: only on screen, never under reduced motion, always with Pause ── */
+  $$('[data-loop]').forEach(function (el) {
+    var v = $('video', el), btn = $('[data-loop-toggle]', el), snd = $('[data-sound]', el);
+    if (!v) return;
+    var st = { seen: false, held: still };
+    var sync = function () {
+      var run = st.seen && !st.held;
+      el.classList.toggle('is-running', run);
+      if (run) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      if (btn) btn.textContent = st.held ? 'Play' : 'Pause';
+    };
+    if (btn) btn.addEventListener('click', function () { st.held = !st.held; sync(); });
+    if (snd) snd.addEventListener('click', function () { v.muted = false; v.controls = true; v.currentTime = 0; st.held = false; el.classList.add('sound'); sync(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { st.seen = es[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(el);
+    else { st.seen = true; sync(); }
+  });
+
   /* ── headlines rise word by word; sections reveal ── */
   $$('[data-split]').forEach(function (h) {
     var i = 0;

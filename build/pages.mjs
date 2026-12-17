@@ -88,7 +88,7 @@ export const pricer = (id) => `<div class="pz rv" data-pz='${PZ}' id="${id}">
 </div>`;
 
 export const film = `<div class="film rv" data-yt="TcsdlIyAut0" role="button" tabindex="0" aria-label="Play the 60-second Munimo film">
-    <img src="https://i.ytimg.com/vi/TcsdlIyAut0/oar2.jpg" alt="The Munimo film" loading="lazy" width="360" height="640" onerror="this.src='https://i.ytimg.com/vi/TcsdlIyAut0/hqdefault.jpg'">
+    <img src="https://i.ytimg.com/vi/TcsdlIyAut0/oar2.jpg" alt="The Munimo film" loading="eager" width="360" height="640" onerror="this.src='https://i.ytimg.com/vi/TcsdlIyAut0/hqdefault.jpg'">
     <div class="play"><span></span></div><div class="vt">The film, 60 seconds</div>
   </div>`;
 const GAPS = [
@@ -108,15 +108,15 @@ const TEAMS = [
   ['Field teams', 'Anyone who works away from a desk and is paid by the day.'],
 ];
 const PINS = [
-  ['p-gate', '06:58', 'Crew at the gate', 'disc'],
+  ['p-gate', '06:58', 'Crew at gate', 'disc'],
   ['p-start', '07:40', 'Duty start', 'disc on'],
-  ['p-check flip', '11:15', 'Random face check', 'diamond'],
-  ['p-photo', '13:02', 'Photo held up, refused', 'tri'],
+  ['p-check flip', '11:15', 'Face check', 'diamond'],
+  ['p-photo', '13:02', 'Photo refused', 'tri'],
 ];
-const surveyHero = `<figure class="survey" aria-label="A construction site on the survey map, with the duties of one morning pinned where they happened">
-    <img src="/assets/site-map.svg" alt="Survey map of a construction site beside a rail line, its fence drawn in orange" width="1200" height="900" fetchpriority="high">
-    <svg class="route" viewBox="0 0 1200 900" aria-hidden="true"><path d="M760 712 C720 640 690 560 640 470"/></svg>
+const surveyHero = `<figure class="survey" data-loop aria-label="The Munimo app on a worker’s phone, at a construction site on the survey map, with one morning’s duties pinned where they happened">
+    <img class="survey-map" src="/assets/site-map.svg" alt="" width="1200" height="900" fetchpriority="high">
     ${PINS.map(([id, t, l, k], i) => `<span class="pin ${id}" style="--i:${i}"><i class="${k}"></i><b>${t}</b><span>${l}</span></span>`).join('')}
+    <div class="hand"><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" muted loop playsinline preload="auto" aria-label="Recording of the Munimo Workforce app on a worker’s phone: a train duty with his crew, started by face"></video></div>
     <div class="entry" role="group" aria-label="One duty, as the office receives it">
       <div class="entry-h"><span>Duty start</span><span class="num">Thu 17 Dec</span></div>
       <div class="entry-t num">07:40</div>
@@ -128,6 +128,11 @@ const surveyHero = `<figure class="survey" aria-label="A construction site on th
       </dl>
       <div class="entry-f"><span class="ok-chip">Proven</span><span class="num">sent 07:52</span></div>
     </div>
+    <button class="loop-btn" type="button" data-loop-toggle>Pause</button>
+  </figure>`;
+const reel = `<figure class="reel" data-loop>
+    <video src="/assets/video/demo-wide.mp4" poster="/assets/video/demo-wide.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="The real product, 3:26: a worker’s phone beside the office dashboard"></video>
+    <div class="reel-bar"><button class="btn btn-s" type="button" data-sound>Watch with sound</button><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div>
   </figure>`;
 const home = {
   meta: { path: 'index.html', title: 'Munimo — Face & GPS attendance with no gaps',
@@ -149,9 +154,32 @@ const home = {
   </table>
 </div></section>
 
+<section class="sec app-sec"><div class="wrap app-w">
+  <div class="app-t"><h2>The app is the register.</h2>
+    <p class="lead">Every duty is started and ended on a phone, by face, at the right place. You pay only for duty that is proven.</p>
+    <ul class="ticks">
+      <li><b>Blink to prove it is him.</b> Matched on the phone, even with no signal.</li>
+      <li><b>One supervisor phone, the whole crew.</b> Scan each man in and out, seconds a person.</li>
+      <li><b>Duties at my site:</b> every train and crew, with who leads it and when it should end.</li>
+      <li><b>English, Hindi, Bengali, Assamese.</b> Big buttons, few words.</li>
+    </ul></div>
+  <figure class="screens"><img src="/assets/shots/wf-phones.webp" alt="Two screens of the Munimo app: a supervisor’s home with the attendance kiosk, and Duties at my site listing train runs and their crews" width="1200" height="1010" loading="lazy"></figure>
+</div></section>
+
+<section class="sec office-sec"><div class="wrap">
+  <div class="head split-head"><h2>The office sees only what needs it.</h2><p class="lead">Every train run and site with crew, cost and risk. A duty that ended in the wrong place, or never ended, comes to you with the reason.</p></div>
+  <div class="office-g">
+    <figure class="frame tall"><img src="/assets/shots/wf-office.webp" alt="Office dashboard: train runs with supervisor, crew and cost" width="1100" height="1249" loading="lazy"></figure>
+    <div class="office-r">
+      <figure class="frame"><img src="/assets/shots/wf-maps.webp" alt="A worker’s record and his trail on the map, inside and outside the fence" width="1200" height="572" loading="lazy"></figure>
+      <figure class="frame"><img src="/assets/shots/wf-insights.webp" alt="What stands out: the train costing far more than the others, and how many journeys were perfect" width="890" height="330" loading="lazy"></figure>
+    </div>
+  </div>
+</div></section>
+
 <section class="sec" id="watch"><div class="wrap">
-  <div class="head split-head"><h2>See it work, then decide.</h2><p class="lead">The real product, 3:26: the worker’s phone and your office side by side. You pay only for duty that is proven.</p></div>
-  <div class="films"><div>${watch}</div>${film}</div>
+  <div class="head split-head"><h2>See it work, then decide.</h2><p class="lead">The real product, 3:26: the worker’s phone and your office side by side. It plays here as you scroll; press for sound.</p></div>
+  <div class="films">${reel}${film}</div>
 </div></section>
 
 <section class="sec caught-sec"><div class="wrap">
