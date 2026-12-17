@@ -60,7 +60,7 @@ function head({ title, desc, path, schema }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#05080a"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f3efe6"><meta name="color-scheme" content="light">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Munimo">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE.domain}/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Munimo — every duty proven, every rupee backed"><meta property="og:locale" content="en_IN">
@@ -74,10 +74,10 @@ function head({ title, desc, path, schema }) {
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/m.css">
 <script src="/assets/m.js" defer></script>
-<noscript><style>.rv,.chip{opacity:1;transform:none}.shot-hero .frame{transform:none}.js{opacity:1}</style></noscript>
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema })).replace(/</g, '\\u003c')}</script>
 </head>
 <body>`;
@@ -86,12 +86,12 @@ function head({ title, desc, path, schema }) {
 function header(path) {
   const a = ([h, l]) => `<a href="/${h}"${h === path ? ' class="on" aria-current="page"' : ''}>${l}</a>`;
   return `
-<header class="hd"><div class="wrap hd-in">
+<header class="hd"><div class="wrap"><div class="hd-in">
   <a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="28" height="28">Munimo</a>
   <nav class="nav" aria-label="Main">${NAV.map(a).join('')}</nav>
   <div class="hd-cta"><a class="btn btn-s" href="tel:${SITE.tel}">Call us</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>
   <button class="menu-b" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-</div></header>
+</div></div></header>
 <nav class="mnav" aria-label="Menu">${NAV.map(a).join('')}<a href="/custom-software.html">Custom software</a><a class="btn btn-p" href="/contact.html">Book a demo</a></nav>`;
 }
 
@@ -106,14 +106,25 @@ function footer() {
     <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a></div>
     <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
-  <div class="big" aria-hidden="true">Munimo<em>.</em></div>
-  <div class="legal"><span>© ${new Date().getFullYear()} ${SITE.legal} · ${SITE.addr}</span><span>Udyam ${SITE.udyam} · Prices exclude 18% GST</span></div>
+  <div class="big" aria-hidden="true">Munimo</div>
+  <div class="legal"><span>© ${new Date().getFullYear()} ${SITE.legal}</span><span>${SITE.addr}</span><span>Udyam ${SITE.udyam}</span><span>Prices exclude 18% GST</span></div>
 </div></footer>
 <div class="abar"><a class="btn btn-s" href="tel:${SITE.tel}">Call</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>`;
 }
 
+/* The house rules every page follows, applied once here so no page can drift:
+   headings are one roman voice (no emphasised words, no per-page sizes), and a
+   heading carries its own meaning (no small label above it). */
+function tidy(html) {
+  return html
+    .replace(/<(h[123])([^>]*)>([\s\S]*?)<\/\1>/g, (m, t, a, inner) =>
+      `<${t}${a.replace(/\s*style="font-size:[^"]*"/, '').replace(/\s*data-split/, '')}${t === 'h1' && inner.replace(/<[^>]+>/g, '').length > 40 ? ' class="display-s"' : ''}>${inner.replace(/<\/?em>/g, '')}</${t}>`)
+    .replace(/<span class="eyebrow[^"]*"[^>]*>[\s\S]*?<\/span>\s*/g, '')
+    .replace(/\s*<span class="ar"><\/span>/g, '');
+}
+
 export function page(meta, body) {
-  return head(meta) + header(meta.path) + '\n<main>' + body + '</main>' + footer() + '\n</body>\n</html>\n';
+  return head(meta) + header(meta.path) + '\n<a class="skip" href="#main">Skip to content</a>\n<main id="main">' + tidy(body) + '</main>' + footer() + '\n</body>\n</html>\n';
 }
 
 /* The enquiry form. It posts straight to our server; nothing opens a mail app. */
@@ -136,7 +147,7 @@ export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {})
     </div>
     <div class="fld"><label for="f-msg">What should we know? <em>(optional)</em></label><textarea id="f-msg" name="message" placeholder="e.g. 180 bedroll staff on 6 trains out of Dibrugarh"></textarea></div>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn btn-p btn-lg" type="submit">Send — we call within one working day <span class="ar"></span></button>
+    <button class="btn btn-p btn-lg" type="submit">Send, we call within one working day</button>
     <p class="form-msg" role="alert"></p>
     <p class="muted" style="font-size:13px">Goes straight to our team. No spam, no mailing list.</p>
   </form>
@@ -145,9 +156,9 @@ export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {})
 }
 
 export const cta = (h = 'See it on your <em>own</em> crew.', p = 'A 20-minute call on your trains, stations or sites. We show the real thing, not slides.') => `
-<section class="sec-tight"><div class="wrap"><div class="cta rv">
-  <h2>${h}</h2><p>${p}</p>
-  <div class="acts"><a class="btn btn-g btn-lg" href="/contact.html">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp us</a></div>
-</div></div></section>`;
+<section class="cta"><div class="wrap cta-in">
+  <div><h2>${h}</h2><p class="lead">${p}</p></div>
+  <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo</a><a class="btn btn-s btn-lg" href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp us</a></div>
+</div></section>`;
 
 export const redirect = (to) => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Munimo</title><link rel="canonical" href="${SITE.domain}/${to}"><meta http-equiv="refresh" content="0; url=/${to}"><meta name="robots" content="noindex"></head><body><a href="/${to}">Continue</a></body></html>\n`;
