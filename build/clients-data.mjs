@@ -70,10 +70,10 @@ export function tcard(c, feat = false) {
   <div class="tc-stars" aria-label="${c.rating} out of 5">${stars(c.rating)}</div>
   <p class="tc-q">&ldquo;${c.quote}&rdquo;</p>
   <div class="tc-ft">
-    <div class="tc-av">${c.initials}</div>
+    <div class="tc-av" style="background:${c.tint}">${c.initials}</div>
     <div>
       <div class="tc-n">${c.name}</div>
-      <div class="tc-c">${c.role}, ${c.sector}</div>
+      <div class="tc-c">${c.role} &middot; ${c.sector}</div>
     </div>
   </div>
   <p class="tc-what"><b>What we built:</b> ${c.built}</p>
