@@ -132,7 +132,7 @@ export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {})
   const opt = (v, l) => `<option value="${v}"${v === product ? ' selected' : ''}>${l}</option>`;
   return `<div class="card" style="padding:clamp(22px,3vw,32px)">
   <form class="form" id="lead" novalidate>
-    <h3 style="font-size:20px">${title}</h3>
+    <h2 class="form-h">${title}</h2>
     <div class="f2">
       <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><div class="err">Please write your name.</div></div>
       <div class="fld"><label for="f-phone">Mobile</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required><div class="err">10 digits, so we can call you back.</div></div>

@@ -220,7 +220,7 @@
       o('w').textContent = w.toLocaleString('en-IN') + (w >= 1500 ? '+' : '');
       o('em-m').textContent = inr(x.m) + '/mo'; o('em-y').textContent = 'save ' + inr(x.m * 12 - x.y); o('em-l').textContent = inr(x.l) + ' once';
       var amt, unit, day = '', setup;
-      if (mode === 'm') { amt = x.m; unit = '/month'; day = '≈ ₹' + (x.m / w / 30).toFixed(2) + ' per worker a day — less than a cup of chai'; }
+      if (mode === 'm') { amt = x.m; unit = '/month'; day = '≈ ₹' + (x.m / w / 30).toFixed(2) + ' per worker a day (₹' + Math.round(x.m / w) + ' a worker a month)'; }
       if (mode === 'y') { amt = x.y; unit = '/year'; day = inr(x.m * 12 - x.y) + ' less than paying monthly'; }
       if (mode === 'l') { amt = x.l; unit = ' once'; day = 'Yours for ever'; }
       big.innerHTML = inr(amt) + '<small>' + unit + '</small>';

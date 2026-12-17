@@ -67,9 +67,9 @@ const PZ = JSON.stringify(SLABS.map((s) => ({ name: s.name, max: s.max === Infin
 export const pricer = (id) => `<div class="pz rv" data-pz='${PZ}' id="${id}">
   <div class="pz-in">
     <span class="pz-q">How many workers?</span>
-    <div class="pz-n"><span data-o="w">150</span><small>workers</small></div>
-    <input class="range" type="range" min="10" max="1500" step="10" value="150" aria-label="Number of workers">
-    <div class="marks">${[50, 100, 250, 500, 1000].map((n) => `<button type="button" data-w="${n}">${n}</button>`).join('')}</div>
+    <div class="pz-n"><span data-o="w">200</span><small>workers</small></div>
+    <input class="range" type="range" min="10" max="1500" step="10" value="200" aria-label="Number of workers">
+    <div class="marks">${[50, 100, 200, 500, 1000].map((n) => `<button type="button" data-w="${n}">${n}</button>`).join('')}</div>
     <div class="ways" role="group" aria-label="How you pay">
       <button type="button" class="way" data-m="m" aria-pressed="true"><span><b>Pay every month</b><span>Stop any time</span></span><em data-o="em-m"></em></button>
       <button type="button" class="way" data-m="y" aria-pressed="false"><span><b>Pay once a year</b><span>Costs less</span></span><em data-o="em-y"></em></button>
@@ -107,26 +107,18 @@ const TEAMS = [
   ['Workshops & plants', 'Shift attendance without a punching machine on the wall.'],
   ['Field teams', 'Anyone who works away from a desk and is paid by the day.'],
 ];
-const PINS = [
-  ['p-gate', '06:58', 'Crew at gate', 'disc'],
-  ['p-start', '07:40', 'Duty start', 'disc on'],
-  ['p-check flip', '11:15', 'Face check', 'diamond'],
-  ['p-photo', '13:02', 'Photo refused', 'tri'],
-];
-const surveyHero = `<figure class="survey" data-loop aria-label="The Munimo app on a worker’s phone, at a construction site on the survey map, with one morning’s duties pinned where they happened">
-    <img class="survey-map" src="/assets/site-map.svg" alt="" width="1200" height="900" fetchpriority="high">
-    ${PINS.map(([id, t, l, k], i) => `<span class="pin ${id}" style="--i:${i}"><i class="${k}"></i><b>${t}</b><span>${l}</span></span>`).join('')}
-    <div class="hand"><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" muted loop playsinline preload="auto" aria-label="Recording of the Munimo Workforce app on a worker’s phone: a train duty with his crew, started by face"></video></div>
-    <div class="entry" role="group" aria-label="One duty, as the office receives it">
-      <div class="entry-h"><span>Duty start</span><span class="num">Thu 17 Dec</span></div>
-      <div class="entry-t num">07:40</div>
+const heroApp = `<figure class="stagex" data-loop aria-label="The Munimo app on a worker’s phone: a train duty with his crew, started by face">
+    <div class="hand"><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" muted loop playsinline preload="metadata" aria-label="Recording of the Munimo Workforce app: train 20503, Dibrugarh to New Delhi, with five crew on duty"></video></div>
+    <div class="entry" role="group" aria-label="The same duty, as the office receives it">
+      <div class="entry-h"><span>Train duty 20503</span><span class="num">05:10 pm</span></div>
+      <div class="entry-t">Dibrugarh → New Delhi</div>
       <dl class="entry-g">
         <div><dt>Face</dt><dd>Matched, he blinked</dd></div>
-        <div><dt>Place</dt><dd>Inside the site fence</dd></div>
-        <div><dt>Signal</dt><dd>None, saved on the phone</dd></div>
-        <div><dt>Payroll</dt><dd>Added, proven duty</dd></div>
+        <div><dt>Place</dt><dd>Dibrugarh platform</dd></div>
+        <div><dt>Signal</dt><dd>None on the train, saved</dd></div>
+        <div><dt>Crew</dt><dd>5 on duty, by face</dd></div>
       </dl>
-      <div class="entry-f"><span class="ok-chip">Proven</span><span class="num">sent 07:52</span></div>
+      <div class="entry-f"><span class="ok-chip">Proven duty</span><span>goes to payroll</span></div>
     </div>
     <button class="loop-btn" type="button" data-loop-toggle>Pause</button>
   </figure>`;
@@ -141,11 +133,11 @@ const home = {
 <section class="hero home-hero"><div class="wrap hx">
   <div class="hx-t">
     <h1>Attendance with no gaps.</h1>
-    <p class="lead">Face, GPS and time from each worker’s own phone, on trains, sites, posts and roads.</p>
+    <p class="lead">Face, GPS and time from each worker’s own phone. You pay only for duty that is proven.</p>
     <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo</a><a class="btn btn-s btn-lg" href="#watch">Watch the film</a></div>
-    <p class="terms">Live on Indian Railways contracts. From <b>₹55</b> a worker a month, less than one burger.</p>
+    <p class="terms"><b>Live on Indian Railways contracts.</b> On trains, sites, posts and roads. From ₹55 a worker a month.</p>
   </div>
-  ${surveyHero}
+  ${heroApp}
 </div></section>
 
 <section class="ledger-sec"><div class="wrap">
@@ -156,7 +148,7 @@ const home = {
 
 <section class="sec app-sec"><div class="wrap app-w">
   <div class="app-t"><h2>The app is the register.</h2>
-    <p class="lead">Every duty is started and ended on a phone, by face, at the right place. You pay only for duty that is proven.</p>
+    <p class="lead">Every duty is started and ended on a phone, by face, at the right place, even with no signal.</p>
     <ul class="ticks">
       <li><b>Blink to prove it is him.</b> Matched on the phone, even with no signal.</li>
       <li><b>One supervisor phone, the whole crew.</b> Scan each man in and out, seconds a person.</li>
@@ -164,6 +156,12 @@ const home = {
       <li><b>English, Hindi, Bengali, Assamese.</b> Big buttons, few words.</li>
     </ul></div>
   <figure class="screens"><img src="/assets/shots/wf-phones.webp" alt="Two screens of the Munimo app: a supervisor’s home with the attendance kiosk, and Duties at my site listing train runs and their crews" width="1200" height="1010" loading="lazy"></figure>
+</div></section>
+
+<section class="sec caught-sec"><div class="wrap">
+  <div class="head"><h2>They tried. The phone said no.</h2>
+    <p class="lead">Real attempts from a live contract: a photo or a screen held up instead of a face. Each was refused and sent to the office with the picture. Blurred here; your office sees them clearly, with the name.</p></div>
+  <div class="caught" aria-label="Eight real attempts, caught">${Array.from({ length: 8 }, (_, i) => `<figure style="--i:${i}"><div class="ct" style="background-position:${(i % 4) * 33.333}% ${i < 4 ? 0 : 100}%"></div><figcaption>Refused</figcaption></figure>`).join('')}</div>
 </div></section>
 
 <section class="sec office-sec"><div class="wrap">
@@ -182,12 +180,6 @@ const home = {
   <div class="films">${reel}${film}</div>
 </div></section>
 
-<section class="sec caught-sec"><div class="wrap">
-  <div class="head"><h2>They tried. The phone said no.</h2>
-    <p class="lead">Real attempts from a live contract: a photo or a screen held up instead of a face. Each was refused and sent to the office with the picture. Blurred here; your office sees them clearly, with the name.</p></div>
-  <div class="caught" aria-label="Eight real attempts, caught">${Array.from({ length: 8 }, (_, i) => `<figure style="--i:${i}"><div class="ct" style="background-position:${(i % 4) * 33.333}% ${i < 4 ? 0 : 100}%"></div><figcaption>Refused, sent to the office</figcaption></figure>`).join('')}</div>
-</div></section>
-
 <section class="sec"><div class="wrap gaps-w">
   <div class="head"><h2>Six ways money leaks. Six answers.</h2></div>
   <ol class="gaps">${GAPS.map(([, h, p]) => `<li class="gap"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
@@ -203,10 +195,10 @@ const home = {
   <ul class="teams">${TEAMS.map(([h, p]) => `<li class="team"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>
 </div></section>
 
-<section class="field-band" id="price"><div class="wrap">
+<section class="sec price-sec" id="price"><div class="wrap">
   <div class="burger">
     <div><h2>Less than a burger, per worker, per month.</h2>
-      <p class="lead">One fast-food meal costs about ₹200. Munimo costs ₹55 to ₹85 a worker for the whole month, about ₹2.50 a day. Less than a cup of chai.</p></div>
+      <p class="lead">One fast-food meal costs about ₹200. Munimo costs ₹55 to ₹85 a worker for the whole month, about ₹2.50 a day.</p></div>
     <div class="vs"><div class="vs-a"><small>One burger meal</small><b class="num">≈ ₹200</b><span>gone in ten minutes</span></div><div class="vs-b"><small>Munimo, one worker</small><b class="num">₹55–85</b><span>every duty, a whole month</span></div></div>
   </div>
   ${pricer('home-pz')}
