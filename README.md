@@ -31,6 +31,12 @@ The old in-browser demo apps (web-app, lite-app, demos) were removed on 16 Dec 2
 only what is real and available is on the site. Live demos are links from the
 Control Center (live.munimo.online).
 
+## Counting visitors
+
+`assets/count.js` tells our own server which page was opened, where the visitor came from, and presses on
+WhatsApp, call, email and film. No cookie, no name. The numbers are in the Control Center, *Growth agent*.
+A link with `?from=g12` is one of the agent's own posts (number 12).
+
 ## Being found (Google and AI assistants)
 
 - Every page carries one JSON-LD graph (organisation, page, breadcrumb, products with prices, FAQ).

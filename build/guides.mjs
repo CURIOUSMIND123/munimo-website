@@ -33,6 +33,7 @@ ${cta('See it on your <em>own</em> crew.', 'A 20-minute call. We open the real p
 
 const ALL = [
   ['railway-obhs-attendance.html', 'Attendance for OBHS & bedroll staff'],
+  ['railway-tender-gps-face-attendance.html', 'What a railway tender asks for attendance'],
   ['stop-proxy-attendance.html', 'Stopping proxy attendance'],
   ['construction-site-attendance.html', 'Construction site attendance'],
   ['contract-labour-payroll.html', 'Payroll for contract labour'],
@@ -64,6 +65,36 @@ export const GUIDES = [
       ['Can the records be shown to the Railway?', 'Yes. Every duty has its start and end time, the stations, and how it was proven; registers and reports export to Excel and PDF.'],
     ],
     related: rel('railway-obhs-attendance.html'),
+  }),
+
+  guide({
+    path: 'railway-tender-gps-face-attendance.html',
+    title: 'GPS & face attendance in a railway linen tender — Munimo',
+    desc: 'What a 2026 Central Railway linen tender asks a contractor for attendance: GPS with face recognition, where, by when and what a missing attendant costs.',
+    q: 'What does a railway tender ask for GPS and face attendance?',
+    answer: 'A 2026 linen tender of Central Railway, Solapur Division, makes attendance by <b>GPS with face recognition compulsory</b>. Each coach attendant marks it at the start, at one place on the way and at the end. The system must run within 15 days of starting work, and the record is handed in after every trip, in print and as a file. Your own tender may ask for something else: read its attendance clause before you quote a price.',
+    sections: [
+      ['Where it is written', `<p>Tender 3720473/2026, page 24, clause VII. The words are: “GPS based Bio-metric system equipment (with face recognition) / Geo Tag (with face recognition) / any other electronic source (with face recognition) will be arranged by contractor”. The contractor arranges it and pays for it. <a class="link" rel="noopener" href="https://www.tenderfiles.com/tenderdocuments/72026/28/0e3e05cc-ddac-428c-8860-6507666a2877?FileName=1784699932.pdf">Read the tender</a>.</p>`],
+      ['What a missing attendant costs in that tender', `<ul class="ticks">
+        <li><b>₹1,000 for each missing attendant, each day,</b> and the coaches that attendant should have served are not paid (page 25, clause XI).</li>
+        <li><b>₹500</b> when there is no ID card or uniform.</li>
+        <li><b>₹250</b> for each passenger complaint.</li></ul>`],
+      ['Why more tenders may ask for it', `<p>The CAG looked at cleanliness in trains and asked the Railways to have biometric attendance over the mobile network in <b>all cleaning contracts</b>, and to let railway officials check the contractor’s system at regular intervals (Report No. 15 of 2025, page 46, recommendation ii). That is advice to the Railways, not yet a rule for every contract. <a class="link" rel="noopener" href="https://cag.gov.in/en/page-audit-report-15-of-25">Read the CAG report</a>.</p>`],
+      ['Five things to settle before you quote', `<ul class="ticks">
+        <li><b>How many times a trip?</b> Start and end, or also once on the way.</li>
+        <li><b>What about no signal?</b> The record must be kept on the phone and sent later.</li>
+        <li><b>Who holds the phone?</b> Each attendant, or one supervisor for the whole crew.</li>
+        <li><b>What do you hand in?</b> Ask the depot for the form it wants in print, and the kind of file.</li>
+        <li><b>By which day must it run?</b> In this tender, within 15 days of starting work.</li></ul>`],
+      ['How Munimo Workforce fits', `<p>Munimo takes the face with a blink and the GPS place at the start and at the end of a train duty, keeps it with no signal, and lets one supervisor’s phone mark the whole crew. Registers come out in Excel and PDF. <b>One thing to know:</b> bedroll duty is asked at the start and at the end. If your tender asks for a third attendance on the way, tell us before you bid and we agree it with you first.</p>`],
+    ],
+    faqs: [
+      ['Is GPS and face attendance compulsory in every railway tender?', 'No. We read it in this 2026 tender of Solapur Division. Other divisions write their own clause, so read yours.'],
+      ['Does every attendant need a smartphone?', 'Not with Munimo. A train supervisor can mark each crew member by face on one phone.'],
+      ['What if there is no network in the train?', 'Munimo keeps the duty on the phone and sends it when the signal is back.'],
+      ['What did the CAG find about attendance?', 'In one surprise check at Ahmedabad on 12 September 2023, 17 of 88 cleaning staff had really given their biometric attendance (page 23 of the report).'],
+    ],
+    related: rel('railway-tender-gps-face-attendance.html'),
   }),
 
   guide({

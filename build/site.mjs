@@ -76,7 +76,7 @@ function head({ title, desc, path, schema }) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/m.css">
-<script src="/assets/m.js" defer></script>
+<script src="/assets/m.js" defer></script><script src="/assets/count.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema })).replace(/</g, '\\u003c')}</script>
 </head>
