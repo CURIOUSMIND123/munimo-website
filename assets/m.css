@@ -388,7 +388,7 @@ details p { padding-bottom: var(--space-lg); color: var(--color-muted); max-widt
 /* ── narrower screens ── */
 @media (max-width: 75rem) {
   .nav { gap: var(--space-md); }
-  .hd-cta .btn-s { display: none; }
+  .hd-cta .btn-s:not(.live-demo) { display: none; }
 }
 @media (max-width: 60rem) {
   :root { --nav-h: 56px; }

@@ -89,10 +89,10 @@ function header(path) {
 <header class="hd"><div class="wrap"><div class="hd-in">
   <a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="28" height="28">Munimo</a>
   <nav class="nav" aria-label="Main">${NAV.map(a).join('')}</nav>
-  <div class="hd-cta"><a class="btn btn-s" href="tel:${SITE.tel}">Call us</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>
+  <div class="hd-cta"><a class="btn btn-s" href="tel:${SITE.tel}">Call us</a><a class="btn btn-s live-demo" href="https://live.munimo.online/">Live demo</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>
   <button class="menu-b" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></div></header>
-<nav class="mnav" aria-label="Menu">${NAV.map(a).join('')}<a href="/custom-software.html">Custom software</a><a class="btn btn-p" href="/contact.html">Book a demo</a></nav>`;
+<nav class="mnav" aria-label="Menu">${NAV.map(a).join('')}<a href="/custom-software.html">Custom software</a><a href="https://live.munimo.online/">Live demo</a><a class="btn btn-p" href="/contact.html">Book a demo</a></nav>`;
 }
 
 function footer() {
