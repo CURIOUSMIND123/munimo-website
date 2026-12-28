@@ -197,7 +197,7 @@ const home = {
 </div></section>
 
 <section class="sec"><div class="wrap teams-w">
-  <div class="head"><h2>Any team that works away from a desk.</h2><p class="lead">The same face, place and time, set to the way each kind of work runs.</p></div>
+  <div class="head"><h2>Any team that works away from a desk.</h2><p class="lead">One platform, customised for any kind of duty. The same face, place and time, set to the way your work runs.</p></div>
   <ul class="teams">${TEAMS.map(([h, p]) => `<li class="team"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>
 </div></section>
 
@@ -429,12 +429,12 @@ const contact = {
 /* ═══ HELLO: who we are. Every letter of ours links here, so it opens with the voice, then the film, then one thing to press. ═══ */
 const SAY = [['en', 'English', '25 seconds'], ['hi', 'हिन्दी', '25 seconds']];
 const hello = {
-  meta: { path: 'hello.html', title: 'Who we are: Munimo by Awdhex Technologies, Noida', desc: 'Munimo is made by Awdhex Technologies in Noida: attendance by face for people who work away from the office, then register, wages and salary slips. A short voice note and the 3-minute film.',
+  meta: { path: 'hello.html', title: 'Who we are: Munimo by Awdhex Technologies, Noida', desc: 'Munimo is a platform by Awdhex Technologies, Noida, customised for any kind of duty: attendance by face, then register, wages and salary slips. A short voice note and the 3-minute film.',
     schema: [{ '@type': 'AboutPage', '@id': SITE.domain + '/hello#about', url: SITE.domain + '/hello', about: ORG, inLanguage: ['en', 'hi'] }, VIDEO] },
   body: `
 <section class="hero hello" style="padding-bottom:clamp(24px,4vw,48px)"><div class="wrap" style="max-width:1040px">
   <h1>Hello, we are Munimo.</h1>
-  <p class="lead" style="max-width:58ch">We are Awdhex Technologies, a small software company in Noida. We make one app for people who work away from the office: they give their face at the place of work, and your office gets the live screen, the register, the wages and the salary slip.</p>
+  <p class="lead" style="max-width:58ch">We are Awdhex Technologies, a small software company in Noida. We build a platform that can be customised for any kind of duty. People give their face at the place of work, and your office gets the live screen, the register, the wages and the salary slip.</p>
   <div class="voices">${SAY.map(([l, n, t]) => `<div class="card voice"><b lang="${l}">${n}</b><span class="muted">${t}, read by a computer voice</span><audio controls preload="none" src="/assets/social/hello-${l}.mp3" aria-label="Who we are, voice note in ${l === 'hi' ? 'Hindi' : 'English'}"></audio></div>`).join('')}</div>
 </div></section>
 <section class="sec-tight hello"><div class="wrap" style="max-width:1040px">

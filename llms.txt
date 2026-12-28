@@ -1,6 +1,6 @@
 # Munimo
 
-> Munimo is software for Indian contractors whose people work in the field, made by Awdhex Technologies (Noida, Uttar Pradesh, India). Its main product, Munimo Workforce, proves each duty with the worker's face and GPS from a phone and turns proven duty into payroll. It is in use on Indian Railways contracts (bedroll / on-board housekeeping, station duty, track) and on construction sites.
+> Munimo is a workforce platform that can be customised for any kind of duty and attendance, for Indian contractors whose people work in the field. It is built by Awdhex Technologies (Noida, Uttar Pradesh, India). Its main product, Munimo Workforce, proves each duty with the worker's face and GPS from a phone and turns proven duty into payroll. It is in use on Indian Railways contracts (bedroll / on-board housekeeping, station duty, track) and on construction sites.
 
 Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · Jaypee Aman, Sector 151, Noida, Uttar Pradesh 201310 · Udyam UDYAM-BR-06-0068598
 

@@ -12,7 +12,7 @@ export function llms(full) {
   const out = [];
   out.push(`# Munimo
 
-> Munimo is software for Indian contractors whose people work in the field, made by ${SITE.legal} (Noida, Uttar Pradesh, India). Its main product, Munimo Workforce, proves each duty with the worker's face and GPS from a phone and turns proven duty into payroll. It is in use on Indian Railways contracts (bedroll / on-board housekeeping, station duty, track) and on construction sites.
+> Munimo is a workforce platform that can be customised for any kind of duty and attendance, for Indian contractors whose people work in the field. It is built by ${SITE.legal} (Noida, Uttar Pradesh, India). Its main product, Munimo Workforce, proves each duty with the worker's face and GPS from a phone and turns proven duty into payroll. It is in use on Indian Railways contracts (bedroll / on-board housekeeping, station duty, track) and on construction sites.
 
 Contact: ${SITE.telPretty} · ${SITE.email} · WhatsApp ${SITE.telPretty} · ${SITE.addr} · Udyam ${SITE.udyam}
 
