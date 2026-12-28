@@ -1,5 +1,6 @@
 /* The new site's chrome: head, header, footer, the phone action bar and the
    enquiry form. Plain static HTML out; nothing here runs in the browser. */
+import fs from 'node:fs'; import crypto from 'node:crypto';
 export const SITE = {
   name: 'Munimo', legal: 'Awdhex Technologies', domain: 'https://munimo.online',
   wa: '919599942248', tel: '+919599942248', telPretty: '+91 95999 42248', email: 'hello@munimo.online',
@@ -28,11 +29,18 @@ export const ICON = {
 export const ic = (k) => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></span>`;
 
 const ORG_ID = SITE.domain + '/#org';
+/* A page says it changed only on the day its own words changed (build/dates.json), never because the site was built again. */
+export const DATE = '@@DATE@@', DATES = JSON.parse(fs.readFileSync(new URL('./dates.json', import.meta.url), 'utf8'));
+function dated(meta, body, html) {
+  const h = crypto.createHash('sha256').update(meta.title + meta.desc + body).digest('hex').slice(0, 12);
+  if ((DATES[meta.path] || {}).h !== h) { DATES[meta.path] = { h, d: new Date().toISOString().slice(0, 10) }; fs.writeFileSync(new URL('./dates.json', import.meta.url), JSON.stringify(DATES, null, 1) + '\n'); }
+  return html.split(DATE).join(DATES[meta.path].d);
+}
 /* One graph per page: who we are, the site, this page and where it sits, plus
    whatever the page adds (products with prices, FAQ, reviews). Search engines
    and AI assistants read this, so it only ever states what is on the page. */
 export function graph({ title, desc, path, schema }) {
-  const url = SITE.domain + '/' + (path === 'index.html' ? '' : path);
+  const url = SITE.domain + '/' + (path === 'index.html' ? '' : path === 'hello.html' ? 'hello' : path);
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.domain + '/' }];
   if (path !== 'index.html') crumbs.push({ '@type': 'ListItem', position: 2, name: title.split(' — ')[0], item: url });
   return { '@context': 'https://schema.org', '@graph': [
@@ -41,17 +49,18 @@ export function graph({ title, desc, path, schema }) {
       address: { '@type': 'PostalAddress', streetAddress: 'Jaypee Aman, Sector 151', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', postalCode: '201310', addressCountry: 'IN' },
       contactPoint: [{ '@type': 'ContactPoint', telephone: SITE.tel, contactType: 'sales', areaServed: 'IN', availableLanguage: ['en', 'hi'] }],
       identifier: { '@type': 'PropertyValue', propertyID: 'Udyam', value: SITE.udyam },
+      sameAs: ['https://www.youtube.com/@Munimo.online'],
       brand: { '@type': 'Brand', name: 'Munimo' } },
     { '@type': 'WebSite', '@id': SITE.domain + '/#site', url: SITE.domain + '/', name: 'Munimo', publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
     { '@type': 'WebPage', '@id': url + '#page', url, name: title, description: desc, isPartOf: { '@id': SITE.domain + '/#site' }, about: { '@id': ORG_ID }, inLanguage: 'en-IN',
-      primaryImageOfPage: SITE.domain + '/assets/og-cover.png', dateModified: new Date().toISOString().slice(0, 10),
+      primaryImageOfPage: SITE.domain + '/assets/og-cover.png', dateModified: DATE,
       breadcrumb: { '@type': 'BreadcrumbList', itemListElement: crumbs } },
     ...(schema || []),
   ] };
 }
 
 function head({ title, desc, path, schema }) {
-  const url = SITE.domain + '/' + (path === 'index.html' ? '' : path);
+  const url = SITE.domain + '/' + (path === 'index.html' ? '' : path === 'hello.html' ? 'hello' : path);
   return `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -102,8 +111,8 @@ function footer() {
     <div><a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="26" height="26">Munimo</a>
       <p style="margin-top:12px;max-width:300px">Software for contractors who run people in the field. A product of ${SITE.legal}.</p></div>
     <div><h4>Products</h4><a href="/workforce.html">Workforce</a><a href="/cash-book.html">Khata</a><a href="/full-erp.html">ConstructPro</a><a href="/custom-software.html">Custom software</a></div>
-    <div><h4>Company</h4><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a></div>
-    <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a></div>
+    <div><h4>Company</h4><a href="/hello">Who we are</a><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a></div>
+    <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/security-guard-attendance.html">Security guard attendance</a><a href="/housekeeping-staff-attendance.html">Housekeeping staff attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a></div>
     <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
   <div class="big" aria-hidden="true">Munimo</div>
@@ -124,7 +133,7 @@ function tidy(html) {
 }
 
 export function page(meta, body) {
-  return head(meta) + header(meta.path) + '\n<a class="skip" href="#main">Skip to content</a>\n<main id="main">' + tidy(body) + '</main>' + footer() + '\n</body>\n</html>\n';
+  return dated(meta, body, head(meta) + header(meta.path) + '\n<a class="skip" href="#main">Skip to content</a>\n<main id="main">' + tidy(body) + '</main>' + footer() + '\n</body>\n</html>\n');
 }
 
 /* The enquiry form. It posts straight to our server; nothing opens a mail app. */

@@ -2,17 +2,17 @@
    Each opens with a direct answer (what Google and AI assistants quote), then
    the practical how-to, what to check, and an FAQ. Everything said here is true
    of the work and of Munimo today — no invented numbers. */
-import { SITE, esc, cta } from './site.mjs';
+import { SITE, DATE, esc, cta } from './site.mjs';
 import { SLABS } from './pricing-data.mjs';
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const ORG = { '@id': SITE.domain + '/#org' };
 
-function guide({ path, title, desc, q, answer, sections, faqs, related }) {
+function guide({ path, title, desc, q, answer, sections, faqs, related, since = '2026-12-16' }) {
   const url = SITE.domain + '/' + path;
   const schema = [
     { '@type': 'Article', '@id': url + '#article', headline: q, description: desc, author: ORG, publisher: ORG, mainEntityOfPage: url,
-      datePublished: '2026-12-16', dateModified: new Date().toISOString().slice(0, 10), inLanguage: 'en-IN', image: SITE.domain + '/assets/og-cover.png' },
+      datePublished: since, dateModified: DATE, inLanguage: 'en-IN', image: SITE.domain + '/assets/og-cover.png' },
     { '@type': 'FAQPage', mainEntity: [[q, answer.replace(/<[^>]+>/g, '')], ...faqs].map(([n, a]) => ({ '@type': 'Question', name: n, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
   ];
   const body = `
@@ -34,6 +34,8 @@ ${cta('See it on your <em>own</em> crew.', 'A 20-minute call. We open the real p
 const ALL = [
   ['railway-obhs-attendance.html', 'Attendance for OBHS & bedroll staff'],
   ['railway-tender-gps-face-attendance.html', 'What a railway tender asks for attendance'],
+  ['security-guard-attendance.html', 'Security guard attendance at many sites'],
+  ['housekeeping-staff-attendance.html', 'Housekeeping staff attendance for the client’s bill'],
   ['stop-proxy-attendance.html', 'Stopping proxy attendance'],
   ['construction-site-attendance.html', 'Construction site attendance'],
   ['contract-labour-payroll.html', 'Payroll for contract labour'],
@@ -42,8 +44,61 @@ const rel = (p) => ALL.filter(([h]) => h !== p);
 
 export const GUIDES = [
   guide({
+    path: 'security-guard-attendance.html', since: '2026-12-28',
+    title: 'Security guard attendance app for many client sites — Munimo',
+    desc: 'How a security agency knows who stands at each gate now: attendance by face inside the site’s fence, a second check during the shift, a register for the client and wages.',
+    q: 'How do security agencies track guard attendance at many client sites?',
+    answer: 'Let every guard start and end the shift <b>by face on a phone, inside the client site’s GPS fence</b>, and ask for the face again once during the shift. The office then sees on one screen who is on duty now at which site, and the same record makes the client’s register and the guard’s wages. A gate register or a WhatsApp photo cannot do this: either can be filled in later or sent from somewhere else.',
+    sections: [
+      ['Where a guard register fails', `<ul class="ticks">
+        <li><b>The empty gate.</b> The office learns from the client that nobody came.</li>
+        <li><b>The friend who signs.</b> One name, another person, or the same person at two posts.</li>
+        <li><b>Present at eight, gone at ten.</b> A start is recorded, the shift is not.</li>
+        <li><b>The bill.</b> The client doubts one night, and the only proof is a signature.</li></ul>`],
+      ['What the attendance must hold', `<table class="tbl"><thead><tr><th>Question of the client</th><th>What answers it</th></tr></thead><tbody>
+        <tr><td>Was it the right guard?</td><td data-label="Answer">The face with a blink, compared on the phone</td></tr>
+        <tr><td>At our gate?</td><td data-label="Answer">GPS inside the fence drawn for that site; from elsewhere nothing is recorded</td></tr>
+        <tr><td>The whole shift?</td><td data-label="Answer">A second face check at a time the guard does not know</td></tr>
+        <tr><td>With a fake GPS app?</td><td data-label="Answer">The duty does not start while one is on, and the office sees who tried</td></tr>
+        <tr><td>No signal in the basement?</td><td data-label="Answer">Saved on the phone with the real time, sent when the signal is back</td></tr></tbody></table>`],
+      ['Night shifts and relievers', `<p>A night shift belongs to the day it started, so the register must not cut it at midnight. A reliever is marked by their own face at that site, so the bill shows who really stood there. A guard without a smartphone is marked on the supervisor’s phone.</p>`],
+      ['How Munimo Workforce does it', `<p>One app for the guards and one screen for the office: who is on duty now at every site, the month’s register for each client in PDF and Excel, then wages, EPF, ESI, salary slips and the bank file from the same record. The phone app speaks English, Hindi, Bengali and Assamese. The price is ₹${SLABS[3].monthRate} to ₹${SLABS[0].monthRate} a worker a month, at least ${inr(SLABS[0].monthFloor)} a month, plus 18% GST and a one-time setup. <a class="link" href="/pricing.html">See your price</a> or <a class="link" href="/hello">hear who we are</a>.</p>`],
+    ],
+    faqs: [
+      ['Does every guard need a smartphone?', 'No. One phone at the site can mark all guards by face.'],
+      ['Can a guard mark attendance from home?', 'Not at a site with a fence. The phone says how far away it is and records nothing, and a duty does not start while a fake GPS app is on.'],
+      ['Can we give the client a monthly register?', 'Yes. A line for each guard and a box for each day, one register per site and month, in PDF and Excel.'],
+      ['Does it also make the wages?', 'Yes. Days, EPF and ESI, deductions, salary slips and the bank file come from the same attendance.'],
+    ],
+    related: rel('security-guard-attendance.html'),
+  }),
+  guide({
+    path: 'housekeeping-staff-attendance.html', since: '2026-12-28',
+    title: 'Housekeeping & facility staff attendance app — Munimo',
+    desc: 'How housekeeping and facility companies prove staff attendance to the client: face at the site, a second check in the shift, one register per client, then wages.',
+    q: 'How do housekeeping and facility companies prove staff attendance to a client?',
+    answer: 'Give the client a register that stands on <b>a face given at the client’s own place</b>: each worker is marked by face inside the site’s fence at the start and at the end, asked for the face once more during the shift, and listed by day and by site. When the client counts the people on the floor, the list and the floor show the same number.',
+    sections: [
+      ['What happens when nobody compares', `<p>In a surprise check at Ahmedabad station on 12 September 2023 the attendance software showed all 88 cleaning staff of the evening shift as in. Only 17 had really given their attendance. It stands on page 23 of <a class="link" href="https://cag.gov.in/en/page-audit-report-15-of-25" rel="noopener">CAG Report No. 15 of 2025</a>. In Hyderabad two sanitation supervisors were held in 2024 for copying the fingerprints of absent workers; the city’s loss was put at about ₹86.4 lakh in two years (<a class="link" href="https://telanganatoday.com/synthetic-fingerprint-fraud-costs-ghmc-rs-86-4-lakh" rel="noopener">Telangana Today, 1 March 2024</a>).</p><p>A machine at the door is no proof by itself. The question is whether it knows the person, the place and the hour.</p>`],
+      ['The register a client accepts', `<ul class="ticks">
+        <li><b>One register for each client and site,</b> not one list for the whole company.</li>
+        <li><b>A line for each person, a box for each day,</b> with half days and night shifts as they were.</li>
+        <li><b>How each day was proven:</b> by face at the site, by the supervisor’s phone, or entered by the office.</li>
+        <li><b>The same figures as the wages.</b> When the bill, the register and the salary slip come from one record, they cannot disagree.</li></ul>`],
+      ['One phone for the whole crew', `<p>Most cleaners need no smartphone. The supervisor’s phone stands at the entrance and marks each person by face in a few seconds. During the shift the phone rings once and the crew is checked again. Where the signal is weak, everything is saved on the phone and sent later.</p>`],
+      ['How Munimo Workforce does it', `<p>Face with a blink, a fence for each site, a second check, one live screen for all clients, a register per site in PDF and Excel, then wages, EPF, ESI, salary slips and the bank file. It also does railway coach and on-board cleaning, where the place is a moving train: <a class="link" href="/railway-obhs-attendance.html">OBHS attendance</a>. The price is ₹${SLABS[3].monthRate} to ₹${SLABS[0].monthRate} a worker a month, at least ${inr(SLABS[0].monthFloor)} a month, plus 18% GST and a one-time setup. <a class="link" href="/pricing.html">See your price</a> or <a class="link" href="/hello">hear who we are</a>.</p>`],
+    ],
+    faqs: [
+      ['How is a surprise check by the client answered?', 'Open the live screen: it shows who is on duty now at that site, with the time each person came.'],
+      ['Can the same person be on the list twice?', 'The same face under a second name is noticed when the person is enrolled, and the office is shown both photos.'],
+      ['Do cleaners need their own phones?', 'No. One supervisor’s phone can mark the whole crew by face.'],
+      ['What does it cost for 200 people?', 'The pricing page shows the exact price for every size, with GST, by the month, by the year or as a licence bought once.'],
+    ],
+    related: rel('housekeeping-staff-attendance.html'),
+  }),
+  guide({
     path: 'railway-obhs-attendance.html',
-    title: 'OBHS & bedroll staff attendance: how to prove it — Munimo',
+    title: 'OBHS attendance app: prove bedroll & on-board staff — Munimo',
     desc: 'How OBHS, bedroll and on-train cleaning contractors prove each attendant’s duty from boarding to destination with face, GPS and the timetable.',
     q: 'How do railway OBHS and bedroll contractors prove their staff’s attendance?',
     answer: 'Record each attendant’s duty on a phone at the two moments that matter: <b>boarding</b> (his face plus GPS at the boarding station) and <b>arrival</b> (his face plus GPS at the destination). Check both positions against the train’s own route and timetable, store everything offline because there is no signal on a moving train, and pay by the calendar days the train actually ran. A hand-signed register proves none of this; a phone record does.',
@@ -99,7 +154,7 @@ export const GUIDES = [
 
   guide({
     path: 'stop-proxy-attendance.html',
-    title: 'How to stop proxy attendance of field workers — Munimo',
+    title: 'How to stop proxy attendance of contract workers — Munimo',
     desc: 'Ways to stop proxy attendance for field and site workers in India: face check with liveness, GPS fences, random re-checks — and what each stops.',
     q: 'How do you stop proxy attendance for field and site workers?',
     answer: 'Combine three checks no one person can fake for another: a <b>face check with a blink</b> (liveness) so a photo will not pass, <b>GPS inside the site or station fence</b> so the mark is made where the work is, and <b>random re-checks during the shift</b> so a man who marked in and left is caught. Add detection of screens and photos held up to the camera, and send every caught attempt to the office with the picture.',

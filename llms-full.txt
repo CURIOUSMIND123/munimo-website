@@ -5,7 +5,7 @@
 Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · Jaypee Aman, Sector 151, Noida, Uttar Pradesh 201310 · Udyam UDYAM-BR-06-0068598
 
 ## Products
-- [Munimo Workforce](https://munimo.online/workforce.html): face + GPS attendance and payroll for field crews — bedroll attendants and on-train cleaning (OBHS), station duty and station sanitation, construction sites, engineering workshops, offices and track patrol (trackman). Android app for workers and supervisors; web dashboard for the office.
+- [Munimo Workforce](https://munimo.online/workforce.html): face + GPS attendance and payroll for field crews — security guards, housekeeping and facility staff at client sites, bedroll attendants and on-train cleaning (OBHS), station duty and station sanitation, construction sites, engineering workshops, offices and track patrol (trackman). Android app for workers and supervisors; web dashboard for the office.
 - [Munimo Khata](https://munimo.online/cash-book.html): site cash book on the phone — money in and out per site and per person.
 - [Munimo ConstructPro](https://munimo.online/full-erp.html): contractor ERP — running-account (RA) bills, retention, GST returns (GSTR-1, GSTR-3B), TDS section 194C, purchases, stock, subcontractors, site P&L.
 - [Custom software](https://munimo.online/custom-software.html): software built to order by Awdhex Technologies (clinics, schools, HR firms, retailers).
@@ -33,14 +33,17 @@ Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · J
 - Full pricing: https://munimo.online/pricing.html
 
 ## Guides (one question each)
-- [OBHS & bedroll staff attendance: how to prove it](https://munimo.online/railway-obhs-attendance.html): How OBHS, bedroll and on-train cleaning contractors prove each attendant’s duty from boarding to destination with face, GPS and the timetable.
+- [Security guard attendance app for many client sites](https://munimo.online/security-guard-attendance.html): How a security agency knows who stands at each gate now: attendance by face inside the site’s fence, a second check during the shift, a register for the client and wages.
+- [Housekeeping & facility staff attendance app](https://munimo.online/housekeeping-staff-attendance.html): How housekeeping and facility companies prove staff attendance to the client: face at the site, a second check in the shift, one register per client, then wages.
+- [OBHS attendance app: prove bedroll & on-board staff](https://munimo.online/railway-obhs-attendance.html): How OBHS, bedroll and on-train cleaning contractors prove each attendant’s duty from boarding to destination with face, GPS and the timetable.
 - [GPS & face attendance in a railway linen tender](https://munimo.online/railway-tender-gps-face-attendance.html): What a 2026 Central Railway linen tender asks a contractor for attendance: GPS with face recognition, where, by when and what a missing attendant costs.
-- [How to stop proxy attendance of field workers](https://munimo.online/stop-proxy-attendance.html): Ways to stop proxy attendance for field and site workers in India: face check with liveness, GPS fences, random re-checks — and what each stops.
+- [How to stop proxy attendance of contract workers](https://munimo.online/stop-proxy-attendance.html): Ways to stop proxy attendance for field and site workers in India: face check with liveness, GPS fences, random re-checks — and what each stops.
 - [Construction site attendance app for labour](https://munimo.online/construction-site-attendance.html): Attendance for construction labour across sites: face and GPS, one supervisor phone as a kiosk, site fences, night shifts — and how it flows into wages.
 - [Contract labour payroll from attendance](https://munimo.online/contract-labour-payroll.html): Turn field attendance into payroll for contract labour in India: paid days, half days, EPF and ESI, deductions, salary slips and the bank file.
 
 ## Pages
 - [Home](https://munimo.online/)
+- [Who we are](https://munimo.online/hello): who makes Munimo, a 25-second voice note in English and Hindi, and the 3-minute film.
 - [Pricing](https://munimo.online/pricing.html)
 - [Customers](https://munimo.online/clients.html)
 - [Book a demo](https://munimo.online/contact.html): the form goes straight to the team; they call back within one working day.

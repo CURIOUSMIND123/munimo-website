@@ -1,0 +1,210 @@
+{
+ "index.html": {
+  "h": "bfaa27f0d774",
+  "d": "2026-12-28"
+ },
+ "workforce.html": {
+  "h": "7e57629ecdbc",
+  "d": "2026-12-28"
+ },
+ "cash-book.html": {
+  "h": "8c220f556d7b",
+  "d": "2026-12-26"
+ },
+ "full-erp.html": {
+  "h": "ce7efa9c9cb5",
+  "d": "2026-12-26"
+ },
+ "pricing.html": {
+  "h": "8f47f55a5551",
+  "d": "2026-12-26"
+ },
+ "custom-software.html": {
+  "h": "21bf1ef79fed",
+  "d": "2026-12-26"
+ },
+ "clients.html": {
+  "h": "7d56c382b29e",
+  "d": "2026-12-26"
+ },
+ "contact.html": {
+  "h": "44ff53f910d6",
+  "d": "2026-12-26"
+ },
+ "hello.html": {
+  "h": "8c143b2cbcaa",
+  "d": "2026-12-28"
+ },
+ "security-guard-attendance.html": {
+  "h": "fb1b66ce1477",
+  "d": "2026-12-28"
+ },
+ "housekeeping-staff-attendance.html": {
+  "h": "fd915efb8982",
+  "d": "2026-12-28"
+ },
+ "railway-obhs-attendance.html": {
+  "h": "00b160e9e5b4",
+  "d": "2026-12-28"
+ },
+ "railway-tender-gps-face-attendance.html": {
+  "h": "b253673a1c1d",
+  "d": "2026-12-26"
+ },
+ "stop-proxy-attendance.html": {
+  "h": "0485a8739d38",
+  "d": "2026-12-28"
+ },
+ "construction-site-attendance.html": {
+  "h": "b4b902edd9a2",
+  "d": "2026-12-26"
+ },
+ "contract-labour-payroll.html": {
+  "h": "984664a0f10d",
+  "d": "2026-12-26"
+ },
+ "s/photo.html": {
+  "h": "77f557ec571b",
+  "d": "2026-12-28"
+ },
+ "s/photo-hi.html": {
+  "h": "b5b80cef331f",
+  "d": "2026-12-28"
+ },
+ "s/gps.html": {
+  "h": "ad7567115958",
+  "d": "2026-12-28"
+ },
+ "s/gps-hi.html": {
+  "h": "144311b644c4",
+  "d": "2026-12-28"
+ },
+ "s/finger.html": {
+  "h": "b92216b29137",
+  "d": "2026-12-28"
+ },
+ "s/finger-hi.html": {
+  "h": "7b32710adbd4",
+  "d": "2026-12-28"
+ },
+ "s/tricks.html": {
+  "h": "22dda5c956e9",
+  "d": "2026-12-28"
+ },
+ "s/tricks-hi.html": {
+  "h": "26b7c1adb9ca",
+  "d": "2026-12-28"
+ },
+ "s/one-app.html": {
+  "h": "dd71dc4a90bb",
+  "d": "2026-12-28"
+ },
+ "s/one-app-hi.html": {
+  "h": "31101b6e0061",
+  "d": "2026-12-28"
+ },
+ "s/client-office.html": {
+  "h": "5f8dd74eb944",
+  "d": "2026-12-28"
+ },
+ "s/client-office-hi.html": {
+  "h": "1aaa5d44980a",
+  "d": "2026-12-28"
+ },
+ "s/far.html": {
+  "h": "ef4f9b1bae6e",
+  "d": "2026-12-28"
+ },
+ "s/far-hi.html": {
+  "h": "c04b4a516044",
+  "d": "2026-12-28"
+ },
+ "s/off.html": {
+  "h": "ebcbdbeb1b1a",
+  "d": "2026-12-28"
+ },
+ "s/off-hi.html": {
+  "h": "50a386ce08e8",
+  "d": "2026-12-28"
+ },
+ "s/dots.html": {
+  "h": "8daeb3b0711f",
+  "d": "2026-12-28"
+ },
+ "s/dots-hi.html": {
+  "h": "9f2be3b0b813",
+  "d": "2026-12-28"
+ },
+ "s/agency.html": {
+  "h": "a9dce79f1e7e",
+  "d": "2026-12-28"
+ },
+ "s/agency-hi.html": {
+  "h": "84398c0d7bff",
+  "d": "2026-12-28"
+ },
+ "s/steps.html": {
+  "h": "421def4406f6",
+  "d": "2026-12-28"
+ },
+ "s/steps-hi.html": {
+  "h": "a7de7ea852b4",
+  "d": "2026-12-28"
+ },
+ "s/office-screen.html": {
+  "h": "3aeecbf58e9c",
+  "d": "2026-12-28"
+ },
+ "s/office-screen-hi.html": {
+  "h": "c0f7216cea09",
+  "d": "2026-12-28"
+ },
+ "s/no-signal.html": {
+  "h": "3145afb39383",
+  "d": "2026-12-28"
+ },
+ "s/no-signal-hi.html": {
+  "h": "7cfd8c0c281a",
+  "d": "2026-12-28"
+ },
+ "s/epf-limit.html": {
+  "h": "81f2d2a89d6d",
+  "d": "2026-12-28"
+ },
+ "s/epf-limit-hi.html": {
+  "h": "98a0ae0e6b03",
+  "d": "2026-12-28"
+ },
+ "s/salary-slip.html": {
+  "h": "99d2b1bc4dc9",
+  "d": "2026-12-28"
+ },
+ "s/salary-slip-hi.html": {
+  "h": "d81af54ed30a",
+  "d": "2026-12-28"
+ },
+ "s/still-to-pay.html": {
+  "h": "be50586f913f",
+  "d": "2026-12-28"
+ },
+ "s/still-to-pay-hi.html": {
+  "h": "27557166d3c1",
+  "d": "2026-12-28"
+ },
+ "s/one-phone.html": {
+  "h": "8c13fe691adc",
+  "d": "2026-12-28"
+ },
+ "s/one-phone-hi.html": {
+  "h": "3f561c9b07d2",
+  "d": "2026-12-28"
+ },
+ "s/office-staff.html": {
+  "h": "9280c34873f3",
+  "d": "2026-12-28"
+ },
+ "s/office-staff-hi.html": {
+  "h": "a414a7e72dad",
+  "d": "2026-12-28"
+ }
+}

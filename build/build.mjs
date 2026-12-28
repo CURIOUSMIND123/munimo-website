@@ -3,7 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { page, redirect, SITE } from './site.mjs';
+import { page, redirect, SITE, DATES } from './site.mjs';
 import { PAGES, REDIRECTS } from './pages.mjs';
 import { llms } from './llms.mjs';
 import { GUIDES } from './guides.mjs';
@@ -17,10 +17,9 @@ for (const { meta, body } of [...PAGES, ...GUIDES]) {
 }
 for (const [from, to] of Object.entries(REDIRECTS)) fs.writeFileSync(path.join(ROOT, from), redirect(to));
 
-const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${built.map(([p]) => `  <url><loc>${SITE.domain}/${p === 'index.html' ? '' : p}</loc><lastmod>${today}</lastmod><priority>${p === 'index.html' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
+${built.map(([p]) => `  <url><loc>${SITE.domain}/${p === 'index.html' ? '' : p === 'hello.html' ? 'hello' : p}</loc><lastmod>${DATES[p].d}</lastmod><priority>${p === 'index.html' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
 </urlset>
 `);
 /* Every search engine and every AI assistant is welcome, by name, so no default

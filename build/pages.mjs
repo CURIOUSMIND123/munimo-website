@@ -133,7 +133,7 @@ const reel = `<figure class="reel" data-loop>
     <div class="reel-bar"><button class="btn btn-s" type="button" data-sound>Watch with sound</button><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div>
   </figure>`;
 const home = {
-  meta: { path: 'index.html', title: 'Munimo — Face & GPS attendance with no gaps',
+  meta: { path: 'index.html', title: 'Munimo: face & GPS attendance app for field staff in India',
     desc: 'Attendance with no gaps: face, GPS and time from every worker’s phone, payroll from proven duty. Railways, construction, facility, security and any field team. From ₹55 a worker a month.', schema: [WF_APP, KH_APP, CP_APP, faqLd(HOME_FAQ), VIDEO] },
   body: `
 <section class="hero home-hero"><div class="wrap hx">
@@ -233,7 +233,7 @@ ${cta('See it on your own team.')}`,
 
 /* ═══ WORKFORCE ════════════════════════════════════════════════════════ */
 const wf = {
-  meta: { path: 'workforce.html', title: 'Munimo Workforce — face & GPS attendance and payroll',
+  meta: { path: 'workforce.html', title: 'Munimo Workforce: attendance & payroll app for field staff',
     desc: 'Attendance for train, station, site and track crews: face check, GPS at the right place, works offline. Payroll, EPF/ESI and bank file from proven duty.', schema: [WF_APP, faqLd(WF_FAQ)] },
   body: `
 <section class="hero"><div class="wrap hx">
@@ -426,5 +426,38 @@ const contact = {
 </div></section>`,
 };
 
-export const PAGES = [home, wf, khata, erp, pricing, custom, clients, contact];
+/* ═══ HELLO: who we are. Every letter of ours links here, so it opens with the voice, then the film, then one thing to press. ═══ */
+const SAY = [['en', 'English', '25 seconds'], ['hi', 'हिन्दी', '25 seconds']];
+const hello = {
+  meta: { path: 'hello.html', title: 'Who we are: Munimo by Awdhex Technologies, Noida', desc: 'Munimo is made by Awdhex Technologies in Noida: attendance by face for people who work away from the office, then register, wages and salary slips. A short voice note and the 3-minute film.',
+    schema: [{ '@type': 'AboutPage', '@id': SITE.domain + '/hello#about', url: SITE.domain + '/hello', about: ORG, inLanguage: ['en', 'hi'] }, VIDEO] },
+  body: `
+<section class="hero hello" style="padding-bottom:clamp(24px,4vw,48px)"><div class="wrap" style="max-width:1040px">
+  <h1>Hello, we are Munimo.</h1>
+  <p class="lead" style="max-width:58ch">We are Awdhex Technologies, a small software company in Noida. We make one app for people who work away from the office: they give their face at the place of work, and your office gets the live screen, the register, the wages and the salary slip.</p>
+  <div class="voices">${SAY.map(([l, n, t]) => `<div class="card voice"><b lang="${l}">${n}</b><span class="muted">${t}, read by a computer voice</span><audio controls preload="none" src="/assets/social/hello-${l}.mp3" aria-label="Who we are, voice note in ${l === 'hi' ? 'Hindi' : 'English'}"></audio></div>`).join('')}</div>
+</div></section>
+<section class="sec-tight hello"><div class="wrap" style="max-width:1040px">
+  <h2>The real product, 3 minutes, no slides</h2>
+  <video class="hello-film" src="/assets/video/demo-wide.mp4" poster="/assets/video/demo-wide.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="The real product, 3:26: a worker’s phone beside the office dashboard"></video>
+  <p class="cap">${REAL}</p>
+</div></section>
+<section class="sec-tight hello"><div class="wrap" style="max-width:1040px">
+  <h2>What you get</h2>
+  <ul class="ticks">
+    <li><b>Who is really there.</b> The face with a blink, inside the fence of the site, at the station or on the train. Also with no signal.</li>
+    <li><b>One screen for the office.</b> Who is on duty now at every site, and what needs your answer.</li>
+    <li><b>The register for your client.</b> One for each site and month, in PDF and Excel.</li>
+    <li><b>Wages from the same record.</b> Days, EPF, ESI, salary slips and the bank file.</li>
+    <li><b>One phone is enough.</b> A supervisor’s phone can mark the whole crew.</li>
+  </ul>
+  <p style="margin-top:28px">It is in daily use on an Indian Railways contract with more than 440 field workers. The price is ₹55 to ₹85 a worker a month, at least ₹6,500 a month, plus 18% GST and a one-time setup: <a class="link" href="/pricing.html">see yours</a>.</p>
+</div></section>
+<section class="cta"><div class="wrap cta-in">
+  <div><h2>See it with your own kind of duty.</h2><p class="lead">20 minutes on a call. You ask, we show it on the real thing.</p></div>
+  <div class="acts"><a class="btn btn-p btn-lg" href="https://wa.me/${SITE.wa}?text=${encodeURIComponent('Hello Munimo, please show it to me live. My company: ')}" target="_blank" rel="noopener">Write on WhatsApp</a><a class="btn btn-s btn-lg" href="/contact.html">Ask for a call</a></div>
+</div></section>`,
+};
+
+export const PAGES = [home, wf, khata, erp, pricing, custom, clients, contact, hello];
 export const REDIRECTS = { 'ownership.html': 'pricing.html', 'software.html': '', 'engines.html': 'custom-software.html', 'legacy-vs-custom.html': 'custom-software.html', 'clinic-erp.html': 'custom-software.html', 'school-erp.html': 'custom-software.html', 'mobile-app.html': 'workforce.html' };

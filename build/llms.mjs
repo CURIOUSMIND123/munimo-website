@@ -17,7 +17,7 @@ export function llms(full) {
 Contact: ${SITE.telPretty} · ${SITE.email} · WhatsApp ${SITE.telPretty} · ${SITE.addr} · Udyam ${SITE.udyam}
 
 ## Products
-- [Munimo Workforce](${U('workforce.html')}): face + GPS attendance and payroll for field crews — bedroll attendants and on-train cleaning (OBHS), station duty and station sanitation, construction sites, engineering workshops, offices and track patrol (trackman). Android app for workers and supervisors; web dashboard for the office.
+- [Munimo Workforce](${U('workforce.html')}): face + GPS attendance and payroll for field crews — security guards, housekeeping and facility staff at client sites, bedroll attendants and on-train cleaning (OBHS), station duty and station sanitation, construction sites, engineering workshops, offices and track patrol (trackman). Android app for workers and supervisors; web dashboard for the office.
 - [Munimo Khata](${U('cash-book.html')}): site cash book on the phone — money in and out per site and per person.
 - [Munimo ConstructPro](${U('full-erp.html')}): contractor ERP — running-account (RA) bills, retention, GST returns (GSTR-1, GSTR-3B), TDS section 194C, purchases, stock, subcontractors, site P&L.
 - [Custom software](${U('custom-software.html')}): software built to order by ${SITE.legal} (clinics, schools, HR firms, retailers).
@@ -44,6 +44,7 @@ ${GUIDES.map((g) => `- [${g.meta.title.split(' — ')[0]}](${U(g.meta.path)}): $
 
 ## Pages
 - [Home](${SITE.domain}/)
+- [Who we are](${SITE.domain}/hello): who makes Munimo, a 25-second voice note in English and Hindi, and the 3-minute film.
 - [Pricing](${U('pricing.html')})
 - [Customers](${U('clients.html')})
 - [Book a demo](${U('contact.html')}): the form goes straight to the team; they call back within one working day.

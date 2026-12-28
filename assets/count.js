@@ -1,5 +1,5 @@
 /* Counts visits to munimo.online for ourselves: which page, where the visitor came from, and presses on WhatsApp, call,
-   email and film. No cookie, no name, nothing kept on the visitor: our server keeps a daily number only. */
+   email, film and voice note. No cookie, no name, nothing kept on the visitor: our server keeps a daily number only. */
 (function () {
   'use strict';
   if (navigator.webdriver || navigator.doNotTrack === '1' || !/(^|\.)munimo\.online$/.test(location.hostname)) return;
@@ -17,5 +17,5 @@
     var what = /wa\.me|whatsapp/i.test(h) ? 'whatsapp' : /^tel:/.test(h) ? 'call' : /^mailto:/.test(h) ? 'email' : '';
     if (what) send(what, said());
   }, true);
-  var film = 0; document.addEventListener('play', function (e) { var v = e.target; if (!film && v && v.controls) { film = 1; send('film', said()); } }, true);
+  var heard = {}; document.addEventListener('play', function (e) { var v = e.target, k = v && v.tagName === 'AUDIO' ? 'voice' : 'film'; if (v && v.controls && !heard[k]) { heard[k] = 1; send(k, said()); } }, true);
 })();
