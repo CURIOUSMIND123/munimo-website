@@ -508,4 +508,4 @@ const hello = {
 };
 
 export const PAGES = [home, wf, ai, khata, erp, hand, pricing, custom, clients, contact, hello];
-export const REDIRECTS = { 'ownership.html': 'pricing.html', 'software.html': '', 'engines.html': 'custom-software.html', 'legacy-vs-custom.html': 'custom-software.html', 'clinic-erp.html': 'custom-software.html', 'school-erp.html': 'custom-software.html', 'mobile-app.html': 'workforce.html' };
+export const REDIRECTS = { 'ownership.html': 'pricing.html', 'ai.html': 'munimo-ai.html', 'software.html': '', 'engines.html': 'custom-software.html', 'legacy-vs-custom.html': 'custom-software.html', 'clinic-erp.html': 'custom-software.html', 'school-erp.html': 'custom-software.html', 'mobile-app.html': 'workforce.html' };
