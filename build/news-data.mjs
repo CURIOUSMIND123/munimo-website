@@ -1,0 +1,36 @@
+/* What we built, month by month, newest first. Only what is live or says that it is not, in plain words, with the day it went out.
+   No client's name, no cheating trick explained. Row: day, colour class, product, title, one line, page (optional). */
+export const FIGURES = [
+  ['36', 'updates of the phone app, and none of them needed a new install'],
+  ['351', 'test programs are run before an update leaves our desk'],
+  ['327', 'train timetables checked against the railway’s own'],
+  ['11', 'Indian languages in which you can read about attendance here'],
+];
+export const NEWS = [
+  ['2026-12-30', 'p-hand', 'Munimo Hand', 'Three jobs on our own phone in one day', 'Four films put on YouTube, this website handed in at Google and Bing, and a railway tender worked out. One Start each.', 'labs.html'],
+  ['2026-12-30', 'p-wf', 'Tenders', 'Railway tenders, each on its own page', 'Value, deposit, last date, the way to the official paper, and what to check before you quote.', 'tenders.html'],
+  ['2026-12-30', 'p-wf', 'Website', 'Attendance explained in eleven Indian languages', 'Hindi, Bengali, Assamese, Odia, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati and Punjabi.', 'hi/index.html'],
+  ['2026-12-29', 'p-ai', 'Munimo AI', 'Answers without any AI subscription', 'It reads the question by itself, and learns your words from the button you press. Nothing leaves the server.', 'munimo-ai.html'],
+  ['2026-12-29', 'p-hand', 'Munimo Hand', 'The first version works a real phone', 'It opens, types and presses in the apps on its card, and tells the whole story afterwards.', 'munimo-hand.html'],
+  ['2026-12-29', 'p-wf', 'Workforce', 'PF and ESI files for the portals', 'The PF return and the ESI contribution, made from the same days as the wages. Who has no number yet is named.', 'workforce.html'],
+  ['2026-12-29', 'p-wf', 'Workforce', 'Registers of the 2026 wage rules, in Excel', 'Wages, muster roll, employee register, and the days for your client’s bill.', 'workforce.html'],
+  ['2026-12-29', 'p-wf', 'Workforce', 'The salary slip on the worker’s own phone', 'Only the person’s own, and only after the office has approved the pay run.'],
+  ['2026-12-29', 'p-wf', 'Workforce', 'Overtime, bonus, and an advance cut in parts', 'Give an advance once. The monthly part is taken off by itself, and the office can stop it.'],
+  ['2026-12-29', 'p-wf', 'Workforce', 'Holidays, week-offs, leave and shifts', 'For people on a monthly salary. Leave is asked for on the phone and answered by the office.'],
+  ['2026-12-29', 'p-kh', 'Khata', 'The bank statement matched line by line', 'What the bank says beside what the book says. What does not fit is shown, never guessed.', 'cash-book.html'],
+  ['2026-12-29', 'p-kh', 'Khata', 'Daily cash count, monthly entries, a closed month', 'Count the notes in the evening. Close the month, and old entries stay as they are.', 'cash-book.html'],
+  ['2026-12-28', 'p-wf', 'Workforce', 'The new EPF limit of ₹25,000', 'Counted from 17 September 2026, and the old limit for the days before it.'],
+  ['2026-12-28', 'p-wf', 'Security', 'Twenty well-known attacks, checked one by one', 'We held our own code against each of them. What could be better was made better the same day.'],
+  ['2026-12-24', 'p-ai', 'Munimo AI', 'Munimo AI moves into Workforce and Khata', 'Ask in Hindi, English or both. It opens the page, sets the dates and makes the Excel.', 'munimo-ai.html'],
+  ['2026-12-24', 'p-wf', 'Workforce', 'One search, and Undo', 'Find a person, a train or a site from anywhere in the office. A wrong press can be taken back.'],
+  ['2026-12-23', 'p-wf', 'Workforce', 'A new Dashboard', 'Who is on duty, what today costs, which train is late, and what needs an answer.', 'workforce.html'],
+  ['2026-12-23', 'p-wf', 'Workforce', 'No duty starts while a fake GPS app is on', 'The phone tells the worker how to switch it off, in four languages, and tells the office.', 'stop-proxy-attendance.html'],
+  ['2026-12-23', 'p-wf', 'Workforce', 'The office opens in about 2 seconds', 'Measured on a slow line of 4 Mbps with real records. It was 4 seconds and more before.'],
+  ['2026-12-17', 'p-wf', 'Workforce', 'A site fence in any shape', 'Draw it on the map with your finger or mouse: a plot, a yard, or a road with its width.', 'construction-site-attendance.html'],
+  ['2026-12-15', 'p-wf', 'Workforce', 'The live demo', 'Worker’s phone and office side by side in your browser. Press Play and it shows itself.', 'https://live.munimo.online/'],
+  ['2026-12-14', 'p-wf', 'Workforce', 'Train duty paid by the train’s own days', 'If the train runs four days, the crew gets four. Same train, same days for everybody.', 'railway-obhs-attendance.html'],
+  ['2026-12-09', 'p-wf', 'Workforce', 'How late is the train? Its own crew’s phones say', 'The office sees the new arrival time, and nobody is asked why the duty is still open.'],
+  ['2026-12-09', 'p-wf', 'Workforce', 'Quiet nights', 'No reminder rings from 11 in the evening until 7 in the morning.'],
+  ['2026-12-05', 'p-wf', 'Workforce', 'The list of phones that need attention', 'Location off, battery saver on, a permission missing: seen before the duty starts.'],
+  ['2026-12-04', 'p-wf', 'Workforce', 'Attendance and problems, worker by worker', 'One person or the whole company, for any dates, in Excel and PDF.'],
+];

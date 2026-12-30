@@ -252,3 +252,13 @@ b, strong { font-weight: 600; } .num, .big-p, .amt, td, output { font-variant-nu
 .guide blockquote { padding: 18px 22px; border-radius: var(--r); background: var(--mist); } .seven.one li { grid-template-columns: 44px minmax(0, 1fr); } .tn h3 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 5px; } .tn h3 a:hover { text-decoration-color: currentColor; }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-bottom: 18px; } .crumbs a { padding: 9px 0; color: var(--lamp); text-underline-offset: 5px; } .when em { display: inline-block; padding: 6px 12px; border-radius: 6px; background: var(--amber); color: #201400; font-style: normal; font-weight: 600; } .when.shut em { background: #fff; }
 @media print { .hd, .abar, .mnav, .skip, .cta, .ft, .hero-bg { display: none; } .pic::before { background: none; } .hero, .calc { background: none; color: #000; } .hero h1, .calc dd { color: #000; } }
+
+/* Labs and the month: a film as tall as a phone, how far a thing is, and the days with what each one brought */
+.tall { width: 100%; max-width: 390px; margin-inline: auto; border-radius: 28px; overflow: hidden; background: var(--hand); box-shadow: 0 0 0 1px rgb(157 196 232 / .3), 0 40px 70px -30px rgb(0 0 0 / .8); } .tall video { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+.state { width: fit-content; margin-bottom: 22px; padding: 7px 14px; border: 1px solid currentColor; border-radius: 6px; font-weight: 600; }
+.four b { font-size: clamp(3rem, 5vw, 4.4rem); line-height: .95; }
+.nw-d { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 18px clamp(28px, 5vw, 88px); padding-block: clamp(26px, 3.4vw, 48px); border-top: 2px solid var(--ink); } .nw-d h2 { position: sticky; top: 92px; align-self: start; font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
+.nw-i { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; } .nw-i li { display: grid; place-content: start; justify-items: start; gap: 9px; } .nw-i h3 { font-size: 1.7rem; } .nw-i a { text-underline-offset: .14em; text-decoration-thickness: 2px; text-decoration-color: var(--line); } .nw-i a:hover { text-decoration-color: currentColor; } .nw-i p { max-width: 62ch; color: var(--ink-2); }
+.nw-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 64px); }
+.list audio { width: 100%; max-width: 420px; margin-top: 12px; }
+@media (max-width: 48rem) { .nw-d, .nw-3 { grid-template-columns: minmax(0, 1fr); } .nw-d h2 { position: static; } }

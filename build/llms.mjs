@@ -25,6 +25,7 @@ Contact: ${SITE.telPretty} · ${SITE.email} · WhatsApp ${SITE.telPretty} · ${S
 - [Munimo Khata](${U('cash-book.html')}): site cash book on the phone and the computer — money in and out per site, person and head, an entry typed in one line, bank statement matching, daily cash count, closing a month, monthly entries, cheques and vouchers.
 - [Munimo ConstructPro](${U('full-erp.html')}): contractor ERP — running-account (RA) bills, retention, GST returns (GSTR-1, GSTR-3B), TDS section 194C, purchases, stock, subcontractors, site P&L.
 - [Munimo Hand](${U('munimo-hand.html')}): an Android app that does a job in other apps on the same phone (opens, types, presses) after one Start. Its card names the apps and the buttons it may use. Bank and payment apps, passwords, SMS and phone settings are closed to it. Not on sale and not on Google Play: early access by invitation.
+- [Munimo Labs](${U('labs.html')}): the newest work, working on the page, each with how far it is. [What is new](${U('whats-new.html')}): every change of the month, day by day.
 - [Custom software](${U('custom-software.html')}): software built to order by ${SITE.legal} (clinics, schools, HR firms, retailers).
 
 ## Key facts about Munimo Workforce

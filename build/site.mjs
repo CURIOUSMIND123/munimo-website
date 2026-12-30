@@ -16,7 +16,7 @@ export const PRODUCTS = [
   ['full-erp.html', 'ConstructPro', 'p-cp', 'Which site makes money?', 'RA bills, GST, TDS and the profit of each site.'],
   ['munimo-hand.html', 'Munimo Hand', 'p-hand', 'Who will do the phone work?', 'Does a job on your phone after one Start. Early access.'],
 ];
-const NAV = [['pricing.html', 'Pricing'], ['clients.html', 'Customers']];
+const NAV = [['pricing.html', 'Pricing'], ['clients.html', 'Customers'], ['labs.html', 'Labs']];
 /* Who it is for: name, its guide, one line, picture. The home page tells each in full. */
 export const WHO = [
   ['Railway contractors', 'railway-obhs-attendance.html', 'OBHS, bedroll, coach and station cleaning.', 'station'],
@@ -144,7 +144,7 @@ function footer() {
       <p style="margin-top:12px;max-width:32ch">Named after the munim, the accountant of an Indian firm. A product of ${SITE.legal}, Noida.</p></div>
     <div><h4>Products</h4>${PRODUCTS.map(([h, n]) => `<a href="/${h}">${n}</a>`).join('')}<a href="/custom-software.html">Custom software</a></div>
     <div><h4>Railway tenders</h4>${TENDER_LINKS.map(([h, n]) => `<a href="/${h}">${n}</a>`).join('')}</div>
-    <div><h4>Company</h4><a href="/hello">Who we are</a><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a><a href="https://live.munimo.online/">Live demo</a></div>
+    <div><h4>Company</h4><a href="/hello">Who we are</a><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/labs.html">Munimo Labs</a><a href="/whats-new.html">What is new</a><a href="/contact.html">Contact</a><a href="https://live.munimo.online/">Live demo</a></div>
     <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/security-guard-attendance.html">Security guard attendance</a><a href="/housekeeping-staff-attendance.html">Housekeeping staff attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a><a href="/hrms-for-contractors.html">HRMS for contractors</a><a href="/shramik-kalyan-portal.html">Shramik Kalyan portal</a></div>
     <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>

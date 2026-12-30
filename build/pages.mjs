@@ -1,8 +1,9 @@
 /* Every page of munimo.online. Short words, real screens. */
 import { SITE, PRODUCTS, esc, leadForm, cta, heroPic } from './site.mjs';
-import { SAMPLE, SIGNS, opener, whoFor, tenderBand, langWall, stage, tour, story, ask, book, profit, job, screen, phoneShot } from './pieces.mjs';
+import { SAMPLE, SIGNS, opener, whoFor, tenderBand, langWall, stage, tour, story, ask, book, profit, job, screen, phoneShot, day } from './pieces.mjs';
 import { SLABS, CONSTRUCTPRO, ADDONS, TERMS, quote } from './pricing-data.mjs';
 import { CLIENTS } from './clients-data.mjs';
+import { NEWS, FIGURES } from './news-data.mjs';
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const REAL = 'Real screens from a live contract. Names, train numbers and amounts changed.';
@@ -41,6 +42,11 @@ export const list = (l) => `<ul class="list">${l.map(([h, p]) => `<li><h3>${h}</
 export const top = (h, p, go = '') => `<div class="top"><h2>${h}</h2><div><p class="lead">${p}</p>${go ? `<div class="go">${go}</div>` : ''}</div></div>`;
 export const btn = (href, label, kind = 'p') => `<a class="btn btn-${kind}" href="${href}">${label}</a>`;
 const VIDEO = { '@type': 'VideoObject', name: 'Munimo Workforce: the real product in 3 minutes', description: 'A worker’s phone and the office dashboard side by side: train duty with face and GPS, a photo held up to the camera caught, no signal, and payroll.', thumbnailUrl: SITE.domain + '/assets/video/demo-wide.jpg', contentUrl: SITE.domain + '/assets/video/demo-wide.mp4', uploadDate: '2026-12-14', duration: 'PT3M26S', publisher: ORG };
+/* Munimo Hand at work: made from the phone's own pictures of job 11, 30 Dec 2026. */
+const SECS = 40; // the film's length: change it with the film
+const HAND_FILM = { '@type': 'VideoObject', name: 'Munimo Hand: one job on a real phone', description: 'After one Start, Munimo Hand opens a railway tender on a real phone, types its value into a calculator, fills a form, and refuses to press Send because it was not on the card.', thumbnailUrl: SITE.domain + '/assets/video/hand.jpg', contentUrl: SITE.domain + '/assets/video/hand.mp4', uploadDate: '2026-12-30', duration: `PT${SECS}S`, publisher: ORG };
+const handFilm = `<figure class="tall"><video src="/assets/video/hand.mp4" poster="/assets/video/hand.jpg" controls playsinline preload="none" width="1080" height="1920" aria-label="Film, ${SECS} seconds, with sound: Munimo Hand does one job on a real phone"></video></figure>`;
+const FILM_SAYS = 'One real job on our own phone, 30 December 2026, shown with the phone’s own pictures. The waiting is cut and the steps are put in order. The voice is a computer’s.';
 const caught = `<div class="caught" role="img" aria-label="Eight real attempts, blurred, each marked Refused">${Array.from({ length: 8 }, (_, i) => `<figure><div class="ct" style="background-position:${((i % 4) * 33.333).toFixed(2)}% ${i < 4 ? 0 : 100}%"></div><figcaption>Refused</figcaption></figure>`).join('')}</div>`;
 const tried = (say) => `<section class="sec dark"><div class="wrap tried"><div class="head"><h2>They tried. The phone said no.</h2><p class="lead">${say}</p></div>${caught}</div></section>`;
 const said = `<blockquote><p class="feat-q">“${esc(CLIENTS[0].quote)}”</p><footer class="who"><i>${CLIENTS[0].initials}</i><div><b>${esc(CLIENTS[0].name)}</b><span>${esc(CLIENTS[0].role)}, ${esc(CLIENTS[0].sector)}</span></div></footer></blockquote>`;
@@ -97,6 +103,14 @@ const reel = `<figure class="reel" data-loop>
   </figure>`;
 const walk = `<figure class="shot loop walk" data-loop><video poster="/assets/video/ai-walk.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Recording, 11 seconds: the question is typed in Hindi, Munimo AI opens the Sites page, sets the dates and downloads the Excel register"><source media="(max-width: 48rem)" src="/assets/video/ai-walk-n.mp4" type="video/mp4"><source src="/assets/video/ai-walk.mp4" type="video/mp4"></video><div class="bar"><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div></figure>`;
 
+/* ═══ WHAT IS NEW: the month, day by day (build/news-data.mjs) ═══ */
+const days = [...new Set(NEWS.map(([d]) => d))], MONTH = new Date(days[0] + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const url = (h) => /^https:/.test(h) ? h : '/' + h.replace(/index\.html$/, '');
+const newsItem = ([, c, n, t, s, h]) => `<li><span class="tag ${c}">${n}</span><h3>${h ? `<a href="${url(h)}">${t}</a>` : t}</h3><p>${s}</p></li>`;
+const newsBand = `<section class="sec chap mist"><div class="wrap">
+  ${top(`${NEWS.length} new things in one month.`, `Here are the latest three. ${MONTH} stands on its own page, day by day.`, btn('/whats-new.html', 'See the whole month') + btn('/labs.html', 'Open Munimo Labs', 's'))}
+  <ul class="nw-i nw-3">${NEWS.filter((n, i, l) => l.findIndex((m) => m[1] === n[1]) === i).slice(0, 3).map(newsItem).join('')}</ul>
+</div></section>`;
 /* ═══ HOME ═════════════════════════════════════════════════════════════ */
 const home = {
   meta: { path: 'index.html', js: 'stage.js', title: 'Munimo: attendance, AI, cash book and ERP for field teams in India',
@@ -145,8 +159,8 @@ ${tried('Real attempts from a live contract: a photo or a screen held up in plac
 <section class="sec dark c-hand" id="hand"><div class="wrap hx">
   <div class="hx-t"><h2>One Start. Then it works your phone.</h2><p class="lead" style="margin-top:20px">Tell Munimo Hand the job. It shows a card with the apps it may touch and the buttons it may press. You press Start once, and it opens, types and presses by itself.</p>
     <ul class="ticks"><li><b>It stops when you say stop.</b> The red button stays on the screen.</li><li><b>Banks and passwords are closed to it.</b> You sign in yourself.</li><li><b>You get the whole story,</b> line by line, afterwards.</li></ul>
-    <div class="acts">${btn('/munimo-hand.html', 'See Munimo Hand')}${btn('/contact.html?p=Munimo%20Hand', 'Ask for early access', 's')}</div>
-    <p class="cap">Not on sale yet. Here you see a job it did for us.</p></div>
+    <div class="acts">${btn('/munimo-hand.html', 'See Munimo Hand')}${btn('/munimo-hand.html#film', 'Watch the film', 's')}</div>
+    <p class="cap">Early access by invitation. Here you see a job it did for us.</p></div>
   ${job}
 </div></section>
 
@@ -160,6 +174,8 @@ ${tenderBand()}
 </div></section>
 
 ${langWall}
+
+${newsBand}
 
 <section class="sec"><div class="wrap faq-w"><h2>Plain answers.</h2>${faq(HOME_FAQ)}</div></section>
 ${cta('See it on your own team.')}`,
@@ -357,7 +373,7 @@ const HAND_FAQ = [
 ];
 const hand = {
   meta: { path: 'munimo-hand.html', title: 'Munimo Hand: an app that does the work on your phone',
-    desc: 'Tell Munimo Hand the job and press Start once. It opens the apps on its card, types and presses by itself, and tells you the whole story. Early access by invitation.', schema: [HAND_APP, faqLd(HAND_FAQ)] },
+    desc: 'Tell Munimo Hand the job and press Start once. It opens the apps on its card, types and presses by itself, and tells you the whole story. Early access by invitation.', schema: [HAND_APP, HAND_FILM, faqLd(HAND_FAQ)] },
   body: `
 <section class="hero dark c-hand"><div class="wrap hx">
   <div class="hx-t"><h1>One Start. It does the rest.</h1>
@@ -365,6 +381,13 @@ const hand = {
     <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Munimo%20Hand">Ask for early access</a></div>
     <p class="cap">Not on sale yet. Press Start on the phone to see a job it did for us.</p></div>
   ${job}
+</div></section>
+
+<section class="sec dark" id="film"><div class="wrap hx">
+  <div class="hx-t"><h2>Watch it work. Then watch it refuse.</h2>
+    <p class="lead" style="margin-top:20px">It finds a railway tender, types the value into a calculator and fills a form. Then it comes to Send, and Send was not on its card.</p>
+    <p class="cap">${FILM_SAYS}</p></div>
+  ${handFilm}
 </div></section>
 
 <section class="sec mist"><div class="wrap faq-w"><h2>One job, start to end.</h2>
@@ -507,5 +530,66 @@ const hello = {
 </div></section>`,
 };
 
-export const PAGES = [home, wf, ai, khata, erp, hand, pricing, custom, clients, contact, hello];
+/* ═══ LABS: what we are proud of, working, and honest about how far it is ═══ */
+const state = (t) => `<p class="state">${t}</p>`;
+const labs = {
+  meta: { path: 'labs.html', js: 'stage.js', title: 'Munimo Labs: our newest work, working',
+    desc: 'The newest things from Munimo, and you can press them: an app that works a phone by itself, an AI that answers in Hindi from your own records, live trains on a map and a face check you can try.', schema: [HAND_FILM, HAND_APP, AI_APP] },
+  body: `
+<section class="hero dark"><div class="wrap hx">
+  <div class="hx-t"><h1>Our newest work. Go on, press it.</h1>
+    <p class="lead">Munimo Labs is where we show what we are building: a phone that works by itself, an AI for your own records, trains on a live map. Beside each one stands how far it is.</p>
+    <div class="acts">${btn('#ai', 'Ask the AI')}${btn('/whats-new.html', 'What we built this month', 's')}</div>
+    <p class="cap">${FILM_SAYS}</p></div>
+  ${handFilm}
+</div></section>
+
+<section class="sec chap dark c-hand" id="hand"><div class="wrap">
+  ${state('Early access, by invitation')}
+  ${top('A phone that does the job itself.', 'We are its first user. These three jobs were ours, all on 30 December 2026, each after one Start.', btn('/munimo-hand.html', 'See Munimo Hand'))}
+  ${facts([['17 minutes: four films', 'Checked our cloud account, put four films on YouTube, published one and set the dates of three.'], ['18 minutes: Google and Bing', 'Handed this website in at both, and asked Google to read our newest pages.'], ['4 minutes: one tender', 'Found it, worked out the deposit, filled a form and refused to press Send. That is the film above.']])}
+</div></section>
+
+<section class="sec chap dark c-ai" id="ai"><div class="wrap">
+  ${state('Inside Workforce and Khata today')}
+  ${top('An AI that knows only your business.', 'It reads your own duty, wages and cash book and answers in Hindi, English or both. It needs no AI subscription, and no outside AI company gets your data. Press a question.', btn('/munimo-ai.html', 'See Munimo AI'))}
+  ${ask}
+  <p class="cap">${SAMPLE}</p>
+</div></section>
+
+<section class="sec chap dark"><div class="wrap">
+  ${state('Inside Workforce and Khata today')}
+  ${top('Say it, and it goes there by itself.', 'Asked for a register, it opens the page, sets the dates and hands you the Excel. You see every press, and Stop is always there.')}
+  ${walk}
+</div></section>
+
+${stage(`<h2><span>Every train on its line,</span> <span>every site on the map.</span></h2>`)}
+
+<section class="sec"><div class="wrap faq-w"><h2>Smaller things to try.</h2>
+  <ol class="list">
+    <li><h3>Follow the dot</h3><p>A face check made as a game: turn your head until the ring sits on the dot. A flat photo cannot do that. It is an experiment and not in the product; nothing leaves your phone.</p><p><a class="link" href="https://demo.munimo.online/face-trial/" target="_blank" rel="noopener">Try it with your camera</a></p></li>
+    <li><h3>A voice that is not a person</h3><p>Our films speak with a computer voice. This one says who we are, in Hindi.</p><audio controls preload="none" src="/assets/social/hello-hi.mp3" aria-label="Who we are, in Hindi, read by a computer voice"></audio></li>
+    <li><h3>The tender desk</h3><p>Railway tenders for cleaning, linen and stations, with the money worked out and a calculator for the deposit. Free, no sign-in.</p><p><a class="link" href="/tenders.html">Open the tenders</a></p></li>
+  </ol>
+</div></section>
+<section class="cta"><div class="wrap cta-in"><div><h2>Bring us the job nobody has solved for you.</h2><p class="lead">We build to order too. Tell us in one line what eats your time.</p></div><div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Custom%20software">Tell us the job</a></div></div></section>`,
+};
+
+const news = {
+  meta: { path: 'whats-new.html', title: `What we built in ${MONTH}: Munimo`,
+    desc: `Everything new in Munimo in ${MONTH}, day by day: PF and ESI files, registers, an AI without a subscription, a phone that works by itself, railway tenders and more.`,
+    schema: [{ '@type': 'ItemList', name: `What Munimo built in ${MONTH}`, numberOfItems: NEWS.length, itemListElement: NEWS.map(([d, , n, t], i) => ({ '@type': 'ListItem', position: i + 1, name: `${n}: ${t} (${day(d)})` })) }] },
+  body: `
+<section class="hero dark"><div class="wrap">
+  <h1>What we built in ${MONTH}.</h1>
+  <p class="lead">One month, day by day. All of it is live, except Munimo Hand, which is open by invitation.</p>
+  <ul class="facts four">${FIGURES.map(([n, p]) => `<li><b class="num">${n}</b><span>${p}</span></li>`).join('')}</ul>
+</div></section>
+<section class="sec"><div class="wrap nw">
+  ${days.map((d) => `<div class="nw-d"><h2><time datetime="${d}">${day(d).replace(/ \d{4}$/, '')}</time></h2><ul class="nw-i">${NEWS.filter((n) => n[0] === d).map(newsItem).join('')}</ul></div>`).join('')}
+</div></section>
+${cta('What should we build next?', 'Show us your duty on a 20-minute call, and tell us what is missing.')}`,
+};
+
+export const PAGES = [home, wf, ai, khata, erp, hand, labs, news, pricing, custom, clients, contact, hello];
 export const REDIRECTS = { 'ownership.html': 'pricing.html', 'ai.html': 'munimo-ai.html', 'software.html': '', 'engines.html': 'custom-software.html', 'legacy-vs-custom.html': 'custom-software.html', 'clinic-erp.html': 'custom-software.html', 'school-erp.html': 'custom-software.html', 'mobile-app.html': 'workforce.html' };
