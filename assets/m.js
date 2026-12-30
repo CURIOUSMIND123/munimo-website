@@ -75,23 +75,71 @@
     });
   });
 
-  /* ── Munimo Hand: one Start, then its story, line by line ── */
-  $$('.job').forEach(function (j) {
-    var li = $$('.steps li', j); if (still) return;
-    j.classList.remove('done'); j.classList.add('wait');
-    $$('[data-start]', j).forEach(function (b) {
-      b.hidden = false;
-      b.addEventListener('click', function () {
-        j.classList.remove('wait', 'done'); j.classList.add('run');
-        li.forEach(function (x) { x.classList.remove('on'); });
-        var n = 0;
-        var next = function () {
-          if (n < li.length) { li[n].classList.add('on'); n += 1; setTimeout(next, 520); }
-          else { j.classList.remove('run'); j.classList.add('done'); }
-        };
-        next();
-      });
+  /* ── one of several: the pressed button's own panel is shown ── */
+  $$('.pl').forEach(function (z) {
+    var bs = $$('.pl-s button', z), ds = $$('.pl-d > div', z);
+    bs.forEach(function (b, i) { b.addEventListener('click', function () {
+      bs.forEach(function (x, k) { x.setAttribute('aria-pressed', x === b); ds[k].hidden = k !== i; });
+      if (innerWidth < 992) $('.pl-d', z).scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    }); });
+  });
+
+  /* ── the story: on a wide screen the picture stays and changes with the words beside it ── */
+  $$('[data-story]').forEach(function (z) {
+    var st = $$('.st', z); z.classList.add('live');
+    var ts = $$('.st-t', z), io = new IntersectionObserver(function () {
+      var on = 0; ts.forEach(function (t, i) { if (t.getBoundingClientRect().top < innerHeight / 2) on = i; });
+      st.forEach(function (x, i) { x.classList.toggle('on', i === on); });
+    }, { rootMargin: '-50% 0px -49% 0px' });
+    ts.forEach(function (t) { io.observe(t); });
+  });
+
+  /* ── the cash book: pick a line, it fills its card; Save puts it in the book ── */
+  $$('[data-book]').forEach(function (z) {
+    var L = JSON.parse(z.dataset.book), l = L[0], line = $('.bk-line', z), save = $('[data-save]', z), tot = $('[data-total]', z), list = $('.bk-r', z), timer;
+    var o = function (k) { return $('[data-o="' + k + '"]', z); }, bs = $$('.bk-try button', z), KS = ['amt', 'head', 'name', 'acc'];
+    var put = function (el, k, v) { el.dataset[k] = v; el.textContent = inr(v); };
+    var ready = function (y) { save.disabled = !y; };
+    $('.bk-try', z).hidden = false; save.hidden = false;
+    bs.forEach(function (b, i) { b.addEventListener('click', function () {
+      clearInterval(timer); l = L[i]; ready(false); save.textContent = 'Save the entry';
+      bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      o('dir').textContent = l.out ? 'Money out' : 'Money in';
+      KS.forEach(function (k) { o(k).textContent = k === 'amt' ? inr(l.amt) : l[k]; o(k).classList.toggle('wait', !still); });
+      var n = 0, k = 0;
+      if (still) { line.textContent = l.q; ready(true); return; }
+      line.textContent = '';
+      timer = setInterval(function () {
+        if (n < l.q.length) { n += 2; line.textContent = l.q.slice(0, n); return; }
+        if (k < 4) { o(KS[k]).classList.remove('wait'); k += 1; return; }
+        clearInterval(timer); ready(true);
+      }, 38);
+    }); });
+    save.addEventListener('click', function () {
+      var v = l.out ? -l.amt : l.amt, acc = $('[data-acc="' + l.acc + '"]', z), t = +tot.dataset.total + v, li = list.children[0].cloneNode(true);
+      put(tot, 'total', t); put(acc, 'v', +acc.dataset.v + v);
+      li.className = 'new'; $('time', li).textContent = '30 Dec'; $('span', li).innerHTML = '<b></b>'; $('span b', li).textContent = l.head; $('span', li).append(l.name);
+      $('.amt', li).textContent = (l.out ? '−' : '+') + inr(l.amt); $('.amt', li).className = 'amt' + (l.out ? '' : ' in'); $('.bal', li).textContent = inr(t);
+      list.prepend(li); list.lastElementChild.remove();
+      ready(false); save.textContent = 'Saved. Pick another line';
     });
+  });
+
+  /* ── Munimo Hand: one Start, then its story, line by line. It starts by itself once, when seen; STOP stops it ── */
+  $$('.job').forEach(function (j) {
+    if (still) return;
+    var li = $$('.steps li', j), timer, h = $('[data-o=h]', j), p = $('[data-o=p]', j), end = [h.textContent, p.textContent], stop = $('[data-stop]', j), st = $$('[data-start]', j);
+    var state = function (s) { j.className = 'job ' + s; };
+    var finish = function (s, a, b, c) { clearTimeout(timer); h.textContent = a; p.textContent = b; st[1].textContent = c; state(s); };
+    var go = function () {
+      clearTimeout(timer); io.disconnect(); state('run'); li.forEach(function (x) { x.classList.remove('on'); });
+      var n = 0;
+      (function next() { if (n < li.length) { li[n].classList.add('on'); n += 1; timer = setTimeout(next, 620); } else finish('done', end[0], end[1], 'Play it again'); })();
+    };
+    var io = new IntersectionObserver(function (es) { clearTimeout(timer); if (es[es.length - 1].isIntersecting) timer = setTimeout(go, 2600); }, { threshold: .7 });
+    state('wait'); stop.hidden = false; st.forEach(function (b) { b.hidden = false; b.addEventListener('click', go); });
+    stop.addEventListener('click', function () { finish('done halt', 'You pressed STOP', 'Nothing more is pressed. What it did so far stands above.', 'Start again'); });
+    io.observe(j);
   });
 
   /* ── price: one slider, one number ── */
