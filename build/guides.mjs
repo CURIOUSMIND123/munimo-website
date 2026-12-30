@@ -2,12 +2,13 @@
    Each opens with a direct answer (what Google and AI assistants quote), then
    the practical how-to, what to check, and an FAQ. Everything said here is true
    of the work and of Munimo today — no invented numbers. */
-import { SITE, DATE, esc, cta } from './site.mjs';
+import { SITE, DATE, esc, cta, heroPic } from './site.mjs';
 import { SLABS } from './pricing-data.mjs';
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const ORG = { '@id': SITE.domain + '/#org' };
 
+const PIC = { 'security-guard-attendance.html': 'guards', 'housekeeping-staff-attendance.html': 'mop', 'railway-obhs-attendance.html': 'coach', 'railway-tender-gps-face-attendance.html': 'station', 'stop-proxy-attendance.html': 'workshop', 'construction-site-attendance.html': 'site', 'contract-labour-payroll.html': 'workshop' };
 function guide({ path, title, desc, q, answer, sections, faqs, related, since = '2026-12-16' }) {
   const url = SITE.domain + '/' + path;
   const schema = [
@@ -16,7 +17,7 @@ function guide({ path, title, desc, q, answer, sections, faqs, related, since = 
     { '@type': 'FAQPage', mainEntity: [[q, answer.replace(/<[^>]+>/g, '')], ...faqs].map(([n, a]) => ({ '@type': 'Question', name: n, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
   ];
   const body = `
-<section class="hero" style="padding-bottom:clamp(24px,4vw,48px)"><div class="wrap" style="max-width:900px">
+<section class="hero dark pic">${heroPic(PIC[path])}<div class="wrap" style="max-width:1100px">
   <span class="eyebrow">Guide</span>
   <h1 data-split style="font-size:clamp(40px,6vw,78px)">${q}</h1>
   <div class="answer rv"><span class="eyebrow" style="margin-bottom:12px">The short answer</span><p>${answer}</p></div>

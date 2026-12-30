@@ -1,10 +1,10 @@
 {
  "index.html": {
-  "h": "054fc9c5af45",
+  "h": "58797a6a4a20",
   "d": "2026-12-30"
  },
  "workforce.html": {
-  "h": "c2dc483a467c",
+  "h": "8245c47ee14c",
   "d": "2026-12-30"
  },
  "cash-book.html": {
@@ -20,15 +20,15 @@
   "d": "2026-12-30"
  },
  "custom-software.html": {
-  "h": "e4a5f1931a87",
+  "h": "e58e6b1f8b98",
   "d": "2026-12-30"
  },
  "clients.html": {
-  "h": "346e19151085",
+  "h": "7b5b2c53df0e",
   "d": "2026-12-30"
  },
  "contact.html": {
-  "h": "85040d1e5f09",
+  "h": "34ad07516122",
   "d": "2026-12-30"
  },
  "hello.html": {
@@ -36,31 +36,31 @@
   "d": "2026-12-28"
  },
  "security-guard-attendance.html": {
-  "h": "abe93845ec1d",
+  "h": "5e371eb210cf",
   "d": "2026-12-30"
  },
  "housekeeping-staff-attendance.html": {
-  "h": "e62fe1f5627b",
+  "h": "0861c5f52314",
   "d": "2026-12-30"
  },
  "railway-obhs-attendance.html": {
-  "h": "5e7f76bf42cb",
+  "h": "c3b08fba9667",
   "d": "2026-12-30"
  },
  "railway-tender-gps-face-attendance.html": {
-  "h": "7ac7ea1edd30",
+  "h": "6f211d3f58e7",
   "d": "2026-12-30"
  },
  "stop-proxy-attendance.html": {
-  "h": "de19dfe1d194",
+  "h": "be0e8ea499ef",
   "d": "2026-12-30"
  },
  "construction-site-attendance.html": {
-  "h": "d1a00c8dd8ee",
+  "h": "88777f578851",
   "d": "2026-12-30"
  },
  "contract-labour-payroll.html": {
-  "h": "5e3579a21380",
+  "h": "1c48eb1a90a5",
   "d": "2026-12-30"
  },
  "s/photo.html": {
@@ -213,6 +213,78 @@
  },
  "munimo-hand.html": {
   "h": "777497b8ec4c",
+  "d": "2026-12-30"
+ },
+ "tenders.html": {
+  "h": "a02bc826610d",
+  "d": "2026-12-30"
+ },
+ "obhs-tenders.html": {
+  "h": "aa7f3b534432",
+  "d": "2026-12-30"
+ },
+ "bedroll-linen-tenders.html": {
+  "h": "a2481333c0a9",
+  "d": "2026-12-30"
+ },
+ "railway-coach-cleaning-tenders.html": {
+  "h": "7864ac135012",
+  "d": "2026-12-30"
+ },
+ "railway-station-cleaning-tenders.html": {
+  "h": "f46ea5afa273",
+  "d": "2026-12-30"
+ },
+ "railway-running-room-tenders.html": {
+  "h": "b5b4f527bf9a",
+  "d": "2026-12-30"
+ },
+ "how-to-apply-railway-tender.html": {
+  "h": "6a01703656d9",
+  "d": "2026-12-30"
+ },
+ "hi/index.html": {
+  "h": "75788f39347e",
+  "d": "2026-12-30"
+ },
+ "bn/index.html": {
+  "h": "4f0cf3a44fc3",
+  "d": "2026-12-30"
+ },
+ "as/index.html": {
+  "h": "48a3a2749c49",
+  "d": "2026-12-30"
+ },
+ "or/index.html": {
+  "h": "3f3cc0952ef4",
+  "d": "2026-12-30"
+ },
+ "ta/index.html": {
+  "h": "a7c1fd25992b",
+  "d": "2026-12-30"
+ },
+ "te/index.html": {
+  "h": "0a55f387e927",
+  "d": "2026-12-30"
+ },
+ "kn/index.html": {
+  "h": "5c164ea54ad4",
+  "d": "2026-12-30"
+ },
+ "ml/index.html": {
+  "h": "c0f47e8c4962",
+  "d": "2026-12-30"
+ },
+ "mr/index.html": {
+  "h": "d1cdff21f4ae",
+  "d": "2026-12-30"
+ },
+ "gu/index.html": {
+  "h": "7e53e8d764e1",
+  "d": "2026-12-30"
+ },
+ "pa/index.html": {
+  "h": "6ef83f337211",
   "d": "2026-12-30"
  }
 }

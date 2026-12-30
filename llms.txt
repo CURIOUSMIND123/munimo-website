@@ -43,6 +43,28 @@ Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · J
 - [Construction site attendance app for labour](https://munimo.online/construction-site-attendance.html): Attendance for construction labour across sites: face and GPS, one supervisor phone as a kiosk, site fences, night shifts — and how it flows into wages.
 - [Contract labour payroll from attendance](https://munimo.online/contract-labour-payroll.html): Turn field attendance into payroll for contract labour in India: paid days, half days, EPF and ESI, deductions, salary slips and the bank file.
 
+## Railway tenders explained (read by hand on 2026-12-30; the railway's own paper wins)
+- [All tenders](https://munimo.online/tenders.html): 40 railway tenders for cleaning, on-board housekeeping (OBHS), bedroll and linen, stations and running rooms, with value, EMD, last date and links.
+- [On-board housekeeping (OBHS)](https://munimo.online/obhs-tenders.html): People who ride with the train and keep it clean on the way.
+- [Bedroll and linen](https://munimo.online/bedroll-linen-tenders.html): Washing, packing, loading and handing out the bedroll.
+- [Coach and depot cleaning](https://munimo.online/railway-coach-cleaning-tenders.html): Machines and people at the depot, between two journeys.
+- [Station cleaning and upkeep](https://munimo.online/railway-station-cleaning-tenders.html): Platforms, toilets, yards, offices and colonies.
+- [Running rooms](https://munimo.online/railway-running-room-tenders.html): Where train crews sleep and eat between two trains.
+- [How to read and apply](https://munimo.online/how-to-apply-railway-tender.html): seven lines to read first, documents, EMD and eligibility calculator, what one absent person costs, words explained, official portals by state.
+
+## In Indian languages
+- [हिन्दी (Hindi)](https://munimo.online/hi/)
+- [বাংলা (Bengali)](https://munimo.online/bn/)
+- [অসমীয়া (Assamese)](https://munimo.online/as/)
+- [ଓଡ଼ିଆ (Odia)](https://munimo.online/or/)
+- [தமிழ் (Tamil)](https://munimo.online/ta/)
+- [తెలుగు (Telugu)](https://munimo.online/te/)
+- [ಕನ್ನಡ (Kannada)](https://munimo.online/kn/)
+- [മലയാളം (Malayalam)](https://munimo.online/ml/)
+- [मराठी (Marathi)](https://munimo.online/mr/)
+- [ગુજરાતી (Gujarati)](https://munimo.online/gu/)
+- [ਪੰਜਾਬੀ (Punjabi)](https://munimo.online/pa/)
+
 ## Pages
 - [Home](https://munimo.online/)
 - [Who we are](https://munimo.online/hello): who makes Munimo, a 25-second voice note in English and Hindi, and the 3-minute film.

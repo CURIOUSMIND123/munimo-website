@@ -3,13 +3,15 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* films wait until the page itself has loaded; with data saver, a 2G line or reduced motion they wait for Play */
+  var net = navigator.connection || {}, thin = still || net.saveData || /2g/.test(net.effectiveType || '');
   var inr = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
 
   /* ── menus and the bar at the bottom of a phone ── */
   var abar = $('.abar');
   if (abar) addEventListener('scroll', function () { abar.classList.toggle('on', scrollY > 500); }, { passive: true });
   function menu(button, panel, show) {
-    var b = $(button), p = $(panel); if (!b || !p) return;
+    var b = typeof button === 'string' ? $(button) : button, p = $(panel); if (!b || !p) return;
     var on = function () { return b.getAttribute('aria-expanded') === 'true'; };
     var set = function (o) { b.setAttribute('aria-expanded', o); show(o, p); };
     b.addEventListener('click', function () { set(!on()); });
@@ -17,7 +19,7 @@
     document.addEventListener('click', function (e) { if (on() && !b.contains(e.target) && (!p.contains(e.target) || e.target.closest('a'))) set(false); });
   }
   menu('.menu-b', '.mnav', function (o, p) { p.classList.toggle('open', o); document.documentElement.style.overflow = o ? 'hidden' : ''; });
-  menu('.nav button', '.pm', function (o, p) { p.hidden = !o; });
+  $$('[data-menu]').forEach(function (b) { menu(b, '#' + b.getAttribute('aria-controls'), function (o, p) { p.hidden = !o; }); });
 
   /* ── tabs: one picture at a time ── */
   $$('[role=tablist]').forEach(function (l) {
@@ -34,14 +36,61 @@
 
   /* ── recordings that play by themselves: only on screen, never under reduced motion, always with Pause ── */
   $$('[data-loop]').forEach(function (el) {
-    var v = $('video', el), btn = $('[data-loop-toggle]', el), snd = $('[data-sound]', el), st = { seen: false, held: still };
+    var vs = $$('video', el), v = vs[0], btn = $('[data-loop-toggle]', el), snd = $('[data-sound]', el), st = { seen: false, held: thin }, cue = $('[data-cue]', el);
     var sync = function () {
-      if (st.seen && !st.held) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      vs.forEach(function (v) {
+        if (!st.seen || st.held) { v.pause(); return; }
+        if (v.dataset.src && !v.getAttribute('src')) { if (document.readyState !== 'complete') return; v.src = innerWidth < 769 && v.dataset.srcN || v.dataset.src; v.addEventListener('playing', function () { v.classList.add('on'); }); }
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      });
       if (btn) btn.textContent = st.held ? 'Play' : 'Pause';
     };
+    addEventListener('load', sync);
+    if (cue) { var cues = JSON.parse(cue.dataset.cue), film = $('.real video', el); film.addEventListener('timeupdate', function () { var c = cues.filter(function (x) { return x[0] <= film.currentTime; }).pop(); if (cue.textContent !== c[1]) { cue.textContent = c[1]; cue.className = 'cue ' + (c[2] || ''); } }); }
     if (btn) btn.addEventListener('click', function () { st.held = !st.held; sync(); });
     if (snd) snd.addEventListener('click', function () { v.muted = false; v.controls = true; v.currentTime = 0; st.held = false; el.classList.add('sound'); sync(); });
     new IntersectionObserver(function (es) { st.seen = es[es.length - 1].isIntersecting; sync(); }, { rootMargin: '120px 0px' }).observe(el);
+  });
+
+  /* ── tenders: the closing day is counted here, on the reader's own day in India, so a page read next month never calls a closed one open ── */
+  var today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+  $$('[data-close]').forEach(function (el) {
+    var left = Math.round((Date.parse(el.dataset.close) - Date.parse(today)) / 864e5), say = $('em', el);
+    el.classList.toggle('shut', left < 0); if (say) say.textContent = left < 0 ? 'Closed' : left === 0 ? 'Closes today' : left === 1 ? 'Closes tomorrow' : left < 31 ? left + ' days left' : say.textContent;
+  });
+  $$('[data-tl]').forEach(function (l) { var n = 0; $$('li', l).forEach(function (x) { x.hidden = x.classList.contains('shut') || ++n > +l.dataset.tl; }); if (!n) $('li', l).hidden = false; });
+
+  $$('[data-tf]').forEach(function (z) {
+    var rows = $$('.tl li', z), bs = $$('button[data-k]', z), sel = $('select', z), q = $('input', z), out = $('output', z), none = $('.none', z), more = $('.more', z), all = false;
+    var run = function () {
+      var k = (bs.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0]).dataset.k, w = q.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) { var ok = !r.classList.contains('shut') && (!k || r.dataset.k === k) && (!sel.value || r.dataset.s === sel.value) && (!w || r.textContent.toLowerCase().indexOf(w) >= 0); r.hidden = !ok || !all && n >= 12; if (ok) n++; });
+      out.textContent = n + ' open'; none.hidden = n > 0; more.hidden = all || n <= 12; more.textContent = 'Show all ' + n;
+    };
+    bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); run(); }); });
+    more.addEventListener('click', function () { all = true; run(); });
+    sel.addEventListener('change', run); q.addEventListener('input', run); run();
+  });
+
+  /* ── tender sums: the same rules as build/tenders-data.mjs ── */
+  var cr = function (n) { return n >= 1e7 ? '₹' + +(n / 1e7).toFixed(2) + ' crore' : n >= 1e5 ? '₹' + +(n / 1e5).toFixed(2) + ' lakh' : inr(n); };
+  $$('[data-calc]').forEach(function (z) {
+    var put = function (o, v) { $('[data-o=' + o + ']', z).textContent = v; }, val = function (e) { return Math.min(+e.max || 9e9, Math.max(+e.min || 0, +e.value || 0)); };
+    var run = z.dataset.calc === 'bid' ? function () {
+      var v = val($('input', z)) * 1e7;
+      put('emd', cr(v <= 1e7 ? v * .02 : Math.min(1e7, 2e5 + (v - 1e7) * .005))); put('one', cr(v * .35)); put('all', cr(v * 1.5)); put('net', cr(v / 1.18));
+    } : function () {
+      var c = Math.round(val($('[data-i=c]', z))), r = val($('[data-i=r]', z)), l = $('[data-i=n]', z).value === '1' ? 3 * r : 1.5 * c * r;
+      put('pay', inr(c * r)); put('lose', inr(l)); put('year', inr(l * 52));
+    };
+    z.addEventListener('input', run); run();
+  });
+  $$('[data-papers]').forEach(function (z) {
+    var bs = $$('input', z), out = $('output', z), key = 'munimo-papers', had = [];
+    try { had = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+    var run = function () { var n = bs.filter(function (b) { return b.checked; }).length; out.textContent = n + ' of ' + bs.length + ' ready'; };
+    bs.forEach(function (b, i) { b.checked = had.indexOf(i) >= 0; b.addEventListener('change', function () { run(); try { localStorage.setItem(key, JSON.stringify(bs.map(function (x, j) { return x.checked ? j : -1; }).filter(function (j) { return j >= 0; }))); } catch (e) {} }); });
+    run();
   });
 
   /* ── the film on YouTube: nothing is asked of YouTube until it is pressed ── */

@@ -1,12 +1,56 @@
 /* The pieces that are more than words: the lit railway, the office pictures, "ask Munimo AI" and the job Munimo Hand did.
    Every figure in them was read off the real product running a made-up company; nothing is drawn by hand. */
-import { esc } from './site.mjs';
+import { esc, PRODUCTS, WHO, LANGS } from './site.mjs';
+import { TENDERS, KINDS, READ, money } from './tenders-data.mjs';
 
 /* A real office screen: the laptop's picture, and the phone's own picture on a phone. */
 export const screen = (f, alt, { w = 1600, h = 1000, phone = true, eager = false } = {}) => `<figure class="shot${phone ? '' : ' crop'}"><picture>${phone ? `<source media="(max-width: 48rem)" srcset="/assets/p/${f}-n.webp" width="640" height="1247">` : ''}<img src="/assets/p/${f}.webp" alt="${esc(alt)}" width="${w}" height="${h}" decoding="async"${eager ? '' : ' loading="lazy"'}></picture></figure>`;
 export const phoneShot = (f, alt) => `<div class="phone"><img src="/assets/p/${f}.webp" alt="${esc(alt)}" width="640" height="1247" loading="lazy" decoding="async"></div>`;
 export const phoneVideo = () => `<div class="phone loop" data-loop><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" muted loop playsinline preload="none" width="360" height="760" aria-label="Recording of the Munimo Workforce app on a worker’s phone: a train duty started by face"></video><div class="bar" style="top:auto;right:auto;left:calc(100% + clamp(20px,3.4vw,52px));bottom:6px"><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div></div>`;
 export const SAMPLE = 'The real product on a made-up company. No real worker, site or amount is shown.';
+
+/* ── the first screen: a real train at night behind, the real app in front. The films start after the page has loaded, never under
+   reduced motion or data saver, and one button stops both. The words beside the phone follow the recording. ── */
+const CUES = [[0, 'The supervisor opens the crew kiosk'], [2.6, 'A worker looks into the phone'], [8, 'Known by face. The duty starts', 'ok'], [11, 'Now somebody holds up a photo'], [15.2, 'Refused. Nothing is recorded', 'no']];
+export const opener = (words) => `<section class="op dark" data-loop>
+  <picture><source media="(max-width: 48rem)" srcset="/assets/bg/train-n.webp"><img class="op-bg" src="/assets/bg/train.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>
+  <video class="op-bg" data-src="/assets/bg/train.mp4" data-src-n="/assets/bg/train-n.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap op-in"><div class="op-t">${words}</div>
+    <div class="op-p"><div class="real"><video data-src="/assets/video/app.mp4" poster="/assets/video/app.webp" width="480" height="1018" muted loop playsinline preload="none" aria-label="Recording of the Munimo app: a supervisor starts a worker’s train duty by face, then a photo held up to the camera is refused"></video></div>
+      <p class="cue" data-cue='${JSON.stringify(CUES)}'>${CUES[2][1]}</p></div></div>
+  <div class="op-f"><div class="wrap"><ul><li><b>440+</b> people on one live railway contract</li><li><b>410+</b> trains with their timetable inside</li><li><b>No signal?</b> The duty is kept and sent later</li><li><b>4 languages</b> in the app</li></ul><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div></div>
+</section>`;
+
+/* ── who is it for: press what you do and the picture, the trouble and the answer change ── */
+const WHO_SAY = [
+  ['Your people leave on a train. The proof has to come back.', [['What it costs today', 'Under the railway’s 2016 on-board cleaning rules, one absent attendant can cost the payment for three coaches. A signed sheet does not win that argument.'], ['What changes', 'The supervisor marks the whole crew by face on the platform. The phone checks the boarding station and the destination, with no signal in between.'], ['What you hand over', 'A register with train, date, time in, time out and place, for every person. Wages by the days the train ran.']], ['Workforce', 'Khata', 'ConstructPro'], [['tenders.html', 'See open railway tenders']]],
+  ['Your people work in other people’s buildings.', [['What it costs today', 'The client counts nine, your sheet says eleven, and the bill is cut. You hear of it at the end of the month.'], ['What changes', 'Attendance opens only inside the client’s own fence. All your clients stand on one screen, with who came and who did not.'], ['What you hand over', 'A register per client for the bill, and salary slips with EPF and ESI from the same days.']], ['Workforce', 'Munimo AI', 'Khata']],
+  ['An empty post is found by the client. Find it first.', [['What it costs today', 'A post left at 2 am, a friend who signs for a friend, two duties in one night.'], ['What changes', 'A face with a blink at the post itself, random checks during the day, and a phone that rings when Location is switched off on duty.'], ['What you hand over', 'Every post, shift by shift, with the time and the place, for the client’s bill and for the wages.']], ['Workforce', 'Munimo AI']],
+  ['Fifty names on the muster roll. How many were there?', [['What it costs today', 'Wages for people who never came, diesel nobody can explain, and a site whose loss shows up after handover.'], ['What changes', 'One phone marks the gang by face, inside a fence you draw on the map. Site cash is one typed line. Each bill and purchase lands on its site.'], ['What you hand over', 'Labour cost by site, RA bills, GST and TDS, and the profit of each site while you can still act.']], ['Workforce', 'Khata', 'ConstructPro']],
+  ['Day shift, night shift, contract labour. One gate.', [['What it costs today', 'A fingerprint machine that does not know worn fingers, and three registers that never agree.'], ['What changes', 'A face at the gate, late coming and overtime counted against the shift, daily wages and monthly salaries in one payroll.'], ['What you hand over', 'Wage and attendance registers, EPF and ESI files, bonus and leave from one place.']], ['Workforce', 'Munimo AI', 'Khata']],
+];
+export const whoFor = `<section class="who-s dark" id="who"><div class="wrap">
+  <div class="head"><h2>Who is it for?</h2><p class="lead">Anyone whose people work where the office cannot see them. Press what you do.</p></div>
+  <div class="tabs" role="tablist" aria-label="What you do">${WHO.map(([n], i) => `<button type="button" role="tab" id="w-t${i}" aria-controls="w-p${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${n}</button>`).join('')}</div>
+  ${WHO.map(([n, h, , im], i) => { const [say, cols, prods, more = []] = WHO_SAY[i]; return `<div role="tabpanel" id="w-p${i}" aria-labelledby="w-t${i}"${i ? ' hidden' : ''}><picture><source media="(max-width: 48rem)" srcset="/assets/bg/${im}-n.webp"><img class="who-bg" src="/assets/bg/${im}.webp" alt="" loading="lazy" decoding="async"></picture>
+    <h3>${say}</h3><ul class="facts">${cols.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
+    <div class="who-f"><p>You would take ${prods.map((x) => { const p = PRODUCTS.find((y) => y[1] === x); return `<a class="tag ${p[2]}" href="/${p[0]}">${x}</a>`; }).join('')}</p><div class="acts"><a class="btn btn-p" href="/${h}">How it works for ${['railways', 'housekeeping', 'security', 'construction', 'contract labour'][i]}</a>${more.map(([a, b]) => `<a class="btn btn-s" href="/${a}">${b}</a>`).join('')}</div></div></div>`; }).join('')}
+</div></section>`;
+
+/* ── the tenders closing soonest. The browser takes away the closed ones and says how many days are left. ── */
+export const day = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const slug = (no) => no.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const tenderBand = () => { const l = TENDERS.filter((t) => t.v).sort((a, b) => a.close < b.close ? -1 : a.close > b.close ? 1 : b.v - a.v);
+  return `<section class="tb dark" id="tenders"><img class="tb-bg" src="/assets/bg/tracks.webp" alt="" loading="lazy" decoding="async"><div class="wrap">
+  <div class="top"><h2>Railway tenders, explained.</h2><div><p class="lead">On-board cleaning, bedroll and linen, coaches, stations, running rooms. We read ${TENDERS.length} of them: what the work is, the last date, the deposit, and what one absent person costs you.</p>
+    <div class="go"><a class="btn btn-p" href="/tenders.html">See all ${TENDERS.length}</a><a class="btn btn-s" href="/how-to-apply-railway-tender.html">How to read and apply</a></div></div></div>
+  <ul class="tl" data-tl="5">${l.map((t, i) => `<li data-close="${t.close}"${i < 5 ? '' : ' hidden'}><a href="/${KINDS[t.k][0]}#${slug(t.no)}"><b>${KINDS[t.k][1]}</b><span>${t.place}, ${t.state}</span><span>${t.by}</span><strong class="num">${money(t.v)}</strong><em>Closes ${day(t.close)}</em></a></li>`).join('')}</ul>
+  <p class="cap">Read on ${day(READ)}. The railway’s own paper is always the one that counts.</p>
+</div></section>`; };
+
+/* ── eleven languages, one word ── */
+export const langWall = `<section class="lw dark" id="languages"><div class="wrap"><div class="head"><h2>Attendance, in your own words.</h2><p class="lead">Read about Munimo in the language you think in. The app itself speaks English, Hindi, Bengali and Assamese today.</p></div>
+  <div class="lw-g">${LANGS.map(([c, n, e, w]) => `<a href="/${c}/" hreflang="${c}"><b lang="${c}">${w}</b><span><span lang="${c}">${n}</span> ${e}</span></a>`).join('')}</div></div></section>`;
 
 /* ── the railway on the home page (assets/stage.js draws it; without it the words and the figures stay) ── */
 export const stage = (words) => `<section class="stage dark" data-stage><canvas aria-hidden="true"></canvas>

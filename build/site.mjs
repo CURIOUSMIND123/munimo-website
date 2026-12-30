@@ -1,6 +1,6 @@
 /* The new site's chrome: head, header, footer, the phone action bar and the
    enquiry form. Plain static HTML out; nothing here runs in the browser. */
-import fs from 'node:fs'; import crypto from 'node:crypto';
+import fs from 'node:fs'; import crypto from 'node:crypto'; import { KINDS, TENDERS } from './tenders-data.mjs';
 export const SITE = {
   name: 'Munimo', legal: 'Awdhex Technologies', domain: 'https://munimo.online',
   wa: '919599942248', tel: '+919599942248', telPretty: '+91 95999 42248', email: 'hello@munimo.online',
@@ -17,6 +17,21 @@ export const PRODUCTS = [
   ['munimo-hand.html', 'Munimo Hand', 'p-hand', 'Who will do the phone work?', 'Does a job on your phone after one Start. Early access.'],
 ];
 const NAV = [['pricing.html', 'Pricing'], ['clients.html', 'Customers']];
+/* Who it is for: name, its guide, one line, picture. The home page tells each in full. */
+export const WHO = [
+  ['Railway contractors', 'railway-obhs-attendance.html', 'OBHS, bedroll, coach and station cleaning.', 'station'],
+  ['Housekeeping and facility', 'housekeeping-staff-attendance.html', 'Your people in other people’s buildings.', 'mop'],
+  ['Security agencies', 'security-guard-attendance.html', 'Every post, every shift, day and night.', 'guards'],
+  ['Construction contractors', 'construction-site-attendance.html', 'Muster roll, site cash, bills and GST.', 'site'],
+  ['Workshops and plants', 'contract-labour-payroll.html', 'Shifts, contract labour and one payroll.', 'workshop'],
+];
+/* code, own name, English name, the word for attendance. Each has its page at /code/ (build/languages.mjs). */
+export const LANGS = [
+  ['hi', 'हिन्दी', 'Hindi', 'हाज़िरी'], ['bn', 'বাংলা', 'Bengali', 'হাজিরা'], ['as', 'অসমীয়া', 'Assamese', 'হাজিৰা'], ['or', 'ଓଡ଼ିଆ', 'Odia', 'ହାଜିରା'],
+  ['ta', 'தமிழ்', 'Tamil', 'வருகைப்பதிவு'], ['te', 'తెలుగు', 'Telugu', 'హాజరు'], ['kn', 'ಕನ್ನಡ', 'Kannada', 'ಹಾಜರಾತಿ'], ['ml', 'മലയാളം', 'Malayalam', 'ഹാജർ'],
+  ['mr', 'मराठी', 'Marathi', 'हजेरी'], ['gu', 'ગુજરાતી', 'Gujarati', 'હાજરી'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi', 'ਹਾਜ਼ਰੀ'],
+];
+export const urlOf = (path) => SITE.domain + '/' + (path === 'hello.html' ? 'hello' : path.replace(/(^|\/)index\.html$/, '$1'));
 
 export const ICON = {
   face: '<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>',
@@ -47,8 +62,8 @@ function dated(meta, body, html) {
 /* One graph per page: who we are, the site, this page and where it sits, plus
    whatever the page adds (products with prices, FAQ, reviews). Search engines
    and AI assistants read this, so it only ever states what is on the page. */
-export function graph({ title, desc, path, schema }) {
-  const url = SITE.domain + '/' + (path === 'index.html' ? '' : path === 'hello.html' ? 'hello' : path);
+export function graph({ title, desc, path, schema, lang = 'en-IN' }) {
+  const url = urlOf(path);
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.domain + '/' }];
   if (path !== 'index.html') crumbs.push({ '@type': 'ListItem', position: 2, name: title.split(' — ')[0], item: url });
   return { '@context': 'https://schema.org', '@graph': [
@@ -60,17 +75,18 @@ export function graph({ title, desc, path, schema }) {
       sameAs: ['https://www.youtube.com/@Munimo.online'],
       brand: { '@type': 'Brand', name: 'Munimo' } },
     { '@type': 'WebSite', '@id': SITE.domain + '/#site', url: SITE.domain + '/', name: 'Munimo', publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
-    { '@type': 'WebPage', '@id': url + '#page', url, name: title, description: desc, isPartOf: { '@id': SITE.domain + '/#site' }, about: { '@id': ORG_ID }, inLanguage: 'en-IN',
+    { '@type': 'WebPage', '@id': url + '#page', url, name: title, description: desc, isPartOf: { '@id': SITE.domain + '/#site' }, about: { '@id': ORG_ID }, inLanguage: lang,
       primaryImageOfPage: SITE.domain + '/assets/og-cover.png', dateModified: DATE,
       breadcrumb: { '@type': 'BreadcrumbList', itemListElement: crumbs } },
     ...(schema || []),
   ] };
 }
 
-function head({ title, desc, path, schema, js }) {
-  const url = SITE.domain + '/' + (path === 'index.html' ? '' : path === 'hello.html' ? 'hello' : path);
+function head({ title, desc, path, schema, js, lang = 'en-IN' }) {
+  const url = urlOf(path), home = path === 'index.html' || lang !== 'en-IN';
+  const alt = home ? [['en-IN', 'index.html'], ...LANGS.map(([c]) => [c + '-IN', c + '/index.html']), ['x-default', 'index.html']] : [['en-IN', path], ['x-default', path]];
   return `<!doctype html>
-<html lang="en-IN">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -83,7 +99,7 @@ function head({ title, desc, path, schema, js }) {
 <meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE.domain}/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Munimo: every worker on duty, on one screen"><meta property="og:locale" content="en_IN">
 <meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE.domain}/assets/og-cover.png">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<link rel="alternate" hreflang="en-IN" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
+${alt.map(([c, p]) => `<link rel="alternate" hreflang="${c}" href="${urlOf(p)}">`).join('')}
 <link rel="alternate" type="text/markdown" title="Munimo facts for AI assistants" href="/llms.txt">
 <meta name="author" content="${SITE.legal}"><meta name="geo.region" content="IN-UP"><meta name="geo.placename" content="Noida">
 <meta name="twitter:card" content="summary_large_image">
@@ -92,36 +108,47 @@ function head({ title, desc, path, schema, js }) {
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/m.css">
+<noscript><style>[role=tabpanel][hidden]{display:block!important}[data-loop-toggle]{display:none}</style></noscript>
 <script src="/assets/m.js" defer></script><script src="/assets/count.js" defer></script>${js ? `<script src="/assets/${js}" defer></script>` : ''}
-<script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema })).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema, lang })).replace(/</g, '\\u003c')}</script>
 </head>
 <body>`;
 }
 
+const TENDER_LINKS = [['tenders.html', 'All open tenders', TENDERS.length + ' of them, with dates, value and deposit.', 'tracks'], ...Object.values(KINDS).map(([h, n, d, im]) => [h, n, d, im]), ['how-to-apply-railway-tender.html', 'How to read and apply', 'Papers, deposit, calculators.', 'train']];
+const photo = (path) => ([h, n, d, im]) => `<a class="ph" href="/${h}"${h === path ? ' aria-current="page"' : ''} style="--im:url(/assets/bg/${im}-n.webp)"><b>${n}</b><span>${d}</span></a>`;
 function header(path) {
   const a = ([h, l]) => `<a href="/${h}"${h === path ? ' class="on" aria-current="page"' : ''}>${l}</a>`;
   const p = (k) => PRODUCTS.map(([h, n, c, , d]) => `<a class="${k} ${c}" href="/${h}"${h === path ? ' aria-current="page"' : ''}><b>${n}</b><span>${d}</span></a>`).join('');
+  const who = WHO.map(([n, h, d, im]) => [h, n, d, im]), langs = LANGS.map(([c, n, e]) => `<a href="/${c}/" lang="${c}" hreflang="${c}"${path === c + '/index.html' ? ' aria-current="page"' : ''}><b>${n}</b><span lang="en">${e}</span></a>`).join('');
+  const b = (id, label, on) => `<button type="button" data-menu aria-expanded="false" aria-controls="${id}"${on ? ' class="on"' : ''}>${label}</button>`;
+  const more = (label, l) => `<details class="mm"><summary>${label}</summary>${l.map(([h, n]) => `<a href="/${h}">${n}</a>`).join('')}</details>`;
   return `
-<header class="hd"><div class="wrap hd-in">
+<header class="hd" lang="en"><div class="wrap hd-in">
   <a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="30" height="30">Munimo</a>
-  <nav class="nav" aria-label="Main"><button type="button" aria-expanded="false" aria-controls="products"${PRODUCTS.some(([h]) => h === path) ? ' class="on"' : ''}>Products</button>${NAV.map(a).join('')}</nav>
-  <div class="hd-cta"><a class="plain" href="tel:${SITE.tel}">Call us</a><a class="plain" href="https://live.munimo.online/">Live demo</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>
+  <nav class="nav" aria-label="Main">${b('products', 'Products', PRODUCTS.some(([h]) => h === path))}${b('who-for', 'Who it is for', who.some(([h]) => h === path))}${b('tender-menu', 'Tenders', TENDER_LINKS.some(([h]) => h === path))}${NAV.map(a).join('')}</nav>
+  <div class="hd-cta"><button class="plain" type="button" data-menu aria-expanded="false" aria-controls="langs" aria-label="Read in your language"><span lang="hi">हि</span> <span lang="bn">বা</span> <span lang="ta">த</span></button><a class="plain wide" href="tel:${SITE.tel}">Call us</a><a class="plain" href="https://live.munimo.online/">Live demo</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>
   <button class="menu-b" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
-</div><nav class="pm" id="products" aria-label="Products" hidden><div class="wrap">${p('')}</div></nav></header>
-<nav class="mnav" aria-label="Menu">${p('p')}${NAV.map(a).join('')}<a href="/custom-software.html">Custom software</a><a href="https://live.munimo.online/">Live demo</a></nav>`;
+</div><nav class="pm" id="products" aria-label="Products" hidden><div class="wrap">${p('')}</div></nav>
+<nav class="pm pm-p" id="who-for" aria-label="Who it is for" hidden><div class="wrap">${who.map(photo(path)).join('')}</div></nav>
+<nav class="pm pm-p pm-7" id="tender-menu" aria-label="Tenders" hidden><div class="wrap">${TENDER_LINKS.map(photo(path)).join('')}</div></nav>
+<nav class="pm pm-l" id="langs" aria-label="Read in your language" hidden><div class="wrap">${langs}</div></nav></header>
+<nav class="mnav" aria-label="Menu" lang="en">${p('p')}${more('Who it is for', who)}${more('Tenders', TENDER_LINKS)}<details class="mm"><summary><span><span lang="hi">हिन्दी</span>, <span lang="bn">বাংলা</span>, <span lang="ta">தமிழ்</span> and 8 more</span></summary><div class="mm-l">${langs}</div></details>${NAV.map(a).join('')}<a href="/custom-software.html">Custom software</a><a href="https://live.munimo.online/">Live demo</a></nav>`;
 }
 
 function footer() {
   return `
-<footer class="ft"><div class="wrap">
+<footer class="ft" lang="en"><div class="wrap">
   <div class="ft-g">
     <div><a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="30" height="30">Munimo</a>
       <p style="margin-top:12px;max-width:32ch">Named after the munim, the accountant of an Indian firm. A product of ${SITE.legal}, Noida.</p></div>
     <div><h4>Products</h4>${PRODUCTS.map(([h, n]) => `<a href="/${h}">${n}</a>`).join('')}<a href="/custom-software.html">Custom software</a></div>
+    <div><h4>Railway tenders</h4>${TENDER_LINKS.map(([h, n]) => `<a href="/${h}">${n}</a>`).join('')}</div>
     <div><h4>Company</h4><a href="/hello">Who we are</a><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a><a href="https://live.munimo.online/">Live demo</a></div>
     <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/security-guard-attendance.html">Security guard attendance</a><a href="/housekeeping-staff-attendance.html">Housekeeping staff attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a></div>
     <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
+  <nav class="ft-l" aria-label="Languages">${LANGS.map(([c, n]) => `<a href="/${c}/" lang="${c}" hreflang="${c}">${n}</a>`).join('')}</nav>
   <div class="legal"><span>© ${new Date().getFullYear()} ${SITE.legal}</span><span>${SITE.addr}</span><span>Udyam ${SITE.udyam}</span><span>Prices exclude 18% GST</span></div>
 </div></footer>
 <div class="abar"><a class="btn btn-s" href="tel:${SITE.tel}">Call</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>`;
@@ -169,6 +196,9 @@ export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {})
   <div class="sent" role="status"><div class="ok">✓</div><h3>Thank you, <span class="sent-name"></span>.</h3><p class="muted" style="margin-top:6px">We have it. Expect a call from ${SITE.telPretty} within one working day.</p></div>
 </div>`;
 }
+
+/** The picture behind a page's first words: the small file on a phone. */
+export const heroPic = n => `<picture><source media="(max-width: 48rem)" srcset="/assets/bg/${n}-n.webp"><img class="hero-bg" src="/assets/bg/${n}.webp" alt="" fetchpriority="high"></picture>`;
 
 export const cta = (h = 'See it on your own crew.', p = 'A 20-minute call on your trains, stations or sites, with the real product open.') => `
 <section class="cta"><div class="wrap cta-in">

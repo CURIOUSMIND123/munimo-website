@@ -5,6 +5,8 @@ import { SITE } from './site.mjs';
 import { SLABS, CONSTRUCTPRO, TERMS } from './pricing-data.mjs';
 import { CLIENTS } from './clients-data.mjs';
 import { GUIDES } from './guides.mjs';
+import { TENDERS, KINDS, READ, money } from './tenders-data.mjs';
+import { LANGS } from './site.mjs';
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const U = (p) => SITE.domain + '/' + p;
 
@@ -44,6 +46,14 @@ ${CONSTRUCTPRO.map((p) => `- ConstructPro ${p.name} (${p.band}): ${inr(p.monthly
 ## Guides (one question each)
 ${GUIDES.map((g) => `- [${g.meta.title.split(' — ')[0]}](${U(g.meta.path)}): ${g.meta.desc}`).join('\n')}
 
+## Railway tenders explained (read by hand on ${READ}; the railway's own paper wins)
+- [All tenders](${U('tenders.html')}): ${TENDERS.length} railway tenders for cleaning, on-board housekeeping (OBHS), bedroll and linen, stations and running rooms, with value, EMD, last date and links.
+${Object.values(KINDS).map(([p, n, d]) => `- [${n}](${U(p)}): ${d}`).join('\n')}
+- [How to read and apply](${U('how-to-apply-railway-tender.html')}): seven lines to read first, documents, EMD and eligibility calculator, what one absent person costs, words explained, official portals by state.
+
+## In Indian languages
+${LANGS.map(([c, n, e]) => `- [${n} (${e})](${SITE.domain}/${c}/)`).join('\n')}
+
 ## Pages
 - [Home](${SITE.domain}/)
 - [Who we are](${SITE.domain}/hello): who makes Munimo, a 25-second voice note in English and Hindi, and the 3-minute film.
@@ -52,6 +62,7 @@ ${GUIDES.map((g) => `- [${g.meta.title.split(' — ')[0]}](${U(g.meta.path)}): $
 - [Book a demo](${U('contact.html')}): the form goes straight to the team; they call back within one working day.
 `);
   if (full) {
+    out.push(`## Tenders as read on ${READ}\n${TENDERS.map((t) => `- ${t.by}, ${t.place}, ${t.state}: ${KINDS[t.k][1]}. Tender ${t.no}, closes ${t.close}, value ${money(t.v)}, EMD ${money(t.e)}${t.l ? ', only for firms on the approved list' : ''}. ${t.say}`).join('\n')}\n`);
     out.push(`## Terms\n${TERMS.map(([k, v]) => `- **${k}:** ${v}`).join('\n')}\n`);
     out.push(`## What customers say (real, named with permission)\n${CLIENTS.map((c) => `- "${c.quote}" — ${c.name}, ${c.role} (${c.sector})`).join('\n')}\n`);
   } else out.push(`## Optional\n- [Full facts, terms and customer quotes](${U('llms-full.txt')})\n`);
