@@ -1,6 +1,7 @@
 /* Railway cleaning, linen and on-board tenders, read one by one. Only facts of the public tender (who, number, place, dates, value,
    deposit) and one line of our own; never another site's text. To refresh: open each notice, change the rows and READ, build, look, push.
-   A row stays after its closing day: the page itself marks it closed, and it leaves this file at the next refresh.
+   A row stays in this file after its closing day: its own page (/tender/…) goes on, marked closed, because its number is still searched for.
+   The lists take only what was open on the day of READ.
    l: 1 = Special Limited, only firms on the railway's approved list may offer. m = months of work. v and e in rupees, 0 = not printed. */
 export const READ = '2026-12-30';
 const L = 1e5, C = 1e7, D = (id, h) => `https://www.tenderdetail.com/Indian-Tenders/TenderNotice/${id}/${h}`;
@@ -13,7 +14,7 @@ export const KINDS = {
   running: ['railway-running-room-tenders.html', 'Running rooms', 'Where train crews sleep and eat between two trains.', 'loco'],
 };
 const row = (k, no, by, place, state, open, close, v, e, m, url, say, l = 0) => ({ k, no, by, place, state, open, close, v, e, m, url, say, l });
-export const TENDERS = [
+export const ALL = [
   row('obhs', 'Enh-OBHS-06Trains-BDTS', 'Western Railway', 'Bandra Terminus, Mumbai', 'Maharashtra', '2026-12-28', '2027-01-19', 41.58 * C, 22.29 * L, 24, D(59325195, '6a6136be05ffa8c59e7f6d55d486eeb8'), 'Six trains. AC coach attendants and on-board cleaning in one contract, the new “enhanced” kind.', 1),
   row('obhs', 'JHS_M_26_11', 'North Central Railway', 'Jhansi', 'Uttar Pradesh', '2026-12-24', '2027-01-08', 16.55 * C, 9.77 * L, 24, D(59267364, '926e76a5ac5a985fa5a94779e9b07558'), 'Trains 11123/24 and 11107/08. Cleaning and linen distribution together, 730 days.', 1),
   row('obhs', 'GEM/2026/B/8451548', 'Northeast Frontier Railway', 'Hojai (Lumding division)', 'Assam', '2026-12-29', '2027-01-19', 14.13 * C, 8.57 * L, 0, D(59344529, 'bd267a03b6f4722eaf8abcf6915674cd'), 'A long list of coach work, inside and outside: toilets, berths, glass, vestibules, floors.'),
@@ -59,6 +60,7 @@ export const TENDERS = [
   row('running', 'GEM/2026/B/8308849', 'East Coast Railway', 'Chatrapur', 'Odisha', '2026-12-14', '2027-01-04', 1.26 * C, 2.13 * L, 24, D(59015222, 'b159520bd68fa8212ec8b03aec8b47cd'), 'One running room with subsidised meals, two years.'),
   row('running', 'LV-T-14-TSK-LOCO-09', 'Northeast Frontier Railway', 'Running room NLP, Tinsukia division', 'Assam', '2026-12-21', '2027-01-12', 91.46 * L, 1.82 * L, 24, D(59205328, 'a2fa478dc2582459f4182d5706049e50'), 'Everything in one: cleaning, garden, round-the-clock watch, newspapers, linen and cooking.'),
 ];
+export const TENDERS = ALL.filter((t) => t.close >= READ);
 /* State portals. The address is the state's own; "from abroad" ones may not open outside India. */
 export const PORTALS = [
   ['All India', 'GeM bids', 'https://bidplus.gem.gov.in/all-bids'], ['All India', 'Indian Railways (IREPS)', 'https://www.ireps.gov.in/'], ['All India', 'Central portal (CPPP)', 'https://eprocure.gov.in/eprocure/app'],
@@ -71,8 +73,8 @@ export const PORTALS = [
 export const money = (n) => !n ? 'in the paper' : n >= C ? '₹' + +(n / C).toFixed(2) + ' crore' : n >= L ? '₹' + +(n / L).toFixed(2) + ' lakh' : '₹' + Math.round(n).toLocaleString('en-IN');
 /* The deposit on railway works: 2% up to ₹1 crore, then ₹2 lakh and ½% of the rest, at most ₹1 crore (GCC). */
 export const emdOf = (v) => v <= C ? v * 0.02 : Math.min(C, 2 * L + (v - C) * 0.005);
-for (const t of TENDERS) {
+for (const t of ALL) {
   if (!KINDS[t.k] || !(t.close > t.open) || !/^https:\/\/www\.tenderdetail\.com\/Indian-Tenders\/TenderNotice\/\d+\/[0-9a-f]{32}$/.test(t.url)) throw new Error('tender ' + t.no);
   if (t.v && t.e && !/^RLDA/.test(t.no) && Math.abs(emdOf(t.v) - t.e) > 2100) throw new Error('deposit does not fit the value: ' + t.no);
 }
-if (new Set(TENDERS.map((t) => t.no)).size !== TENDERS.length) throw new Error('a tender twice');
+if (new Set(ALL.map((t) => t.no)).size !== ALL.length) throw new Error('a tender twice');

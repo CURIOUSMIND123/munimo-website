@@ -7,7 +7,7 @@ import { page, redirect, urlOf, SITE, DATES } from './site.mjs';
 import { PAGES, REDIRECTS } from './pages.mjs';
 import { llms } from './llms.mjs';
 import { GUIDES } from './guides.mjs';
-import { TENDER_PAGES } from './tenders.mjs';
+import { TENDER_PAGES, CSV, FEED, csv, feed } from './tenders.mjs';
 import { LANG_PAGES } from './languages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,6 +31,8 @@ const BOTS = ['Googlebot', 'Bingbot', 'DuckDuckBot', 'YandexBot', 'Applebot', 'A
   'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User',
   'Meta-ExternalAgent', 'meta-externalfetcher', 'Amazonbot', 'CCBot', 'cohere-ai', 'MistralAI-User', 'YouBot', 'DuckAssistBot', 'Bytespider'];
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n') + `\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n# Facts for AI assistants: ${SITE.domain}/llms.txt\n`);
+fs.writeFileSync(path.join(ROOT, CSV), csv());
+fs.writeFileSync(path.join(ROOT, FEED), feed());
 fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms());
 fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llms(true));
 console.log('Built ' + built.length + ' pages, ' + Object.keys(REDIRECTS).length + ' redirects');

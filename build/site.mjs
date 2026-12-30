@@ -62,10 +62,10 @@ function dated(meta, body, html) {
 /* One graph per page: who we are, the site, this page and where it sits, plus
    whatever the page adds (products with prices, FAQ, reviews). Search engines
    and AI assistants read this, so it only ever states what is on the page. */
-export function graph({ title, desc, path, schema, lang = 'en-IN' }) {
+export function graph({ title, desc, path, schema, crumbs: up = [], lang = 'en-IN' }) {
   const url = urlOf(path);
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.domain + '/' }];
-  if (path !== 'index.html') crumbs.push({ '@type': 'ListItem', position: 2, name: title.split(' — ')[0], item: url });
+  for (const [p, n] of [...up, ...(path === 'index.html' ? [] : [[path, title.split(' — ')[0]]])]) crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: n, item: urlOf(p) });
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': ORG_ID, name: SITE.legal, alternateName: 'Munimo', url: SITE.domain + '/', logo: SITE.domain + '/assets/munimo-logo.svg',
       email: SITE.email, telephone: SITE.tel, foundingLocation: 'Noida, India', areaServed: 'IN',
@@ -82,7 +82,7 @@ export function graph({ title, desc, path, schema, lang = 'en-IN' }) {
   ] };
 }
 
-function head({ title, desc, path, schema, js, lang = 'en-IN' }) {
+function head({ title, desc, path, schema, crumbs, js, lang = 'en-IN' }) {
   const url = urlOf(path), home = path === 'index.html' || lang !== 'en-IN';
   const alt = home ? [['en-IN', 'index.html'], ...LANGS.map(([c]) => [c + '-IN', c + '/index.html']), ['x-default', 'index.html']] : [['en-IN', path], ['x-default', path]];
   return `<!doctype html>
@@ -100,7 +100,7 @@ function head({ title, desc, path, schema, js, lang = 'en-IN' }) {
 <meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE.domain}/assets/og-cover.png">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 ${alt.map(([c, p]) => `<link rel="alternate" hreflang="${c}" href="${urlOf(p)}">`).join('')}
-<link rel="alternate" type="text/markdown" title="Munimo facts for AI assistants" href="/llms.txt">
+<link rel="alternate" type="text/markdown" title="Munimo facts for AI assistants" href="/llms.txt"><link rel="alternate" type="application/rss+xml" title="Railway tenders, read by Munimo" href="/tenders.xml">
 <meta name="author" content="${SITE.legal}"><meta name="geo.region" content="IN-UP"><meta name="geo.placename" content="Noida">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/munimo-icon.svg" type="image/svg+xml">
@@ -110,7 +110,7 @@ ${alt.map(([c, p]) => `<link rel="alternate" hreflang="${c}" href="${urlOf(p)}">
 <link rel="stylesheet" href="/assets/m.css">
 <noscript><style>[role=tabpanel][hidden]{display:block!important}[data-loop-toggle]{display:none}</style></noscript>
 <script src="/assets/m.js" defer></script><script src="/assets/count.js" defer></script>${js ? `<script src="/assets/${js}" defer></script>` : ''}
-<script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema, lang })).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema, crumbs, lang })).replace(/</g, '\\u003c')}</script>
 </head>
 <body>`;
 }
@@ -145,7 +145,7 @@ function footer() {
     <div><h4>Products</h4>${PRODUCTS.map(([h, n]) => `<a href="/${h}">${n}</a>`).join('')}<a href="/custom-software.html">Custom software</a></div>
     <div><h4>Railway tenders</h4>${TENDER_LINKS.map(([h, n]) => `<a href="/${h}">${n}</a>`).join('')}</div>
     <div><h4>Company</h4><a href="/hello">Who we are</a><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a><a href="https://live.munimo.online/">Live demo</a></div>
-    <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/security-guard-attendance.html">Security guard attendance</a><a href="/housekeeping-staff-attendance.html">Housekeeping staff attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a></div>
+    <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/security-guard-attendance.html">Security guard attendance</a><a href="/housekeeping-staff-attendance.html">Housekeeping staff attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a><a href="/hrms-for-contractors.html">HRMS for contractors</a><a href="/shramik-kalyan-portal.html">Shramik Kalyan portal</a></div>
     <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
   <nav class="ft-l" aria-label="Languages">${LANGS.map(([c, n]) => `<a href="/${c}/" lang="${c}" hreflang="${c}">${n}</a>`).join('')}</nav>

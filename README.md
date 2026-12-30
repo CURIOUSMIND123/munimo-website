@@ -41,10 +41,11 @@ Control Center (live.munimo.online).
 ## Refreshing the tenders (once a week)
 
 1. Open the public notices one by one, as a reader. No robot: IREPS forbids it in its robots file.
-2. In `build/tenders-data.mjs` add the new rows, take out the closed ones, set `READ` to the day.
+2. In `build/tenders-data.mjs` add the new rows and set `READ` to the day. Leave the closed ones in: the lists drop them, but
+   each tender has its own page (`/tender/<number>.html`) and its number is still searched for.
    Two notices that disagree on a value: write 0, the page then says "in the paper".
    The file checks itself (links, dates, deposit against value, doubles) and stops the build if a row is wrong.
-3. Build, share, push, then `node build/indexnow.mjs`.
+3. Build, share, push, then `node build/indexnow.mjs`. The build also writes the list as a sheet (`railway-tenders.csv`) and as a feed (`tenders.xml`).
 
 A closed tender disappears by itself in the visitor's browser on the day after its last date (India time).
 Every rule quoted on these pages has its source linked beside it. A figure without a source does not go on.

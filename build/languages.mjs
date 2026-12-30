@@ -4,7 +4,7 @@
 import { SITE, PRODUCTS, LANGS, heroPic } from './site.mjs';
 import { SLABS } from './pricing-data.mjs';
 import { KINDS, TENDERS, PORTALS, money } from './tenders-data.mjs';
-import { day, slug } from './pieces.mjs';
+import { day, pageOf } from './pieces.mjs';
 if (SLABS[0].monthFloor !== 6500 || SLABS[0].monthIncl !== 76) throw new Error('the price changed: change it in build/languages.mjs too');
 
 const EN = ['Tender', 'Last date', 'Deposit (EMD)', 'Similar work', 'Attendance', 'Absent', 'Minimum wage', 'Penalty', 'Bill'];
@@ -122,7 +122,7 @@ export const LANG_PAGES = LANGS.map(([c, , en]) => { const x = T[c], near = soon
 <section class="sec mist ind"><div class="wrap split"><div><h2>${x.wh}</h2><ul class="ticks">${x.who.map((w) => `<li>${w}</li>`).join('')}</ul></div><div><h2>${x.c[0]}</h2><p class="lead" style="margin-top:20px">${x.c[1]}</p><p class="cap">${x.a}</p></div></div></section>
 <section class="tb dark ind"><img class="tb-bg" src="/assets/bg/tracks.webp" alt="" loading="lazy" decoding="async"><div class="wrap">
   <div class="top"><h2>${x.te[0]}</h2><div><p class="lead">${x.te[1].replace('{n}', TENDERS.length)}</p><div class="go"><a class="btn btn-p" href="/tenders.html">${x.b[2]}</a></div></div></div>
-  <h3 style="margin-bottom:14px">${x.ol}</h3><ul class="tl" data-tl="6" lang="en">${l.map((t, i) => `<li data-close="${t.close}"${i < 6 ? '' : ' hidden'}><a href="/${KINDS[t.k][0]}#${slug(t.no)}"><b>${KINDS[t.k][1]}</b><span>${t.place}, ${t.state}</span><span>${t.by}</span><strong class="num">${money(t.v)}</strong><em>Closes ${day(t.close)}</em></a></li>`).join('')}</ul>
+  <h3 style="margin-bottom:14px">${x.ol}</h3><ul class="tl" data-tl="6" lang="en">${l.map((t, i) => `<li data-close="${t.close}"${i < 6 ? '' : ' hidden'}><a href="/${pageOf(t)}"><b>${KINDS[t.k][1]}</b><span>${t.place}, ${t.state}</span><span>${t.by}</span><strong class="num">${money(t.v)}</strong><em>Closes ${day(t.close)}</em></a></li>`).join('')}</ul>
   <p class="cap">${x.po}: ${PORTALS.filter(([s]) => x.st.includes(s)).map(([s, , u]) => `<a class="link" lang="en" href="${u}" target="_blank" rel="noopener">${s}</a>`).join(', ')}</p></div></section>
 <section class="sec ind"><div class="wrap split"><h2>${x.wo}</h2><dl class="words">${EN.map((e, i) => `<div><dt lang="en">${e}</dt><dd>${x.words[i]}</dd></div>`).join('')}</dl></div></section>
 <section class="cta ind"><div class="wrap cta-in"><h2>${x.h}</h2><div class="acts"><a class="btn btn-p btn-lg" href="/contact.html">${x.b[0]}</a><a class="btn btn-s btn-lg" href="/" lang="en">All of Munimo in English</a></div></div></section>` }; });

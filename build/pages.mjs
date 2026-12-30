@@ -167,7 +167,7 @@ ${cta('See it on your own team.')}`,
 
 /* ═══ WORKFORCE ════════════════════════════════════════════════════════ */
 const wf = {
-  meta: { path: 'workforce.html', title: 'Munimo Workforce: attendance & payroll app for field staff',
+  meta: { path: 'workforce.html', title: 'Attendance and payroll app for contract workers: Munimo Workforce',
     desc: 'Attendance for train, station, site and track crews: face check, GPS at the right place, works offline. Live office dashboard, payroll, EPF/ESI and bank file from proven duty.', schema: [WF_APP, faqLd(WF_FAQ), VIDEO] },
   body: `
 <section class="hero dark pic">${heroPic('station')}<div class="wrap hx">

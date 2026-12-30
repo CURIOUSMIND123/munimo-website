@@ -1,10 +1,10 @@
 {
  "index.html": {
-  "h": "58797a6a4a20",
+  "h": "74cdbc22859c",
   "d": "2026-12-30"
  },
  "workforce.html": {
-  "h": "8245c47ee14c",
+  "h": "238714882b98",
   "d": "2026-12-30"
  },
  "cash-book.html": {
@@ -36,31 +36,31 @@
   "d": "2026-12-28"
  },
  "security-guard-attendance.html": {
-  "h": "5e371eb210cf",
+  "h": "f619b8983986",
   "d": "2026-12-30"
  },
  "housekeeping-staff-attendance.html": {
-  "h": "0861c5f52314",
+  "h": "6024802085ab",
   "d": "2026-12-30"
  },
  "railway-obhs-attendance.html": {
-  "h": "c3b08fba9667",
+  "h": "17a8f3ddb7de",
   "d": "2026-12-30"
  },
  "railway-tender-gps-face-attendance.html": {
-  "h": "6f211d3f58e7",
+  "h": "08103a9c66b1",
   "d": "2026-12-30"
  },
  "stop-proxy-attendance.html": {
-  "h": "be0e8ea499ef",
+  "h": "5862ac19d517",
   "d": "2026-12-30"
  },
  "construction-site-attendance.html": {
-  "h": "88777f578851",
+  "h": "ca908d2da209",
   "d": "2026-12-30"
  },
  "contract-labour-payroll.html": {
-  "h": "1c48eb1a90a5",
+  "h": "161def948abc",
   "d": "2026-12-30"
  },
  "s/photo.html": {
@@ -216,75 +216,243 @@
   "d": "2026-12-30"
  },
  "tenders.html": {
-  "h": "a02bc826610d",
+  "h": "28ac727740d8",
   "d": "2026-12-30"
  },
  "obhs-tenders.html": {
-  "h": "aa7f3b534432",
+  "h": "f1ee4d0b275b",
   "d": "2026-12-30"
  },
  "bedroll-linen-tenders.html": {
-  "h": "a2481333c0a9",
+  "h": "4234c5ae97c3",
   "d": "2026-12-30"
  },
  "railway-coach-cleaning-tenders.html": {
-  "h": "7864ac135012",
+  "h": "2fbbf2393e83",
   "d": "2026-12-30"
  },
  "railway-station-cleaning-tenders.html": {
-  "h": "f46ea5afa273",
+  "h": "0772b35b834c",
   "d": "2026-12-30"
  },
  "railway-running-room-tenders.html": {
-  "h": "b5b4f527bf9a",
+  "h": "bbbc2299aa69",
   "d": "2026-12-30"
  },
  "how-to-apply-railway-tender.html": {
-  "h": "6a01703656d9",
+  "h": "1119fd33ad1a",
   "d": "2026-12-30"
  },
  "hi/index.html": {
-  "h": "75788f39347e",
+  "h": "c00b9468224d",
   "d": "2026-12-30"
  },
  "bn/index.html": {
-  "h": "4f0cf3a44fc3",
+  "h": "925a8e35a58e",
   "d": "2026-12-30"
  },
  "as/index.html": {
-  "h": "48a3a2749c49",
+  "h": "104b564594ec",
   "d": "2026-12-30"
  },
  "or/index.html": {
-  "h": "3f3cc0952ef4",
+  "h": "131c8d3949a0",
   "d": "2026-12-30"
  },
  "ta/index.html": {
-  "h": "a7c1fd25992b",
+  "h": "d0d19424b19d",
   "d": "2026-12-30"
  },
  "te/index.html": {
-  "h": "0a55f387e927",
+  "h": "3cfdeaab7a46",
   "d": "2026-12-30"
  },
  "kn/index.html": {
-  "h": "5c164ea54ad4",
+  "h": "d8d8054dfc09",
   "d": "2026-12-30"
  },
  "ml/index.html": {
-  "h": "c0f47e8c4962",
+  "h": "a600324e4ea4",
   "d": "2026-12-30"
  },
  "mr/index.html": {
-  "h": "d1cdff21f4ae",
+  "h": "d4c28bb60c9f",
   "d": "2026-12-30"
  },
  "gu/index.html": {
-  "h": "7e53e8d764e1",
+  "h": "ce34c42c3aa5",
   "d": "2026-12-30"
  },
  "pa/index.html": {
-  "h": "6ef83f337211",
+  "h": "dae738c96ab2",
+  "d": "2026-12-30"
+ },
+ "shramik-kalyan-portal.html": {
+  "h": "dc02267d984c",
+  "d": "2026-12-30"
+ },
+ "hrms-for-contractors.html": {
+  "h": "94aa1ef6a677",
+  "d": "2026-12-30"
+ },
+ "tender/enh-obhs-06trains-bdts.html": {
+  "h": "9f103a862856",
+  "d": "2026-12-30"
+ },
+ "tender/jhs-m-26-11.html": {
+  "h": "5840c7d8ac2a",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8451548.html": {
+  "h": "7ccf5a4c9b49",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8388133.html": {
+  "h": "eafbbe4ba0ce",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8401852.html": {
+  "h": "464037e84dce",
+  "d": "2026-12-30"
+ },
+ "tender/tvc-m-ct-robhs-lt-2633.html": {
+  "h": "c389fdbed0ee",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8387667.html": {
+  "h": "58192c348feb",
+  "d": "2026-12-30"
+ },
+ "tender/m-41-opml-l-ul-hte-97.html": {
+  "h": "c4fe7b57291a",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8422744.html": {
+  "h": "ee59b11883ce",
+  "d": "2026-12-30"
+ },
+ "tender/nfr-mas-vb-vend.html": {
+  "h": "81c3a98d5b28",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8408877.html": {
+  "h": "7e474544fcb4",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8411978.html": {
+  "h": "8bbdd43642fc",
+  "d": "2026-12-30"
+ },
+ "tender/cleaningshelldivision-26.html": {
+  "h": "1b03ff157ca5",
+  "d": "2026-12-30"
+ },
+ "tender/et-m-cd-bbs-mcc-17-2026.html": {
+  "h": "50146b4ba719",
+  "d": "2026-12-30"
+ },
+ "tender/m-cts-kgp-2026.html": {
+  "h": "f87e3b93a765",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8413149.html": {
+  "h": "128b5ffa2a8b",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8413990.html": {
+  "h": "a2372a55360e",
+  "d": "2026-12-30"
+ },
+ "tender/c-src-yard-301226.html": {
+  "h": "1dc68d9d586c",
+  "d": "2026-12-30"
+ },
+ "tender/mechanised-clean-fur-26.html": {
+  "h": "366d2d765c8c",
+  "d": "2026-12-30"
+ },
+ "tender/rlda-2026-rfp-sfm-86.html": {
+  "h": "8a92e1eb4025",
+  "d": "2026-12-30"
+ },
+ "tender/rlda-2026-rfp-sfm-83.html": {
+  "h": "8893cfde1f99",
+  "d": "2026-12-30"
+ },
+ "tender/rlda-2026-rfp-sfm-84.html": {
+  "h": "526c9e62314d",
+  "d": "2026-12-30"
+ },
+ "tender/rlda-2026-rfp-sfm-89.html": {
+  "h": "9d0e8348b262",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8374448.html": {
+  "h": "1da72d47b79c",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8448965.html": {
+  "h": "c94c70811d90",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8391527.html": {
+  "h": "ee3c5a62136a",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8395966.html": {
+  "h": "059d5718ba5f",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8450048.html": {
+  "h": "fc2814e0e168",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8449089.html": {
+  "h": "f31c328feece",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8410036.html": {
+  "h": "a03d342b2588",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8424833.html": {
+  "h": "4b7c8cb02c89",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8433605.html": {
+  "h": "94a1da3b58ab",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8448617.html": {
+  "h": "052e775df7ef",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8399191.html": {
+  "h": "ab34e441e6fb",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8393800.html": {
+  "h": "eb9f50852192",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8410481.html": {
+  "h": "9544ff0b8a3f",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8316000.html": {
+  "h": "91ff74e54c44",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8430577.html": {
+  "h": "f95159977f1e",
+  "d": "2026-12-30"
+ },
+ "tender/gem-2026-b-8308849.html": {
+  "h": "0bb9bf800af5",
+  "d": "2026-12-30"
+ },
+ "tender/lv-t-14-tsk-loco-09.html": {
+  "h": "dc1718dda1c7",
   "d": "2026-12-30"
  }
 }

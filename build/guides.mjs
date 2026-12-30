@@ -8,7 +8,8 @@ import { SLABS } from './pricing-data.mjs';
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const ORG = { '@id': SITE.domain + '/#org' };
 
-const PIC = { 'security-guard-attendance.html': 'guards', 'housekeeping-staff-attendance.html': 'mop', 'railway-obhs-attendance.html': 'coach', 'railway-tender-gps-face-attendance.html': 'station', 'stop-proxy-attendance.html': 'workshop', 'construction-site-attendance.html': 'site', 'contract-labour-payroll.html': 'workshop' };
+const PIC = { 'security-guard-attendance.html': 'guards', 'housekeeping-staff-attendance.html': 'mop', 'railway-obhs-attendance.html': 'coach', 'railway-tender-gps-face-attendance.html': 'station', 'stop-proxy-attendance.html': 'workshop', 'construction-site-attendance.html': 'site', 'contract-labour-payroll.html': 'workshop', 'shramik-kalyan-portal.html': 'tracks', 'hrms-for-contractors.html': 'workshop' };
+const out = (u, t) => `<a class="link" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 function guide({ path, title, desc, q, answer, sections, faqs, related, since = '2026-12-16' }) {
   const url = SITE.domain + '/' + path;
   const schema = [
@@ -40,6 +41,8 @@ const ALL = [
   ['stop-proxy-attendance.html', 'Stopping proxy attendance'],
   ['construction-site-attendance.html', 'Construction site attendance'],
   ['contract-labour-payroll.html', 'Payroll for contract labour'],
+  ['hrms-for-contractors.html', 'HRMS for contractors'],
+  ['shramik-kalyan-portal.html', 'The Shramik Kalyan portal, month by month'],
 ];
 const rel = (p) => ALL.filter(([h]) => h !== p);
 
@@ -240,6 +243,81 @@ export const GUIDES = [
       ['Does it make the bank transfer file?', 'Yes, a bank payout file in Excel with account numbers kept as text so they are not corrupted.'],
     ],
     related: rel('contract-labour-payroll.html'),
+  }),
+  guide({
+    path: 'shramik-kalyan-portal.html', since: '2026-12-30',
+    title: 'Shramik Kalyan portal for railway contractors: what to upload, when',
+    desc: 'What a railway contractor enters on the Shramik Kalyan portal and by when: registration after the LOA, each contract within 15 days, workers, wages every month, and the certificate with each bill.',
+    q: 'What does a railway contractor upload on the Shramik Kalyan portal?',
+    answer: 'Four things: <b>your firm once</b>, after the letter of acceptance; <b>every letter of acceptance (LOA) within 15 days</b> of its issue; <b>each contract worker</b> on that work; and <b>the wages you paid them, every month</b>. With each bill you then sign a certificate that you did it, so a missing month can hold up your money.',
+    sections: [
+      ['Who does what, and by when', `<table class="tbl"><thead><tr><th>Step</th><th>Who, and by when</th></tr></thead><tbody>
+        <tr><td>Register the firm on the portal, once</td><td data-label="By when">Contractor, after the first letter of acceptance</td></tr>
+        <tr><td>Approve that registration</td><td data-label="By when">The railway’s engineer, within 7 days</td></tr>
+        <tr><td>Enter each LOA or agreement</td><td data-label="By when">Contractor, within 15 days of its issue</td></tr>
+        <tr><td>Check and approve the LOA</td><td data-label="By when">The railway’s engineer, within 4 days in the paper we read</td></tr>
+        <tr><td>Enter the workers engaged on it</td><td data-label="By when">Contractor, once the LOA is approved</td></tr>
+        <tr><td>Enter every wage payment</td><td data-label="By when">Contractor, every month after the wage period</td></tr></tbody></table>
+        <p>Source: ${out('https://www.ireps.gov.in/ireps/upload/files/052025/81928988/SramikKalyan.pdf', 'the clause as a railway office put it on IREPS in May 2025')}. After the first approval your login is the firm’s PAN, and it serves for all your LOAs. Your own paper wins where it says something else.</p>`],
+      ['What you sign with each bill', `<p>With a running bill, the final bill, an advance, or the return of the performance guarantee or security deposit, the clause asks for a certificate to the engineer:</p>
+        <blockquote><p>“I have uploaded the correct detail of contract labours engaged in connection with this contract and payment made to them during the wage period in Railway’s Shramikkalyan portal”</p></blockquote>
+        <p>with the month up to which it is true. Some papers also want the portal’s own report attached: one ${out('https://www.ireps.gov.in/ireps/upload/files/092026/91990452/PartIVPricesandpayments.pdf', '2026 paper on IREPS')} lists the wage slips, the PF and ESI challans, the attendance register and the Shramik Kalyan entries together with the bill.</p>`],
+      ['Why the railway looks', `<p>The portal was started on 1 October 2018 so that the railway, as principal employer, can see that contract workers get the minimum wage. The offices that pass bills have to check that the wage data is there (${out('https://pib.gov.in/PressReleasePage.aspx?PRID=1704086', 'Ministry of Railways, March 2021')}). In April 2026 the minister named it again in the Lok Sabha, with registration of workers as mandatory and penalties for violations (${out('https://www.pib.gov.in/PressReleasePage.aspx?PRID=2248001', 'Ministry of Railways, 1 April 2026')}). A worker can get an ID from it and an SMS about wages, EPF and ESIC.</p>`],
+      ['Keep these ready every month', `<ul class="ticks">
+        <li><b>One list of people for each LOA</b>, with the same spelling as in the bank and in EPF.</li>
+        <li><b>Days worked, person by person</b>, from the attendance record and not from memory.</li>
+        <li><b>The rate and the wage paid</b>, never under the minimum wage of that place and skill.</li>
+        <li><b>The proof</b>: the bank’s payment list, EPF and ESIC challans.</li>
+        <li><b>A date in the calendar</b>: enter it when the wages go out, not when the bill is due.</li></ul>`],
+      ['Where Munimo helps, and where not', `<p>Munimo Workforce gives you that list: each person’s proven days, the wage, EPF and ESI, for each train, station or site, in Excel, from the same record that makes the salary slip and the bank file. <b>It does not log in to the railway’s portal and enters nothing there.</b> Somebody in your office still does that, from one clean sheet instead of five registers. <a class="link" href="/workforce.html">See Munimo Workforce</a>.</p>`],
+    ],
+    faqs: [
+      ['What is the address of the Shramik Kalyan portal?', 'The railway papers name www.shramikkalyan.indianrailways.gov.in. It may not open from outside India.'],
+      ['Is it for on-board cleaning and linen contracts too?', 'The clause stands in the railway’s general conditions of contract, under 55-C, and in many service papers. Search your own paper for the word “Shramik”.'],
+      ['Can a bill be stopped because of it?', 'The offices that pass bills are told to check that the wage data is uploaded, and the clause wants your certificate with the bill. So yes, a missing month can hold up your money.'],
+      ['Is it the same as EPFO or ESIC?', 'No. EPF and ESI are paid on their own portals. Shramik Kalyan shows the railway that you paid the wages and these contributions.'],
+      ['Do workers see it?', 'The clause says the details stand in the public domain, and the ministry says the system can send workers an SMS about wages paid.'],
+    ],
+    related: [['how-to-apply-railway-tender.html', 'How to read a railway tender, and apply'], ['tenders.html', 'Railway tenders open now'], ...rel('shramik-kalyan-portal.html').slice(0, 2), ['contract-labour-payroll.html', 'Payroll for contract labour']],
+  }),
+  guide({
+    path: 'hrms-for-contractors.html', since: '2026-12-30',
+    title: 'HRMS for contractors in India: attendance, EPF, ESI and payroll',
+    desc: 'What an HRMS for contractors and contract labour must do in India: prove attendance in the field, count daily wages, EPF and ESI, make registers and the bank file. A checklist to test any seller, Munimo too.',
+    q: 'What should an HRMS for contractors do?',
+    answer: 'It must start in the field and not at a desk: <b>prove who came, where and when</b>, for people without a computer and often without a phone. From those same days it must make the <b>daily wages, EPF and ESI, the registers, the salary slips, the bank file and the register for the client’s bill</b>. An office HRMS built for leave requests and appraisals does the second half and often leaves the first to a paper register.',
+    sections: [
+      ['Office HRMS and contractor’s HRMS', `<table class="tbl"><thead><tr><th>The question</th><th>In an office</th><th>For a contractor</th></tr></thead><tbody>
+        <tr><td>Who marks attendance?</td><td data-label="Office">Each person, on a computer or phone</td><td data-label="Contractor">A supervisor, for a crew that may have one phone</td></tr>
+        <tr><td>Where?</td><td data-label="Office">One gate</td><td data-label="Contractor">Trains, stations, sites, other people’s buildings</td></tr>
+        <tr><td>What does a day off cost?</td><td data-label="Office">Leave from a balance</td><td data-label="Contractor">On daily wages, that day’s wage</td></tr>
+        <tr><td>Who reads the register?</td><td data-label="Office">Your own office</td><td data-label="Contractor">The client, before paying your bill</td></tr>
+        <tr><td>What goes wrong?</td><td data-label="Office">A late approval</td><td data-label="Contractor">Names paid that never came</td></tr></tbody></table>`],
+      ['Ten questions for any seller', `<ol style="padding-left:22px;display:grid;gap:10px;color:var(--ink2)">
+        <li>Hold up a photo of a worker on a second phone. Does it let him in?</li>
+        <li>Switch off the internet. Can a duty start, and is it there later?</li>
+        <li>Can one supervisor’s phone mark twenty people?</li>
+        <li>Turn on a fake GPS app. What happens?</li>
+        <li>Does a daily-wage worker’s absence get cut twice?</li>
+        <li>Is a night shift that ends on the next date one day or two?</li>
+        <li>Are EPF and ESI worked out with today’s limits, and are the files ready for the portals?</li>
+        <li>Can you print the wage register and the muster roll an inspector asks for?</li>
+        <li>Can the client get a register of only his own site?</li>
+        <li>What does it cost for all your people, with setup and GST? And do you get your data out in Excel?</li></ol>
+        <p>Ask us the same ten. Bring the second phone.</p>`],
+      ['What Munimo has, and what it does not', `<ul class="ticks">
+        <li><b>In it:</b> face with a blink and GPS, one phone for a crew, work without signal; daily, monthly and hourly pay; overtime, bonus, advances in instalments; EPF and ESI with their files; leave, holidays and shifts for salaried staff; wage and attendance registers, salary slips and the bank file.</li>
+        <li><b>Price:</b> from ₹${SLABS[0].monthFloor.toLocaleString('en-IN')} a month for up to ${SLABS[0].monthIncl} workers, plus setup and 18% GST. <a class="link" href="/pricing.html">Every price</a>.</li></ul>
+        <p><b>Not in it:</b> hiring, appraisals, training records, professional tax, or logging in to a government portal for you. If these are your main need, an office HRMS fits better.</p>`],
+      ['“Railway HRMS” is something else', `<p>If you searched for the railway’s HRMS: that is the Indian Railways’ own system for its employees, with service record, leave, passes and PF (${out('https://pib.gov.in/PressReleasePage.aspx?PRID=1603900', 'Ministry of Railways')}). Munimo has nothing to do with it. A contractor’s workers on a railway contract are shown to the railway through the <a class="link" href="/shramik-kalyan-portal.html">Shramik Kalyan portal</a>.</p>`],
+    ],
+    faqs: [
+      ['Which attendance app is right for contract labour?', 'One that proves presence in the field: a live face and not a photo, the place, one phone for a whole crew, and work without signal. Then the pay from the same days. Test it with the ten questions above on your own site before you pay.'],
+      ['Is a biometric machine enough?', 'At one gate, often yes. It does not travel with a train or to a client’s building, and worn fingers fail on it.'],
+      ['Can a small contractor with 50 workers use an HRMS?', `Yes, if the smallest price fits. At Munimo the smallest plan is ₹${SLABS[0].monthFloor.toLocaleString('en-IN')} a month before setup and GST, whether you have 20 workers or ${SLABS[0].monthIncl}.`],
+      ['Does an HRMS file EPF and ESI for me?', 'Most make the file and you upload it. Munimo makes both files; your office or your consultant uploads them.'],
+    ],
+    related: rel('hrms-for-contractors.html').slice(0, 7),
   }),
 ];
 export const GUIDE_LINKS = ALL;

@@ -42,6 +42,8 @@ Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · J
 - [How to stop proxy attendance of contract workers](https://munimo.online/stop-proxy-attendance.html): Ways to stop proxy attendance for field and site workers in India: face check with liveness, GPS fences, random re-checks — and what each stops.
 - [Construction site attendance app for labour](https://munimo.online/construction-site-attendance.html): Attendance for construction labour across sites: face and GPS, one supervisor phone as a kiosk, site fences, night shifts — and how it flows into wages.
 - [Contract labour payroll from attendance](https://munimo.online/contract-labour-payroll.html): Turn field attendance into payroll for contract labour in India: paid days, half days, EPF and ESI, deductions, salary slips and the bank file.
+- [Shramik Kalyan portal for railway contractors: what to upload, when](https://munimo.online/shramik-kalyan-portal.html): What a railway contractor enters on the Shramik Kalyan portal and by when: registration after the LOA, each contract within 15 days, workers, wages every month, and the certificate with each bill.
+- [HRMS for contractors in India: attendance, EPF, ESI and payroll](https://munimo.online/hrms-for-contractors.html): What an HRMS for contractors and contract labour must do in India: prove attendance in the field, count daily wages, EPF and ESI, make registers and the bank file. A checklist to test any seller, Munimo too.
 
 ## Railway tenders explained (read by hand on 2026-12-30; the railway's own paper wins)
 - [All tenders](https://munimo.online/tenders.html): 40 railway tenders for cleaning, on-board housekeeping (OBHS), bedroll and linen, stations and running rooms, with value, EMD, last date and links.
@@ -50,6 +52,7 @@ Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · J
 - [Coach and depot cleaning](https://munimo.online/railway-coach-cleaning-tenders.html): Machines and people at the depot, between two journeys.
 - [Station cleaning and upkeep](https://munimo.online/railway-station-cleaning-tenders.html): Platforms, toilets, yards, offices and colonies.
 - [Running rooms](https://munimo.online/railway-running-room-tenders.html): Where train crews sleep and eat between two trains.
+- [The list as CSV](https://munimo.online/railway-tenders.csv) and [as an RSS feed](https://munimo.online/tenders.xml): number, railway, place, value, EMD, last date. Every tender has its own page with the way to the official paper.
 - [How to read and apply](https://munimo.online/how-to-apply-railway-tender.html): seven lines to read first, documents, EMD and eligibility calculator, what one absent person costs, words explained, official portals by state.
 
 ## In Indian languages

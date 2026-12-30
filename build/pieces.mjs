@@ -40,11 +40,12 @@ export const whoFor = `<section class="who-s dark" id="who"><div class="wrap">
 /* ── the tenders closing soonest. The browser takes away the closed ones and says how many days are left. ── */
 export const day = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 export const slug = (no) => no.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const pageOf = (t) => `tender/${slug(t.no)}.html`;
 export const tenderBand = () => { const l = TENDERS.filter((t) => t.v).sort((a, b) => a.close < b.close ? -1 : a.close > b.close ? 1 : b.v - a.v);
   return `<section class="tb dark" id="tenders"><img class="tb-bg" src="/assets/bg/tracks.webp" alt="" loading="lazy" decoding="async"><div class="wrap">
   <div class="top"><h2>Railway tenders, explained.</h2><div><p class="lead">On-board cleaning, bedroll and linen, coaches, stations, running rooms. We read ${TENDERS.length} of them: what the work is, the last date, the deposit, and what one absent person costs you.</p>
     <div class="go"><a class="btn btn-p" href="/tenders.html">See all ${TENDERS.length}</a><a class="btn btn-s" href="/how-to-apply-railway-tender.html">How to read and apply</a></div></div></div>
-  <ul class="tl" data-tl="5">${l.map((t, i) => `<li data-close="${t.close}"${i < 5 ? '' : ' hidden'}><a href="/${KINDS[t.k][0]}#${slug(t.no)}"><b>${KINDS[t.k][1]}</b><span>${t.place}, ${t.state}</span><span>${t.by}</span><strong class="num">${money(t.v)}</strong><em>Closes ${day(t.close)}</em></a></li>`).join('')}</ul>
+  <ul class="tl" data-tl="5">${l.map((t, i) => `<li data-close="${t.close}"${i < 5 ? '' : ' hidden'}><a href="/${pageOf(t)}"><b>${KINDS[t.k][1]}</b><span>${t.place}, ${t.state}</span><span>${t.by}</span><strong class="num">${money(t.v)}</strong><em>Closes ${day(t.close)}</em></a></li>`).join('')}</ul>
   <p class="cap">Read on ${day(READ)}. The railway’s own paper is always the one that counts.</p>
 </div></section>`; };
 

@@ -72,6 +72,12 @@
     sel.addEventListener('change', run); q.addEventListener('input', run); run();
   });
 
+  $$('[data-copy]').forEach(function (b) {
+    var was = b.textContent;
+    if (!navigator.clipboard) { b.hidden = true; return; }
+    b.addEventListener('click', function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = was; }, 1800); }); });
+  });
+
   /* ── tender sums: the same rules as build/tenders-data.mjs ── */
   var cr = function (n) { return n >= 1e7 ? '₹' + +(n / 1e7).toFixed(2) + ' crore' : n >= 1e5 ? '₹' + +(n / 1e5).toFixed(2) + ' lakh' : inr(n); };
   $$('[data-calc]').forEach(function (z) {

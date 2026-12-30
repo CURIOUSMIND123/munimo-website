@@ -2,8 +2,8 @@
    named here has its source linked beside it. Money lines are counted from the paper itself, never guessed. */
 import { SITE, DATE, esc, cta, heroPic } from './site.mjs';
 import { faqLd, faq, list, facts, btn } from './pages.mjs';
-import { day, slug } from './pieces.mjs';
-import { TENDERS, KINDS, READ, PORTALS, money, emdOf } from './tenders-data.mjs';
+import { day, slug, pageOf } from './pieces.mjs';
+import { TENDERS, ALL, KINDS, READ, PORTALS, money, emdOf } from './tenders-data.mjs';
 
 const ORG = { '@id': SITE.domain + '/#org' }, inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const GUIDE = 'how-to-apply-railway-tender.html', READ_ON = day(READ);
@@ -19,16 +19,16 @@ const years = (m) => m % 12 ? `about ${m} months` : m === 12 ? 'one year' : `${m
 
 /* One tender in full: found by its number, its place or its railway. */
 const card = (t) => { const p = portal(t); return `<article class="tn" id="${slug(t.no)}" data-close="${t.close}">
-  <header><h3>${t.place}, ${t.state}</h3><em>Closes ${day(t.close)}</em></header>
+  <header><h3><a href="/${pageOf(t)}">${t.place}, ${t.state}</a></h3><em>Closes ${day(t.close)}</em></header>
   <p>${t.say}</p>
   <dl><div><dt>Value</dt><dd class="num">${money(t.v)}</dd></div><div><dt>Deposit (EMD)</dt><dd class="num">${money(t.e)}</dd></div>${t.m && t.v ? `<div><dt>For ${years(t.m)}, so a month</dt><dd class="num">${money(t.v / t.m)}</dd></div>` : ''}<div><dt>Last date</dt><dd class="num">${day(t.close)}</dd></div>${t.k === 'obhs' ? `<div><dt>One similar work of 35%</dt><dd class="num">${money(t.v * 0.35)}</dd></div><div><dt>Receipts of 150%</dt><dd class="num">${money(t.v * 1.5)}</dd></div>` : ''}</dl>
   <p class="no">${t.by}. Tender <b>${esc(t.no)}</b>, out since ${day(t.open)}.${t.l ? ' <b class="lim">Only firms on the railway’s approved list.</b>' : ''}</p>
   <p class="go"><a class="link" href="${t.url}" target="_blank" rel="noopener">Read the notice</a>${p ? `<a class="link" href="${p[1]}" target="_blank" rel="noopener">Find the official paper on ${p[0]}</a>` : ''}</p>
 </article>`; };
-const row = (t) => `<li data-close="${t.close}" data-k="${t.k}" data-s="${t.state}"><a href="/${KINDS[t.k][0]}#${slug(t.no)}"><b>${KINDS[t.k][1]}</b><span>${t.place}, ${t.state}</span><span>${t.by}<small>${esc(t.no)}</small></span><strong class="num">${money(t.v)}<small>Deposit ${money(t.e)}</small></strong><em>Closes ${day(t.close)}</em></a></li>`;
-const itemList = (path, name, l) => ({ '@type': 'ItemList', '@id': `${SITE.domain}/${path}#list`, name, numberOfItems: l.length, itemListElement: l.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t.by}, ${t.place}: ${KINDS[t.k][1]}, tender ${t.no}, closes ${day(t.close)}`, url: `${SITE.domain}/${KINDS[t.k][0]}#${slug(t.no)}` })) });
+const row = (t) => `<li data-close="${t.close}" data-k="${t.k}" data-s="${t.state}"><a href="/${pageOf(t)}"><b>${KINDS[t.k][1]}</b><span>${t.place}, ${t.state}</span><span>${t.by}<small>${esc(t.no)}</small></span><strong class="num">${money(t.v)}<small>Deposit ${money(t.e)}</small></strong><em>Closes ${day(t.close)}</em></a></li>`;
+const itemList = (path, name, l) => ({ '@type': 'ItemList', '@id': `${SITE.domain}/${path}#list`, name, numberOfItems: l.length, itemListElement: l.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t.by}, ${t.place}: ${KINDS[t.k][1]}, tender ${t.no}, closes ${day(t.close)}`, url: `${SITE.domain}/${pageOf(t)}` })) });
 const article = (path, q, desc) => ({ '@type': 'Article', '@id': `${SITE.domain}/${path}#article`, headline: q, description: desc, author: ORG, publisher: ORG, mainEntityOfPage: `${SITE.domain}/${path}`, datePublished: READ, dateModified: DATE, inLanguage: 'en-IN', image: SITE.domain + '/assets/og-cover.png' });
-const hero = (im, h, answer, acts, film) => `<section class="hero dark pic"${film ? ' data-loop' : ''}>${heroPic(im)}${film ? `<video class="hero-bg op-bg" data-src="/assets/bg/${film}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}<div class="wrap"><h1>${h}</h1><p class="answer">${answer}</p><div class="acts">${acts}${film ? '<button class="btn btn-s" type="button" data-loop-toggle>Pause</button>' : ''}</div></div></section>`;
+const hero = (im, h, answer, acts, film, top = '') => `<section class="hero dark pic"${film ? ' data-loop' : ''}>${heroPic(im)}${film ? `<video class="hero-bg op-bg" data-src="/assets/bg/${film}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}<div class="wrap">${top}<h1>${h}</h1><p class="answer">${answer}</p><div class="acts">${acts}${film ? '<button class="btn btn-s" type="button" data-loop-toggle>Pause</button>' : ''}</div></div></section>`;
 const wa = (s) => `https://wa.me/${SITE.wa}?text=${encodeURIComponent(s)}`;
 const note = `<p class="cap">Read by us on ${READ_ON} from the public notices at <a class="link" href="https://www.tenderdetail.com/" target="_blank" rel="noopener">TenderDetail</a>, one by one. Dates and values change: the railway’s own paper on IREPS or GeM is the one that counts. Munimo is not the railway and does not sell tenders.</p>`;
 
@@ -136,17 +136,22 @@ const HUB_FAQ = [
   ['Does Munimo sell tenders or fill in the bid?', 'No. We make the software that proves attendance and pays wages once you have won. We read these papers to know what they ask, and share it here for nothing.'],
   ['How fresh is this list?', `We read it on ${READ_ON}. The page counts the days itself and takes a tender away when its last date has passed.`],
 ];
+export const CSV = 'railway-tenders.csv', FEED = 'tenders.xml';
+const dataset = { '@type': 'Dataset', '@id': SITE.domain + '/tenders.html#data', name: 'Railway cleaning, linen and on-board tenders in India', description: `${TENDERS.length} public tenders of Indian Railways and its bodies for on-board housekeeping, linen, coach and station cleaning and running rooms, with number, value, deposit and last date, read on ${READ_ON}.`,
+  url: SITE.domain + '/tenders.html', creator: ORG, dateModified: READ, isAccessibleForFree: true, spatialCoverage: 'India', keywords: ['railway tender', 'OBHS tender', 'bedroll tender', 'coach cleaning tender', 'station cleaning tender', 'running room tender'],
+  variableMeasured: ['Tender number', 'Railway', 'Place', 'State', 'Value in rupees', 'Deposit (EMD) in rupees', 'Date published', 'Last date'], distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE.domain}/${CSV}` }] };
 const small = [...val].sort((a, b) => a.v - b.v)[0], big = [...val].sort((a, b) => b.v - a.v)[0];
-const hub = { meta: { path: 'tenders.html', title: 'Railway cleaning, OBHS and linen tenders in India, explained', desc: `${TENDERS.length} open railway tenders for on-board housekeeping, bedroll and linen, coach and station cleaning and running rooms: value, EMD, last date, links, and what each one really asks.`,
-  schema: [article('tenders.html', 'Railway cleaning, OBHS and linen tenders in India, explained', 'Open railway service tenders with value, deposit, last date and what each asks.'), itemList('tenders.html', 'Railway cleaning, linen and on-board tenders', [...TENDERS].sort((a, b) => a.close < b.close ? -1 : 1)), faqLd(HUB_FAQ)] }, body: `
-${hero('cleaner', 'Railway tenders, explained.', `On-board housekeeping, bedroll and linen, coach cleaning, stations, running rooms. We read ${TENDERS.length} open tenders worth ${money(sum)} and wrote down what matters: the last date, the deposit, how the bill is counted, and what one absent person costs.`, btn('#list', 'Find a tender') + btn('/' + GUIDE, 'How to apply', 's'), 'yard')}
+const hub = { meta: { path: 'tenders.html', title: 'Railway tenders open now: OBHS, linen, cleaning, with last date', desc: `${TENDERS.length} railway tenders for on-board housekeeping (OBHS), bedroll and linen, coach and station cleaning and running rooms: number, value, EMD, last date and the link to the official paper.`,
+  schema: [article('tenders.html', 'Railway tenders open now', 'Railway service tenders with number, value, deposit, last date and what each asks.'), dataset, itemList('tenders.html', 'Railway cleaning, linen and on-board tenders', [...TENDERS].sort((a, b) => a.close < b.close ? -1 : 1)), faqLd(HUB_FAQ)] }, body: `
+${hero('cleaner', 'Railway tenders, open now.', `On-board housekeeping, bedroll and linen, coach cleaning, stations, running rooms: ${TENDERS.length} railway tenders worth ${money(sum)}, read one by one on ${READ_ON}. Each has its number, last date, deposit, the way to the official paper, and what one absent person costs.`, btn('#list', 'Find a tender') + btn('/' + GUIDE, 'How to apply', 's'), 'yard')}
 <section class="sec dark" id="list"><div class="wrap" data-tf>
   <div class="tf"><div class="tabs" role="group" aria-label="Kind of work"><button type="button" data-k="" aria-pressed="true">All</button>${Object.entries(KINDS).map(([k, [, n]]) => `<button type="button" data-k="${k}" aria-pressed="false">${n}</button>`).join('')}</div>
     <div class="tf-r"><label>State <select><option value="">All states</option>${states.map((s) => `<option>${s}</option>`).join('')}</select></label><label>Number, railway or place <input type="search" autocomplete="off"></label><output aria-live="polite">${TENDERS.length} tenders</output></div></div>
   <ul class="tl tl-6">${[...TENDERS].sort((a, b) => a.close < b.close ? -1 : a.close > b.close ? 1 : b.v - a.v).map(row).join('')}</ul>
   <button class="btn btn-s more" type="button" hidden>Show all</button>
   <p class="none" hidden>Nothing open with these words. Take one away, or look on the official portals below.</p>
-  ${note}</div></section>
+  ${note}
+  <p class="cap">Take the list with you: <a class="link" href="/${CSV}" download>all ${TENDERS.length} as an Excel sheet (CSV)</a>, or <a class="link" href="/${FEED}">follow it as a feed (RSS)</a>.</p></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>What ${TENDERS.length} papers tell you.</h2></div>
   ${facts([
     [`${TENDERS.length - lim.length} of ${TENDERS.length} need no approved list`, `Only ${lim.length} are for the railway’s approved list, and all ${lim.length} are on-board cleaning. For station, coach, linen and running room work you need the papers and past work each tender names, not a place on a list.`],
@@ -238,7 +243,7 @@ ${hero('train', 'How to read a railway tender, and apply.', 'Read seven lines be
     ['Wages through the bank', 'With the proof on every bill. No proof, no payment.'],
     ['The bill by the 5th', 'So the month’s attendance has to be ready on the 1st, not collected in the second week.'],
   ])}
-  <p>These four come from ${src('r16', 'the Railway Board’s 2016 rules for on-board cleaning')}.</p>
+  <p>These four come from ${src('r16', 'the Railway Board’s 2016 rules for on-board cleaning')}. One more goes with every bill: the wages of each worker on the railway’s <a class="link" href="/shramik-kalyan-portal.html">Shramik Kalyan portal</a>.</p>
 
   <h2>Words in the paper</h2>
   <dl class="words">${[['NIT', 'Notice inviting tender: the first page, with number, value and dates.'], ['EMD', 'The deposit you leave with your offer.'], ['LOA', 'Letter of acceptance: you have won, and the clock starts.'], ['PG', 'Performance guarantee: a bank guarantee you give after winning.'], ['PVC', 'Price variation clause: how your rate follows wages and prices.'], ['Corrigendum', 'A correction. The newest one wins.'], ['Single packet', 'Papers and price are opened together. In two packets the price is opened only if your papers pass.'], ['OBHS', 'On-board housekeeping service.'], ['ACCA', 'AC coach attendant.'], ['CTS', 'Clean Train Station: cleaning during a halt.'], ['GCC', 'General conditions of contract: the rules behind every tender of this kind.']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
@@ -252,4 +257,69 @@ ${kindsRow(Object.entries(KINDS), 'Open tenders by kind of work')}
 ${munimo}
 ${cta('Bring the tender. We bring the register.', 'A 20-minute call with your paper open: which of its attendance and wage clauses Munimo covers, and which it does not.')}` };
 
-export const TENDER_PAGES = [hub, ...Object.keys(KINDS).map(kindPage), guide];
+/* ── one page for one tender. Somebody typed its number or its town into a search: the official paper comes first, then the sums and the
+   warnings this very paper needs. A page stays after its closing day and says so; its number is still searched for. ── */
+const NAME = { obhs: 'OBHS', linen: 'Bedroll and linen', coach: 'Coach cleaning', station: 'Railway cleaning', running: 'Running room' };
+const OWN = { 'GEM/2026/B/8387667': 'Laundry', 'M-41-OPML-L-UL-HTE-97': 'Laundry and linen', 'GEM/2026/B/8422744': 'Linen washing', 'NFR-MAS-VB vend': 'Bedroll on demand', 'GEM/2026/B/8408877': 'Hospital linen', 'M_CTS_KGP_2026': 'Clean Train Station',
+  'CleaningShellDivision-26': 'Factory cleaning', 'MECHANISED-CLEAN-FUR-26': 'Factory cleaning', 'C-SRC-Yard-301226': 'Depot cleaning', 'GEM/2026/B/8399191': 'Housekeeping' };
+export const nameOf = (t) => OWN[t.no] || (/^RLDA/.test(t.no) ? 'Station management' : NAME[t.k]);
+const placeOf = (t) => t.place.replace(/^Running room /, '');
+const official = (t) => { const p = portal(t);
+  return !p ? ['Rail Land Development Authority', '', `<li>Open the notice below. It names the portal where the authority takes offers for this one.</li><li>Look there for <b>${esc(t.no)}</b>.</li>`]
+    : p[0] === 'GeM' ? ['GeM', p[1], `<li>Copy the number: <b>${esc(t.no)}</b></li><li>Open <a class="link" href="${p[1]}" target="_blank" rel="noopener">the bids page of GeM</a> and put the number into its search box.</li><li>Press the bid number. The paper opens as a PDF. To send an offer you need a GeM seller account.</li>`]
+    : ['IREPS', p[1], `<li>Copy the number: <b>${esc(t.no)}</b></li><li>Open <a class="link" href="${p[1]}" target="_blank" rel="noopener">IREPS</a>, then Quick Links, Search E-Tenders.</li><li>Without an account it asks for your mobile number and a one-time code. The code comes from the railway’s own phone app, Aapoorti, and works the whole day (<a class="link" href="https://www.ireps.gov.in/eps/guestLogin.do" target="_blank" rel="noopener">guest page of IREPS</a>).</li><li>Search for the number, open the tender and take the document and every correction.</li>`]; };
+const WARN = {
+  obhs: ['One absent person', `By the railway’s 2016 rules one absent janitor leaves three coaches unpaid. Two or more, and the whole train is unpaid, with a 50% penalty (${src('r16', 'source')}). <a class="link" href="/${GUIDE}#absent">Count it for your train</a>.`],
+  linen: ['Three counts, one paper', 'Packets loaded, packets handed out, packets back. If the three do not meet on a paper the railway signs, the difference is yours to pay.'],
+  coach: ['Two sums, not one', 'People on one side; machines, chemicals and uniforms on the other. A careless second sum eats the profit of the first.'],
+  station: ['Paid for people, or for the result?', 'Look for the word “outcome”. If it stands there, the place is marked and not the head count. Ask who gives the marks, and how often.'],
+  running: ['One chair, four to five people', 'A post that is filled day and night, every day, needs that many with days off and leave. Put the relievers into the first quote.'],
+};
+const WARN_OWN = { 'NFR-MAS-VB vend': ['The money goes the other way', 'You pay the railway a licence fee and passengers pay you. So the sum begins with how many sleeper passengers will buy on each train, not with a bill.'],
+  'GEM/2026/B/8387667': ['The day a machine stands still', 'The linen is still due. Look for who repairs the machines, how fast, and who pays when packets are late because of them.'], 'M-41-OPML-L-UL-HTE-97': ['Run it and maintain it', 'Maintenance is part of this one: spare parts, a mechanic and the days without a machine belong into your price.'],
+  'GEM/2026/B/8422744': ['Distance and rewash', 'You fetch and bring back every day. Work out the road and the pieces that must be washed twice before you name a rate per packet.'], 'GEM/2026/B/8408877': ['Count it out, count it in', 'Look for the smallest number of pieces a day and for who pays when one comes back torn.'],
+  'M_CTS_KGP_2026': ['You pay people to be ready', 'The train stands a few minutes. Look for the shortest halt, the trains a day, and what happens when two come together.'] };
+const watch = (t) => [
+  WARN_OWN[t.no] || WARN[t.k],
+  ...(t.l ? [['Only for the approved list', 'This one takes offers from firms the railway has already empanelled. If you are not on the list, look for the zone’s expression of interest, and bid meanwhile for open coach and station cleaning.']] : []),
+  ...(/^GEM/.test(t.no) ? [['It is a GeM bid', 'A micro or small firm with an Udyam certificate for this service may be free of the deposit if it claims so. Some bids turn into a reverse auction: write down your lowest price before it starts.']] : []),
+  ...(t.m >= 36 ? [[`The minimum wage will move about ${Math.round(t.m / 6)} times`, `Central minimum wages change every April and October, and this work runs ${years(t.m)}. Find the price variation clause and check that the labour part of your rate moves with them.`]] : []),
+  ...(t.v && t.v < 2e7 ? [['A size for a first railway contract', `The deposit is ${money(t.e)}. Its completion certificate, with value and dates, is what the next larger tender will ask you for.`]] : []),
+  ...(t.v >= 1e8 ? [['Similar work comes before the price', 'At this size the line about past work and receipts decides first. Check your certificates against it before you spend a day on the rest.']] : []),
+];
+const SELL = {
+  obhs: ['Every janitor on board, proven.', 'One supervisor’s phone marks the crew by face on the platform, and GPS checks the boarding station and the destination. The register for this bill and the wages come from the same record.'],
+  linen: ['Who was there, day by day?', 'Attendants on the train and people in the laundry give their face with a blink, at the right place. The register for the railway’s bill and the wages come from the same days.'],
+  coach: ['Every shift at the depot, by face.', 'Attendance opens only inside the depot’s own fence, night shift too. The labour schedule of your bill, EPF, ESI and the bank file come from the same days.'],
+  station: ['Every post at the station, shift by shift.', 'A face with a blink inside the station’s fence, asked for again during the shift. You see at 8 am who is missing, and the register for the bill is ready on the 1st.'],
+  running: ['Day and night, nobody missing at the door.', 'Two shifts meet and the register shows both, by face and place. Relievers, wages, EPF and ESI come from the same record.'],
+};
+const tenderPage = (t) => { const [kindPath, kind, , im] = KINDS[t.k], nm = nameOf(t), pl = placeOf(t), path = pageOf(t), [where, url, steps] = official(t), last = day(t.close);
+  const like = TENDERS.filter((x) => x !== t && (x.k === t.k || x.state === t.state)).sort((a, b) => (b.k === t.k) - (a.k === t.k) || (b.state === t.state) - (a.state === t.state) || (a.close < b.close ? -1 : 1)).slice(0, 10);
+  const h = `${nm} tender, ${pl}`, desc = `Value ${money(t.v)}, EMD ${money(t.e)}, last date ${last}: tender ${t.no} of ${t.by} at ${pl}, ${t.state}. The way to the official paper, and what to check in it.`;
+  const sums = [['Value in the notice', money(t.v)], ...(t.v ? [['Without GST, if the 18% is inside', money(t.v / 1.18)]] : []), ...(t.v && t.m ? [[`A month, over ${years(t.m)}`, money(t.v / t.m)], ['A day, every day of it', money(t.v / (t.m * 365 / 12))]] : []), ['Deposit (EMD)', money(t.e)],
+    ...(t.k === 'obhs' ? [['One similar work of 35%, by the 2016 rules', money(t.v * 0.35)], ['Receipts of 150% in the same years', money(t.v * 1.5)]] : [])];
+  return { meta: { path, title: `${nm} tender ${pl.replace(/ \(.*\)/, '')}: ${t.no}`, desc, crumbs: [['tenders.html', 'Railway tenders'], [kindPath, kind]], schema: [article(path, h, desc)] }, body: `
+${hero(im, h + '.', `${t.by}, ${t.state}. Tender number <b>${esc(t.no)}</b>. Value <b>${money(t.v)}</b>, deposit <b>${money(t.e)}</b>, last date <b>${last}</b>. ${t.say}`,
+    `${url ? `<a class="btn btn-p" href="${url}" target="_blank" rel="noopener">Official paper on ${where}</a>` : ''}<a class="btn btn-${url ? 's' : 'p'}" href="${t.url}" target="_blank" rel="noopener">Read the notice</a><button class="btn btn-s" type="button" data-copy="${esc(t.no)}">Copy the number</button>`, '',
+    `<p class="crumbs"><a href="/tenders.html">Railway tenders</a><a href="/${kindPath}">${kind}</a><span class="when" data-close="${t.close}"><em>Closes ${last}</em></span></p>`)}
+<section class="sec"><div class="wrap guide" style="max-width:980px">
+  <h2>Open the official paper</h2><ol class="seven one">${steps.replace(/<li>([\s\S]*?)<\/li>/g, '<li><span>$1</span></li>')}</ol>
+  <h2>The money, worked out</h2>${table(`Counted from the notice of ${day(t.open)}. The paper itself is the one that counts.`, sums)}
+  <h2>What to check in this one</h2>${list(watch(t))}
+  <p>Papers to keep ready, the deposit and a calculator for “can I apply?”: <a class="link" href="/${GUIDE}">how to read a railway tender, and apply</a>. After you win, every wage you pay goes on the <a class="link" href="/shramik-kalyan-portal.html">Shramik Kalyan portal</a> too.</p>
+</div></section>
+<section class="sec-tight dark"><div class="wrap"><h2 class="h-s">Like this one</h2><ul class="tl" data-tl="5">${like.map(row).join('')}</ul>${note}</div></section>
+${cta(...SELL[t.k])}` }; };
+
+/* The list as a sheet and as a feed. */
+const cell = (x) => /[",\n]/.test(x) ? `"${String(x).replace(/"/g, '""')}"` : x;
+export const csv = () => '\ufeff' + [['Kind of work', 'Railway', 'Place', 'State', 'Tender number', 'Published', 'Last date', 'Value in rupees', 'Deposit (EMD) in rupees', 'Months', 'Only approved list', 'Notice', 'Explained at munimo.online'],
+  ...[...TENDERS].sort((a, b) => a.close < b.close ? -1 : 1).map((t) => [KINDS[t.k][1], t.by, t.place, t.state, t.no, t.open, t.close, t.v ? Math.round(t.v) : '', t.e ? Math.round(t.e) : '', t.m || '', t.l ? 'yes' : 'no', t.url, `${SITE.domain}/${pageOf(t)}`])].map((l) => l.map(cell).join(',')).join('\r\n') + '\r\n';
+export const feed = () => `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Railway tenders, read by Munimo</title><link>${SITE.domain}/tenders.html</link><description>On-board housekeeping, linen, coach and station cleaning and running room tenders of Indian Railways, with value, deposit and last date.</description><language>en-in</language><lastBuildDate>${new Date(READ + 'T06:00:00Z').toUTCString()}</lastBuildDate><atom:link href="${SITE.domain}/${FEED}" rel="self" type="application/rss+xml"/>
+${[...TENDERS].sort((a, b) => a.open < b.open ? 1 : -1).map((t) => `<item><title>${esc(`${nameOf(t)} tender, ${placeOf(t)}: ${money(t.v)}, last date ${day(t.close)}`)}</title><link>${SITE.domain}/${pageOf(t)}</link><guid>${SITE.domain}/${pageOf(t)}</guid><pubDate>${new Date(t.open + 'T06:00:00Z').toUTCString()}</pubDate><category>${esc(KINDS[t.k][1])}</category><description>${esc(`${t.by}, tender ${t.no}, deposit ${money(t.e)}. ${t.say}`)}</description></item>`).join('\n')}
+</channel></rss>
+`;
+
+export const TENDER_PAGES = [hub, ...Object.keys(KINDS).map(kindPage), guide, ...ALL.map(tenderPage)];
