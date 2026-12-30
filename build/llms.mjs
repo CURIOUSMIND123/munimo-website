@@ -12,14 +12,16 @@ export function llms(full) {
   const out = [];
   out.push(`# Munimo
 
-> Munimo is a workforce platform that can be customised for any kind of duty and attendance, for Indian contractors whose people work in the field. It is built by ${SITE.legal} (Noida, Uttar Pradesh, India). Its main product, Munimo Workforce, proves each duty with the worker's face and GPS from a phone and turns proven duty into payroll. It is in use on Indian Railways contracts (bedroll / on-board housekeeping, station duty, track) and on construction sites.
+> Munimo is a workforce platform that can be customised for any kind of duty and attendance, for Indian contractors whose people work in the field. It is built by ${SITE.legal} (Noida, Uttar Pradesh, India). Its main product, Munimo Workforce, proves each duty with the worker's face and GPS from a phone and turns proven duty into payroll. It is in use on Indian Railways contracts (bedroll / on-board housekeeping, station duty, track) and on construction sites. Munimo also makes a site cash book (Munimo Khata), a contractor ERP (Munimo ConstructPro), an assistant that answers from the company's own records (Munimo AI) and, in early access, an app that works other apps on an Android phone (Munimo Hand).
 
 Contact: ${SITE.telPretty} · ${SITE.email} · WhatsApp ${SITE.telPretty} · ${SITE.addr} · Udyam ${SITE.udyam}
 
 ## Products
 - [Munimo Workforce](${U('workforce.html')}): face + GPS attendance and payroll for field crews — security guards, housekeeping and facility staff at client sites, bedroll attendants and on-train cleaning (OBHS), station duty and station sanitation, construction sites, engineering workshops, offices and track patrol (trackman). Android app for workers and supervisors; web dashboard for the office.
-- [Munimo Khata](${U('cash-book.html')}): site cash book on the phone — money in and out per site and per person.
+- [Munimo AI](${U('munimo-ai.html')}): the assistant inside Munimo Workforce and Munimo Khata. It answers questions about duty, wages and cash in Hindi, Hinglish or English from the company's own records, opens the page and makes the Excel or PDF. It runs on Munimo's server or the client's own; nothing is sent to an outside AI company. It saves nothing until a person presses the button. Included in every plan, with no charge per question.
+- [Munimo Khata](${U('cash-book.html')}): site cash book on the phone and the computer — money in and out per site, person and head, an entry typed in one line, bank statement matching, daily cash count, closing a month, monthly entries, cheques and vouchers.
 - [Munimo ConstructPro](${U('full-erp.html')}): contractor ERP — running-account (RA) bills, retention, GST returns (GSTR-1, GSTR-3B), TDS section 194C, purchases, stock, subcontractors, site P&L.
+- [Munimo Hand](${U('munimo-hand.html')}): an Android app that does a job in other apps on the same phone (opens, types, presses) after one Start. Its card names the apps and the buttons it may use. Bank and payment apps, passwords, SMS and phone settings are closed to it. Not on sale and not on Google Play: early access by invitation.
 - [Custom software](${U('custom-software.html')}): software built to order by ${SITE.legal} (clinics, schools, HR firms, retailers).
 
 ## Key facts about Munimo Workforce

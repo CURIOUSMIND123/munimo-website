@@ -25,7 +25,7 @@ function guide({ path, title, desc, q, answer, sections, faqs, related, since = 
   ${sections.map(([h, html]) => `<h2 class="rv">${h}</h2>\n<div class="rv">${html}</div>`).join('\n')}
   <h2 class="rv">Questions people also ask</h2>
   <div class="rv">${faqs.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${b}</p></details>`).join('')}</div>
-  <p class="muted" style="margin-top:40px;font-size:15px">Related: ${related.map(([h, t]) => `<a class="link" href="/${h}">${t}</a>`).join(' · ')}</p>
+  <p class="muted" style="margin-top:40px;font-size:15px">Related: ${related.map(([h, t]) => `<a class="link" href="/${h}">${t}</a>`).join(', ')}</p>
 </div></section>
 ${cta('See it on your <em>own</em> crew.', 'A 20-minute call. We open the real product on your kind of duty and give an exact quote, with GST, the same day.')}`;
   return { meta: { path, title, desc, schema }, body };

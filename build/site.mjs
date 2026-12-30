@@ -8,7 +8,15 @@ export const SITE = {
 };
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const NAV = [['workforce.html', 'Workforce'], ['cash-book.html', 'Khata'], ['full-erp.html', 'ConstructPro'], ['pricing.html', 'Pricing'], ['clients.html', 'Customers']];
+/* The five products: page, name, colour class, the question the owner of the business asks, and one line. */
+export const PRODUCTS = [
+  ['workforce.html', 'Workforce', 'p-wf', 'Who is really on duty?', 'Face and GPS attendance, the office screen and payroll.'],
+  ['munimo-ai.html', 'Munimo AI', 'p-ai', 'Can I just ask?', 'Ask your own records in Hindi or English.'],
+  ['cash-book.html', 'Khata', 'p-kh', 'Where did the cash go?', 'The cash book, by site, person and head.'],
+  ['full-erp.html', 'ConstructPro', 'p-cp', 'Which site makes money?', 'RA bills, GST, TDS and the profit of each site.'],
+  ['munimo-hand.html', 'Munimo Hand', 'p-hand', 'Who will do the phone work?', 'Does a job on your phone after one Start. Early access.'],
+];
+const NAV = [['pricing.html', 'Pricing'], ['clients.html', 'Customers']];
 
 export const ICON = {
   face: '<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>',
@@ -59,7 +67,7 @@ export function graph({ title, desc, path, schema }) {
   ] };
 }
 
-function head({ title, desc, path, schema }) {
+function head({ title, desc, path, schema, js }) {
   const url = SITE.domain + '/' + (path === 'index.html' ? '' : path === 'hello.html' ? 'hello' : path);
   return `<!doctype html>
 <html lang="en-IN">
@@ -69,10 +77,10 @@ function head({ title, desc, path, schema }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#f3efe6"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#04101f"><meta name="color-scheme" content="light">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Munimo">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE.domain}/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Munimo — every duty proven, every rupee backed"><meta property="og:locale" content="en_IN">
+<meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE.domain}/assets/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Munimo: every worker on duty, on one screen"><meta property="og:locale" content="en_IN">
 <meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE.domain}/assets/og-cover.png">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="alternate" hreflang="en-IN" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
@@ -82,11 +90,9 @@ function head({ title, desc, path, schema }) {
 <link rel="icon" href="/assets/munimo-icon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/m.css">
-<script src="/assets/m.js" defer></script><script src="/assets/count.js" defer></script>
-<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/m.js" defer></script><script src="/assets/count.js" defer></script>${js ? `<script src="/assets/${js}" defer></script>` : ''}
 <script type="application/ld+json">${JSON.stringify(graph({ title, desc, path, schema })).replace(/</g, '\\u003c')}</script>
 </head>
 <body>`;
@@ -94,28 +100,28 @@ function head({ title, desc, path, schema }) {
 
 function header(path) {
   const a = ([h, l]) => `<a href="/${h}"${h === path ? ' class="on" aria-current="page"' : ''}>${l}</a>`;
+  const p = (k) => PRODUCTS.map(([h, n, c, , d]) => `<a class="${k} ${c}" href="/${h}"${h === path ? ' aria-current="page"' : ''}><b>${n}</b><span>${d}</span></a>`).join('');
   return `
-<header class="hd"><div class="wrap"><div class="hd-in">
-  <a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="28" height="28">Munimo</a>
-  <nav class="nav" aria-label="Main">${NAV.map(a).join('')}</nav>
-  <div class="hd-cta"><a class="btn btn-s" href="tel:${SITE.tel}">Call us</a><a class="btn btn-s live-demo" href="https://live.munimo.online/">Live demo</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>
-  <button class="menu-b" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-</div></div></header>
-<nav class="mnav" aria-label="Menu">${NAV.map(a).join('')}<a href="/custom-software.html">Custom software</a><a href="https://live.munimo.online/">Live demo</a><a class="btn btn-p" href="/contact.html">Book a demo</a></nav>`;
+<header class="hd"><div class="wrap hd-in">
+  <a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="30" height="30">Munimo</a>
+  <nav class="nav" aria-label="Main"><button type="button" aria-expanded="false" aria-controls="products"${PRODUCTS.some(([h]) => h === path) ? ' class="on"' : ''}>Products</button>${NAV.map(a).join('')}</nav>
+  <div class="hd-cta"><a class="plain" href="tel:${SITE.tel}">Call us</a><a class="plain" href="https://live.munimo.online/">Live demo</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>
+  <button class="menu-b" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</div><nav class="pm" id="products" aria-label="Products" hidden><div class="wrap">${p('')}</div></nav></header>
+<nav class="mnav" aria-label="Menu">${p('p')}${NAV.map(a).join('')}<a href="/custom-software.html">Custom software</a><a href="https://live.munimo.online/">Live demo</a></nav>`;
 }
 
 function footer() {
   return `
 <footer class="ft"><div class="wrap">
   <div class="ft-g">
-    <div><a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="26" height="26">Munimo</a>
-      <p style="margin-top:12px;max-width:300px">A platform that can be customised for any kind of duty in the field. A product of ${SITE.legal}.</p></div>
-    <div><h4>Products</h4><a href="/workforce.html">Workforce</a><a href="/cash-book.html">Khata</a><a href="/full-erp.html">ConstructPro</a><a href="/custom-software.html">Custom software</a></div>
-    <div><h4>Company</h4><a href="/hello">Who we are</a><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a></div>
+    <div><a class="logo" href="/"><img src="/assets/munimo-icon.svg" alt="" width="30" height="30">Munimo</a>
+      <p style="margin-top:12px;max-width:32ch">Named after the munim, who kept the firm’s book. A product of ${SITE.legal}, Noida.</p></div>
+    <div><h4>Products</h4>${PRODUCTS.map(([h, n]) => `<a href="/${h}">${n}</a>`).join('')}<a href="/custom-software.html">Custom software</a></div>
+    <div><h4>Company</h4><a href="/hello">Who we are</a><a href="/pricing.html">Pricing</a><a href="/clients.html">Customers</a><a href="/contact.html">Contact</a><a href="https://live.munimo.online/">Live demo</a></div>
     <div><h4>Guides</h4><a href="/railway-obhs-attendance.html">OBHS & bedroll attendance</a><a href="/security-guard-attendance.html">Security guard attendance</a><a href="/housekeeping-staff-attendance.html">Housekeeping staff attendance</a><a href="/stop-proxy-attendance.html">Stopping proxy attendance</a><a href="/construction-site-attendance.html">Construction site attendance</a><a href="/contract-labour-payroll.html">Contract labour payroll</a></div>
     <div><h4>Talk to us</h4><a href="tel:${SITE.tel}">${SITE.telPretty}</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
-  <div class="big" aria-hidden="true">Munimo</div>
   <div class="legal"><span>© ${new Date().getFullYear()} ${SITE.legal}</span><span>${SITE.addr}</span><span>Udyam ${SITE.udyam}</span><span>Prices exclude 18% GST</span></div>
 </div></footer>
 <div class="abar"><a class="btn btn-s" href="tel:${SITE.tel}">Call</a><a class="btn btn-p" href="/contact.html">Book a demo</a></div>`;
@@ -139,7 +145,7 @@ export function page(meta, body) {
 /* The enquiry form. It posts straight to our server; nothing opens a mail app. */
 export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {}) {
   const opt = (v, l) => `<option value="${v}"${v === product ? ' selected' : ''}>${l}</option>`;
-  return `<div class="card" style="padding:clamp(22px,3vw,32px)">
+  return `<div class="card">
   <form class="form" id="lead" novalidate>
     <h2 class="form-h">${title}</h2>
     <div class="f2">
@@ -151,7 +157,7 @@ export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {})
       <div class="fld"><label for="f-email">Email <em>(optional)</em></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com"><div class="err">That email does not look right.</div></div>
     </div>
     <div class="f2">
-      <div class="fld"><label for="f-p">Interested in</label><select id="f-p" name="product">${opt('Workforce', 'Munimo Workforce')}${opt('Khata', 'Munimo Khata')}${opt('ConstructPro', 'Munimo ConstructPro')}${opt('Custom software', 'Custom software')}${opt('Live demo', 'A live demo link')}</select></div>
+      <div class="fld"><label for="f-p">Interested in</label><select id="f-p" name="product">${opt('Workforce', 'Munimo Workforce')}${opt('Munimo AI', 'Munimo AI')}${opt('Khata', 'Munimo Khata')}${opt('ConstructPro', 'Munimo ConstructPro')}${opt('Munimo Hand', 'Munimo Hand, early access')}${opt('Custom software', 'Custom software')}${opt('Live demo', 'A live demo link')}</select></div>
       <div class="fld"><label for="f-size">Field workers <em>(optional)</em></label><select id="f-size" name="size"><option value="">Choose</option><option>Under 100</option><option>100 – 250</option><option>250 – 500</option><option>500+</option></select></div>
     </div>
     <div class="fld"><label for="f-msg">What should we know? <em>(optional)</em></label><textarea id="f-msg" name="message" placeholder="e.g. 180 bedroll staff on 6 trains out of Dibrugarh"></textarea></div>
@@ -164,7 +170,7 @@ export function leadForm({ product = '', title = 'Book a 20-minute demo' } = {})
 </div>`;
 }
 
-export const cta = (h = 'See it on your <em>own</em> crew.', p = 'A 20-minute call on your trains, stations or sites. We show the real thing, not slides.') => `
+export const cta = (h = 'See it on your own crew.', p = 'A 20-minute call on your trains, stations or sites, with the real product open.') => `
 <section class="cta"><div class="wrap cta-in">
   <div><h2>${h}</h2><p class="lead">${p}</p></div>
   <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo</a><a class="btn btn-s btn-lg" href="https://wa.me/${SITE.wa}" target="_blank" rel="noopener">WhatsApp us</a></div>

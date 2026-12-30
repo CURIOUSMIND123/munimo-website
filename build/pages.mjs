@@ -1,13 +1,10 @@
 /* Every page of munimo.online. Short words, real screens. */
-import { SITE, esc, ic, leadForm, cta } from './site.mjs';
+import { SITE, PRODUCTS, esc, leadForm, cta } from './site.mjs';
+import { SAMPLE, stage, tour, ask, job, screen, phoneShot, phoneVideo } from './pieces.mjs';
 import { SLABS, CONSTRUCTPRO, ADDONS, TERMS, quote } from './pricing-data.mjs';
 import { CLIENTS } from './clients-data.mjs';
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
-const shot = (f, alt, w, h, extra = '') => `<img src="/assets/shots/${f}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${extra}>`;
-const BOARD = [['12424', 'DBRG RAJDHANI', 'NDLS', 'ON DUTY'], ['15909', 'AVADH ASSAM EXP', 'LGH', 'PROVEN ✓'], ['12067', 'GHY JTTN JANSHTBDI', 'JTTN', 'BOARDING'],
-  ['15960', 'KAMRUP EXP', 'HWH', 'ON DUTY'], ['22503', 'VIVEK EXP', 'CAPE', 'PROVEN ✓'], ['12516', 'SCL TVC EXP', 'TVC', 'ON DUTY'], ['20505', 'NDLS RAJDHANI', 'DBRG', 'BOARDING'], ['15926', 'DGHR EXP', 'DGHR', 'PROVEN ✓']];
-const STATIONS = ['Dibrugarh', 'Guwahati', 'New Delhi', 'Howrah', 'Kanyakumari', 'Silchar', 'Lumding', 'Rangiya', 'Deoghar', 'New Jalpaiguri', 'Agartala', 'Thiruvananthapuram'];
 const REAL = 'Real screens from a live contract. Names, train numbers and amounts changed.';
 const ORG = { '@id': SITE.domain + '/#org' };
 const faqLd = (list) => ({ '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]+>/g, '') } })) });
@@ -17,14 +14,17 @@ const WF_OFFER = { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: SL
   priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'INR', price: SLABS[0].monthFloor, unitText: 'MONTH', valueAddedTaxIncluded: false } };
 const CP_OFFER = { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: CONSTRUCTPRO[0].monthly, highPrice: CONSTRUCTPRO[CONSTRUCTPRO.length - 1].monthly, offerCount: CONSTRUCTPRO.length, url: SITE.domain + '/pricing.html#erp' };
 const WF_APP = app('Munimo Workforce', 'workforce.html', 'Face and GPS attendance app with payroll for field crews of railway and construction contractors in India: bedroll and on-train cleaning (OBHS), station duty, construction sites and track patrol. Works offline, in English, Hindi, Bengali and Assamese.', 'BusinessApplication', WF_OFFER);
-const KH_APP = app('Munimo Khata', 'cash-book.html', 'Site cash book app for contractors: money in and out per site on the phone.', 'FinanceApplication');
+const KH_APP = app('Munimo Khata', 'cash-book.html', 'Cash book for contractors: every rupee in and out by site, person and head, bank statement matching, daily cash count and month closing, on a phone or a computer.', 'FinanceApplication');
+const AI_APP = { ...app('Munimo AI', 'munimo-ai.html', 'Ask your own attendance, wages and cash book in Hindi, Hinglish or English. It answers from your records, opens the page with the filters set and makes the Excel. Works inside Munimo Workforce and Munimo Khata; no data goes to an outside AI company.', 'BusinessApplication'), inLanguage: ['en', 'hi'], operatingSystem: 'Web' };
+const HAND_APP = { ...app('Munimo Hand', 'munimo-hand.html', 'Android app that does a job on the phone after one Start, only in the apps named on its card, and tells the whole story afterwards. Early access by invitation; not on sale yet.', 'BusinessApplication'), inLanguage: 'en', operatingSystem: 'Android' };
 const CP_APP = app('Munimo ConstructPro', 'full-erp.html', 'ERP for Indian contractors: running-account (RA) bills, retention, GST returns (GSTR-1, GSTR-3B), TDS 194C, purchases, stock, subcontractors and site P&L.', 'BusinessApplication', CP_OFFER);
 const HOME_FAQ = [
-  ['What is Munimo?', 'Munimo is software by Awdhex Technologies, Noida, for contractors whose people work in the field. Munimo Workforce proves each duty with the worker’s face and GPS and turns proven duty into payroll; Munimo Khata is a site cash book; Munimo ConstructPro is a contractor ERP for bills, GST and TDS.'],
+  ['What is Munimo?', 'Munimo is software by Awdhex Technologies, Noida, for businesses whose people work in the field. Munimo Workforce proves each duty with the worker’s face and GPS and turns it into payroll. Munimo Khata is the cash book. Munimo ConstructPro is the contractor’s ERP for bills, GST and TDS. Munimo AI answers questions from your own records. Munimo Hand, in early access, does jobs on a phone.'],
+  ['Must I take all of them?', 'No. Most start with Workforce or Khata. Munimo AI comes inside both.'],
   ['Which attendance app works for Indian Railways contract staff?', 'Munimo Workforce is used on Indian Railways contracts for bedroll attendants, on-train cleaning (OBHS), station duty and track staff. It checks the boarding station and destination by GPS against the train’s own route, works with no signal on moving trains, and pays by the days the train ran.'],
-  ['Does it work on construction sites?', 'Yes. Site fences approved by the office, a supervisor’s phone that marks a whole crew by face (kiosk mode), random re-checks during the shift, night shifts and 24-hour sites.'],
-  ['How much does it cost?', 'Between ₹55 and ₹85 a worker a month depending on team size (plus 18% GST), less than one burger meal. The smallest plan is ₹6,500 a month for up to 76 workers. It can also be bought once as a perpetual licence. Exact prices for every size are on the pricing page.'],
-  ['Can a photo or video fool the face check?', 'The camera asks for a blink and checks for screens and photos held up to it. Caught attempts are sent to the office with the picture.'],
+  ['Does it work on construction sites?', 'Yes. Site fences approved by the office, a supervisor’s phone that marks a whole crew by face, random re-checks during the shift, night shifts and 24-hour sites.'],
+  ['How much does it cost?', 'Workforce is ₹55 to ₹85 a worker a month depending on team size, plus 18% GST. The smallest plan is ₹6,500 a month for up to 76 workers. It can also be bought once as a perpetual licence. Exact prices for every size are on the pricing page.'],
+  ['Does my data go to an outside AI company?', 'No. Munimo AI runs on our own server, or on yours if you keep Munimo there. It reads only what the signed-in person may already see.'],
 ];
 const WF_FAQ = [
   ['Do workers need a smartphone each?', 'No. A supervisor’s phone can mark his whole crew by face. Men with their own phones can mark themselves.'],
@@ -35,17 +35,15 @@ const WF_FAQ = [
 ];
 
 const quoteCard = (c) => `<div class="card quote"><q>${esc(c.quote)}</q><div class="who"><i>${esc(c.initials)}</i><div><b>${esc(c.name)}</b><span>${esc(c.role)}, ${esc(c.sector)}</span></div></div></div>`;
-const faq = (list) => `<div class="rv">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`;
-
-/* ═══ HOME ═════════════════════════════════════════════════════════════ */
-const VIDEO = { '@type': 'VideoObject', name: 'Munimo Workforce — the real product in 3 minutes', description: 'A worker’s phone and the office dashboard side by side: train duty with face and GPS, a photo held up to the camera caught, no signal, and payroll.', thumbnailUrl: SITE.domain + '/assets/video/demo-wide.jpg', contentUrl: SITE.domain + '/assets/video/demo-wide.mp4', uploadDate: '2026-12-14', duration: 'PT3M26S', publisher: ORG };
-const FACE = '<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="38" r="22" fill="#2a3a3f"/><path d="M12 110c2-26 18-40 38-40s36 14 38 40z" fill="#2a3a3f"/><circle cx="42" cy="36" r="2.4" fill="#9fb3ab"/><circle cx="58" cy="36" r="2.4" fill="#9fb3ab"/><path d="M43 47q7 5 14 0" stroke="#9fb3ab" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
-export const phoneVideo = (eager) => `<div class="phone" id="ph"><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" autoplay muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" aria-label="Recording of the Munimo Workforce app on a worker’s phone"></video><div class="scan" aria-hidden="true"></div></div>`;
-const chips = `
-    <div class="chip c1"><i>✓</i><div>Face matched<small>he blinked — not a photo</small></div></div>
-    <div class="chip c2"><i>⌖</i><div>At New Delhi platform<small>his train’s real destination</small></div></div>
-    <div class="chip c3"><i>⇅</i><div>No signal? Saved<small>sent when network returns</small></div></div>
-    <div class="chip c4"><i>₹</i><div>Added to payroll<small>proven duty only</small></div></div>`;
+const faq = (list) => `<div class="qa">${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`;
+const facts = (l) => `<ul class="facts">${l.map(([h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ul>`;
+const list = (l) => `<ul class="list">${l.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>`;
+const top = (h, p, go = '') => `<div class="top"><h2>${h}</h2><div><p class="lead">${p}</p>${go ? `<div class="go">${go}</div>` : ''}</div></div>`;
+const btn = (href, label, kind = 'p') => `<a class="btn btn-${kind}" href="${href}">${label}</a>`;
+const stitch = '<div class="stitch" aria-hidden="true"></div>';
+const VIDEO = { '@type': 'VideoObject', name: 'Munimo Workforce: the real product in 3 minutes', description: 'A worker’s phone and the office dashboard side by side: train duty with face and GPS, a photo held up to the camera caught, no signal, and payroll.', thumbnailUrl: SITE.domain + '/assets/video/demo-wide.jpg', contentUrl: SITE.domain + '/assets/video/demo-wide.mp4', uploadDate: '2026-12-14', duration: 'PT3M26S', publisher: ORG };
+const caught = `<div class="caught" role="img" aria-label="Eight real attempts, blurred, each marked Refused">${Array.from({ length: 8 }, (_, i) => `<figure><div class="ct" style="background-position:${((i % 4) * 33.333).toFixed(2)}% ${i < 4 ? 0 : 100}%"></div><figcaption>Refused</figcaption></figure>`).join('')}</div>`;
+const said = `<blockquote><p class="feat-q">“${esc(CLIENTS[0].quote)}”</p><footer class="who"><i>${CLIENTS[0].initials}</i><div><b>${esc(CLIENTS[0].name)}</b><span>${esc(CLIENTS[0].role)}, ${esc(CLIENTS[0].sector)}</span></div></footer></blockquote>`;
 /* The market, by kind of product (no company names). Prices are the published
    ones as listed in December 2026, before GST, worked out per worker per month;
    what each kind does and lacks is from the owner's competitor research. Prices
@@ -60,17 +58,13 @@ const CMP = [
   ['Payroll with EPF, ESI and bank file', ['n', 'Exports timesheets'], ['y', 'Yes'], ['n', 'No'], ['n', 'No Indian payroll'], 'Yes, from proven duty only'],
 ];
 const mark = { y: '✓', n: '✕', m: '~' };
-export const compare = `<div class="cmp mkt" role="table" aria-label="Munimo compared with four kinds of product on the market">
+const compare = `<div class="cmp mkt" role="table" aria-label="Munimo compared with four kinds of product on the market">
   <div class="cmp-r cmp-h" role="row"><span role="columnheader"></span>${MKT.map((m) => `<span role="columnheader">${m}</span>`).join('')}<span role="columnheader">Munimo</span></div>
   ${CMP.map(([k, ...cols]) => { const mine = cols.pop(); return `<div class="cmp-r" role="row"><span role="rowheader">${k}</span>${cols.map((c, i) => `<span role="cell" data-k="${MKT[i]}"><i class="${c[0]}" aria-hidden="true">${mark[c[0]]}</i>${c[1]}</span>`).join('')}<span role="cell" data-k="Munimo"><i class="y" aria-hidden="true">✓</i>${mine}</span></div>`; }).join('')}
 </div>
 <p class="cap">Kinds of product contractors already use, at their published prices in December 2026, before GST. Prices change; ask each seller.</p>`;
-export const watch = `<div class="vid rv" data-src="/assets/video/demo-wide.mp4" role="button" tabindex="0" aria-label="Play the 3-minute product recording">
-    <img src="/assets/video/demo-wide.jpg" alt="Munimo live demo: a worker’s phone beside the office dashboard" width="1280" height="720" loading="lazy">
-    <div class="play"><span></span></div><div class="vt">The real product, 3:26, no slides</div>
-  </div>`;
 const PZ = JSON.stringify(SLABS.map((s) => ({ name: s.name, max: s.max === Infinity ? 1e9 : s.max, mf: s.monthFloor, mr: s.monthRate, yf: s.yearFloor, yr: s.yearRate, setup: s.setup, lic: s.licence, amc: s.amc })));
-export const pricer = (id) => `<div class="pz rv" data-pz='${PZ}' id="${id}">
+const pricer = (id) => `<div class="pz" data-pz='${PZ}' id="${id}">
   <div class="pz-in">
     <span class="pz-q">How many workers?</span>
     <div class="pz-n"><span data-o="w">200</span><small>workers</small></div>
@@ -89,260 +83,309 @@ export const pricer = (id) => `<div class="pz rv" data-pz='${PZ}' id="${id}">
     <span class="per-day" data-o="day"></span>
     <p class="pz-note" data-o="setup"></p>
     <ul class="incl"><li>Worker app + office</li><li>Payroll, EPF/ESI, bank file</li><li>Face, GPS, works offline</li><li>Support and updates</li></ul>
-    <a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Get this exact quote <span class="ar"></span></a>
+    <a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Get this exact quote</a>
   </div>
 </div>`;
 
-export const film = `<div class="film" data-yt="RXZDZ7Rdojk" role="button" tabindex="0" aria-label="Play the Munimo film on YouTube">
+const film = `<div class="film" data-yt="RXZDZ7Rdojk" role="button" tabindex="0" aria-label="Play the Munimo film on YouTube">
     <img src="https://i.ytimg.com/vi/RXZDZ7Rdojk/maxresdefault.jpg" alt="The Munimo film: workforce management for every kind of duty" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='https://i.ytimg.com/vi/RXZDZ7Rdojk/hqdefault.jpg'">
     <div class="play"><span></span></div><div class="vt">The film</div>
   </div>`;
-const GAPS = [
-  ['01', 'Proxy attendance', 'A friend cannot mark for him. The face must match the face on file.'],
-  ['02', 'Photos and screens', 'He must blink. A picture held up is caught and sent to you.'],
-  ['03', 'Wrong place', 'GPS checks the site fence, the station, or the train’s own route.'],
-  ['04', 'No network', 'Recorded on the phone first. Sent when the signal returns.'],
-  ['05', 'Late trains', 'Paid by the train’s own running days, not by argument.'],
-  ['06', 'Payroll errors', 'Slips, EPF/ESI and the bank file come from proven duty only.'],
-];
-const TEAMS = [
-  ['Railway contractors', 'Bedroll, OBHS, station and track staff — boarding to destination.'],
-  ['Construction & infra', 'Site fences, one supervisor phone for the whole crew, night shifts.'],
-  ['Facility & housekeeping', 'Fixed posts with random face checks through the shift.'],
-  ['Security staffing', 'Guards at their post, proven by face and place, round the clock.'],
-  ['Workshops & plants', 'Shift attendance without a punching machine on the wall.'],
-  ['Field teams', 'Anyone who works away from a desk and is paid by the day.'],
-];
-const heroApp = `<figure class="stagex" data-loop aria-label="The Munimo app on a worker’s phone: a train duty with his crew, started by face">
-    <div class="hand"><video src="/assets/video/demo-phone.mp4" poster="/assets/video/demo-phone.jpg" autoplay muted loop playsinline preload="auto" aria-label="Recording of the Munimo Workforce app: train 20503, Dibrugarh to New Delhi, with five crew on duty"></video></div>
-    <div class="entry" role="group" aria-label="The same duty, as the office receives it">
-      <div class="entry-h"><span>Train duty 20503</span><span class="num">05:10 pm</span></div>
-      <div class="entry-t">Dibrugarh → New Delhi</div>
-      <dl class="entry-g">
-        <div><dt>Face</dt><dd>Matched, he blinked</dd></div>
-        <div><dt>Place</dt><dd>Dibrugarh platform</dd></div>
-        <div><dt>Signal</dt><dd>None on the train, saved</dd></div>
-        <div><dt>Crew</dt><dd>5 on duty, by face</dd></div>
-      </dl>
-      <div class="entry-f"><span class="ok-chip">Proven duty</span><span>goes to payroll</span></div>
-    </div>
-    <button class="loop-btn" type="button" data-loop-toggle>Pause</button>
-  </figure>`;
 const reel = `<figure class="reel" data-loop>
-    <video src="/assets/video/demo-wide.mp4" poster="/assets/video/demo-wide.jpg" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="The real product, 3:26: a worker’s phone beside the office dashboard"></video>
-    <div class="reel-bar"><button class="btn btn-s" type="button" data-sound>Watch with sound</button><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div>
+    <video src="/assets/video/demo-wide.mp4" poster="/assets/video/demo-wide.jpg" muted loop playsinline preload="none" width="1280" height="720" aria-label="The real product, 3:26: a worker’s phone beside the office dashboard"></video>
+    <div class="bar"><button class="btn btn-s" type="button" data-sound>Watch with sound</button><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div>
   </figure>`;
+const walk = `<figure class="shot loop walk" data-loop><video poster="/assets/video/ai-walk.jpg" muted loop playsinline preload="none" width="1280" height="800" aria-label="Recording, 11 seconds: the question is typed in Hindi, Munimo AI opens the Sites page, sets the dates and downloads the Excel register"><source media="(max-width: 48rem)" src="/assets/video/ai-walk-n.mp4" type="video/mp4"><source src="/assets/video/ai-walk.mp4" type="video/mp4"></video><div class="bar"><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div></figure>`;
+
+/* ═══ HOME ═════════════════════════════════════════════════════════════ */
 const home = {
-  meta: { path: 'index.html', title: 'Munimo: face & GPS attendance app for field staff in India',
-    desc: 'Attendance with no gaps: face, GPS and time from every worker’s phone, payroll from proven duty. Railways, construction, facility, security and any field team. From ₹55 a worker a month.', schema: [WF_APP, KH_APP, CP_APP, faqLd(HOME_FAQ), VIDEO] },
+  meta: { path: 'index.html', js: 'stage.js', title: 'Munimo: attendance, AI, cash book and ERP for field teams in India',
+    desc: 'See every worker on duty on one screen. Face and GPS attendance with payroll, an AI that answers from your own records, a cash book and a contractor ERP. From ₹55 a worker a month.', schema: [WF_APP, AI_APP, KH_APP, CP_APP, HAND_APP, faqLd(HOME_FAQ)] },
   body: `
-<section class="hero home-hero"><div class="wrap hx">
-  <div class="hx-t">
-    <h1>Attendance with no gaps.</h1>
-    <p class="lead">Face, GPS and time from each worker’s own phone. You pay only for duty that is proven.</p>
-    <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo</a><a class="btn btn-s btn-lg" href="#watch">Watch the film</a></div>
-    <p class="terms"><b>Live on Indian Railways contracts.</b> On trains, sites, posts and roads. From ₹55 a worker a month.</p>
-  </div>
-  ${heroApp}
+${stage(`<h1><span>Every worker on duty,</span> <span>on one screen.</span></h1>
+    <p class="lead">Trains, stations, sites and posts, live. Each duty is proven by face and place, then paid.</p>
+    <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo</a><a class="btn btn-s btn-lg" href="https://live.munimo.online/">Try the live demo</a></div>`)}
+
+<nav class="five" aria-label="Five products, five questions">${PRODUCTS.map(([, n, c, q], i) => `<a class="${c}" href="#${['workforce', 'ai', 'khata', 'constructpro', 'hand'][i]}"><q>${q}</q><span>${n}</span></a>`).join('')}</nav>
+
+<section class="sec chap mist" id="workforce"><div class="wrap">
+  ${top('From a face to a salary slip.', 'The worker looks into the phone at the place of work. The office sees the duty at once, and the month’s wages build up from it.', btn('/workforce.html', 'See Workforce') + btn('/workforce.html#watch', 'Watch 3 minutes', 's'))}
+  ${tour}
+  ${facts([['The face has to blink', 'Matched on the phone itself, so it works with no signal.'], ['The place has to be right', 'Inside the site’s fence, at the station, or on the train’s own route.'], ['One phone is enough', 'A supervisor can mark the whole crew, a few seconds each.'], ['Payroll comes out of it', 'Days, EPF, ESI, slips and the bank file, from proven duty.']])}
 </div></section>
 
-<section class="ledger-sec"><div class="wrap">
-  <table class="ledger" aria-label="Munimo in figures">
-    <tr><td><b class="num">440+</b><span>workers on one live contract</span></td><td><b class="num">410+</b><span>trains in the timetable</span></td><td><b class="num">24×7</b><span>trains, sites and posts</span></td><td><b class="num">4</b><span>languages on the phone</span></td><td><b class="num">0</b><span>paper registers</span></td></tr>
-  </table>
+<section class="sec dark"><div class="wrap">
+  <div class="head"><h2>They tried. The phone said no.</h2><p class="lead">Real attempts from a live contract: a photo or a screen held up in place of a face. Your office gets the clear picture, with the name.</p></div>
+  ${caught}
 </div></section>
 
-<section class="sec app-sec"><div class="wrap app-w">
-  <div class="app-t"><h2>The app is the register.</h2>
-    <p class="lead">Every duty is started and ended on a phone, by face, at the right place, even with no signal.</p>
-    <ul class="ticks">
-      <li><b>Blink to prove it is him.</b> Matched on the phone, even with no signal.</li>
-      <li><b>One supervisor phone, the whole crew.</b> Scan each man in and out, seconds a person.</li>
-      <li><b>Duties at my site:</b> every train and crew, with who leads it and when it should end.</li>
-      <li><b>English, Hindi, Bengali, Assamese.</b> Big buttons, few words.</li>
-    </ul></div>
-  <figure class="screens"><img src="/assets/shots/wf-phones.webp" alt="Two screens of the Munimo app: a supervisor’s home with the attendance kiosk, and Duties at my site listing train runs and their crews" width="1200" height="1010" loading="lazy"></figure>
+<section class="sec chap dark c-ai" id="ai"><div class="wrap">
+  ${top('Ask it the way you ask your munim.', 'Hindi, English or both in one line. Munimo AI reads your own records and shows the figure with where it came from. Press a question.', btn('/munimo-ai.html', 'See Munimo AI'))}
+  ${ask}
+  ${facts([['It saves nothing by itself', 'An entry waits on its card until you press the button.'], ['Your data stays home', 'It runs on our server or yours. No outside AI company gets it.'], ['It comes inside', 'Workforce and Khata have it already, with no charge per question.']])}
 </div></section>
 
-<section class="sec caught-sec"><div class="wrap">
-  <div class="head"><h2>They tried. The phone said no.</h2>
-    <p class="lead">Real attempts from a live contract: a photo or a screen held up instead of a face. Each was refused and sent to the office with the picture. Blurred here; your office sees them clearly, with the name.</p></div>
-  <div class="caught" aria-label="Eight real attempts, caught">${Array.from({ length: 8 }, (_, i) => `<figure style="--i:${i}"><div class="ct" style="background-position:${(i % 4) * 33.333}% ${i < 4 ? 0 : 100}%"></div><figcaption>Refused</figcaption></figure>`).join('')}</div>
+${stitch}
+<section class="sec chap dark c-kh" id="khata"><div class="wrap">
+  ${top('The lal khata, on your phone.', 'Write “pintu vehicle 500 ka diesel” and the entry is made: who, what, which site, from which account.', btn('/cash-book.html', 'See Khata'))}
+  <div class="pair">${phoneShot('kh-book-n', 'The cash book on a phone: balances on top, one line to type an entry, and the entries of the day')}${screen('kh-dash', 'The cash book’s own dashboard: balance, money in, money out and the trend', { phone: false })}</div>
+  ${facts([['Every account, one balance', 'Cash in hand and each bank, to the rupee.'], ['The bank statement is matched', 'What the bank says and what the book says, line by line.'], ['The month can be closed', 'After that nobody changes an old entry quietly.']])}
+</div></section>
+${stitch}
+
+<section class="sec chap c-cp" id="constructpro"><div class="wrap">
+  ${top('Bill the work, file the GST, know the site.', 'ConstructPro is the contractor’s whole office: running bills, purchases, stock, subcontractors, tax and the profit of every site.', btn('/full-erp.html', 'See ConstructPro'))}
+  <div class="two"><div><figure class="shot crop"><img src="/assets/p/cp-invoices.webp" alt="ConstructPro sales invoices: invoiced, collected and outstanding, client by client" width="1500" height="956" loading="lazy" decoding="async"></figure><figcaption>Who owes you, and since when</figcaption></div>
+  <div><figure class="shot crop"><img src="/assets/p/cp-gst3b.webp" alt="ConstructPro GSTR-3B summary: output tax, input credit and the net GST to pay" width="1500" height="956" loading="lazy" decoding="async"></figure><figcaption>GSTR-3B worked out, before the CA asks</figcaption></div></div>
 </div></section>
 
-<section class="sec office-sec"><div class="wrap">
-  <div class="head split-head"><h2>The office sees only what needs it.</h2><p class="lead">Every train run and site with crew, cost and risk. A duty that ended in the wrong place, or never ended, comes to you with the reason.</p></div>
-  <div class="office-g">
-    <figure class="frame tall"><img src="/assets/shots/wf-office.webp" alt="Office dashboard: train runs with supervisor, crew and cost" width="1100" height="1249" loading="lazy"></figure>
-    <div class="office-r">
-      <figure class="frame"><img src="/assets/shots/wf-maps.webp" alt="A worker’s record and his trail on the map, inside and outside the fence" width="1200" height="572" loading="lazy"></figure>
-      <figure class="frame"><img src="/assets/shots/wf-insights.webp" alt="What stands out: the train costing far more than the others, and how many journeys were perfect" width="890" height="330" loading="lazy"></figure>
-    </div>
-  </div>
+<section class="sec dark c-hand" id="hand"><div class="wrap hx">
+  <div class="hx-t"><h2>One Start. Then it works your phone.</h2><p class="lead" style="margin-top:20px">Tell Munimo Hand the job. It shows a card with the apps it may touch and the buttons it may press. You press Start once, and it opens, types and presses by itself.</p>
+    <ul class="ticks"><li><b>It stops when you say stop.</b> The red button stays on the screen.</li><li><b>Banks and passwords are closed to it.</b> You sign in yourself.</li><li><b>You get the whole story,</b> line by line, afterwards.</li></ul>
+    <div class="acts">${btn('/munimo-hand.html', 'See Munimo Hand')}${btn('/contact.html?p=Munimo%20Hand', 'Ask for early access', 's')}</div>
+    <p class="cap">Not on sale yet. Here you see a job it did for us.</p></div>
+  ${job}
 </div></section>
 
-<section class="sec" id="watch"><div class="wrap">
-  <div class="head split-head"><h2>See it work, then decide.</h2><p class="lead">Left, the film. Right, the real product: the worker’s phone and your office side by side, playing as you scroll.</p></div>
-  <div class="films">${film}${reel}</div>
-</div></section>
-
-<section class="sec"><div class="wrap gaps-w">
-  <div class="head"><h2>Six ways money leaks. Six answers.</h2></div>
-  <ol class="gaps">${GAPS.map(([, h, p]) => `<li class="gap"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
-</div></section>
-
-<section class="sec sheet-sec"><div class="wrap">
-  <div class="head"><h2>What else is on the market.</h2><p class="lead">Four kinds of product contractors already use. Each does part of the job.</p></div>
-  ${compare}
-</div></section>
-
-<section class="sec"><div class="wrap teams-w">
-  <div class="head"><h2>Any team that works away from a desk.</h2><p class="lead">One platform, customised for any kind of duty. The same face, place and time, set to the way your work runs.</p></div>
-  <ul class="teams">${TEAMS.map(([h, p]) => `<li class="team"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>
-</div></section>
-
-<section class="sec price-sec" id="price"><div class="wrap">
-  <div class="burger">
-    <div><h2>Less than a burger, per worker, per month.</h2>
-      <p class="lead">One fast-food meal costs about ₹200. Munimo costs ₹55 to ₹85 a worker for the whole month, about ₹2.50 a day.</p></div>
-    <div class="vs"><div class="vs-a"><small>One burger meal</small><b class="num">≈ ₹200</b><span>gone in ten minutes</span></div><div class="vs-b"><small>Munimo, one worker</small><b class="num">₹55–85</b><span>every duty, a whole month</span></div></div>
-  </div>
+<section class="sec mist" id="price"><div class="wrap">
+  <div class="head"><h2>₹55 to ₹85 a worker, for the whole month.</h2><p class="lead">About ₹2.50 a day for Workforce with Munimo AI inside. Move the slider to your number.</p></div>
   ${pricer('home-pz')}
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="head"><h2>Start with what hurts most.</h2><p class="lead">Three products, one company.</p></div>
-  <div class="prods">
-    <a class="card prod" href="/workforce.html"><h3>Workforce</h3><span class="tag">Field attendance and payroll</span><p>Face and GPS duty proof for any team in the field.</p><span class="link">Explore Workforce</span></a>
-    <a class="card prod" href="/cash-book.html"><h3>Khata</h3><span class="tag">Cash book</span><p>Money in, money out, per site, on the phone.</p><span class="link">Explore Khata</span></a>
-    <a class="card prod" href="/full-erp.html"><h3>ConstructPro</h3><span class="tag">Contractor ERP</span><p>RA bills, GST, TDS, purchases, stock and site P&amp;L.</p><span class="link">Explore ConstructPro</span></a>
-  </div>
-</div></section>
+<section class="sec"><div class="wrap">${said}</div></section>
 
-<section class="sec-tight quote-sec"><div class="wrap">
-  <blockquote class="feat"><p class="feat-q">“${esc(CLIENTS[0].quote)}”</p>
-  <footer class="who"><i>${CLIENTS[0].initials}</i><div><b>${esc(CLIENTS[0].name)}</b><span>${esc(CLIENTS[0].role)}, ${esc(CLIENTS[0].sector)}</span></div></footer></blockquote>
-</div></section>
-
-<section class="sec"><div class="wrap faq-w">
-  <div class="head"><h2>Plain answers.</h2></div>
-  ${faq(HOME_FAQ)}
-</div></section>
+<section class="sec mist"><div class="wrap faq-w"><h2>Plain answers.</h2>${faq(HOME_FAQ)}</div></section>
 ${cta('See it on your own team.')}`,
 };
 
 /* ═══ WORKFORCE ════════════════════════════════════════════════════════ */
 const wf = {
   meta: { path: 'workforce.html', title: 'Munimo Workforce: attendance & payroll app for field staff',
-    desc: 'Attendance for train, station, site and track crews: face check, GPS at the right place, works offline. Payroll, EPF/ESI and bank file from proven duty.', schema: [WF_APP, faqLd(WF_FAQ)] },
+    desc: 'Attendance for train, station, site and track crews: face check, GPS at the right place, works offline. Live office dashboard, payroll, EPF/ESI and bank file from proven duty.', schema: [WF_APP, faqLd(WF_FAQ), VIDEO] },
   body: `
-<section class="hero"><div class="wrap hx">
-  <div><span class="eyebrow">Munimo Workforce</span>
-  <h1 data-split style="font-size:clamp(44px,6.4vw,96px)">Attendance you can show an <em>auditor.</em></h1>
-  <p class="lead">For people on trains, at stations, on sites and on the track — where a signed register proves nothing.</p>
-  <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="#watch">▶ Watch it work</a></div></div>
-  <div class="stage" id="stage">${phoneVideo(true)}${chips}</div>
-</div></section>
-<section class="sec-tight" id="watch"><div class="wrap"><div class="films">${film}${reel}</div><p class="cap">${REAL}</p></div></section>
-
-<section class="sec"><div class="wrap split">
-  <div class="rv"><span class="eyebrow">On the worker’s phone</span><h2>A face and a <em>place.</em></h2>
-    <ul class="ticks">
-      <li><b>Blink to prove it is him.</b> Matched on the phone, even with no signal.</li>
-      <li><b>Photos and screens are caught</b> and land in your bell with the picture.</li>
-      <li><b>GPS at the station or site.</b> A train duty ends at its real destination.</li>
-      <li><b>Works with no signal</b> and sends everything later.</li>
-      <li><b>English, Hindi, Bengali, Assamese</b> — big buttons, few words.</li>
-    </ul></div>
-  <div class="frame rv">${shot('wf-caught.webp', 'Screen or photo held up to the camera, caught', 1034, 492)}</div>
+<section class="hero dark"><div class="wrap hx">
+  <div class="hx-t"><h1>Attendance you can show an auditor.</h1>
+    <p class="lead">For people on trains, at stations, on sites and on the track, where a signed register proves nothing.</p>
+    <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Workforce">Book a demo</a><a class="btn btn-s btn-lg" href="#watch">Watch 3 minutes</a></div></div>
+  <img src="/assets/shots/wf-phones.webp" alt="Two screens of the Munimo app: a supervisor’s home with the attendance kiosk, and Duties at my site listing train runs and their crews" width="1200" height="1010" fetchpriority="high">
 </div></section>
 
-<section class="sec"><div class="wrap split rev">
-  <div class="rv"><span class="eyebrow">For supervisors</span><h2>One phone. <em>The whole crew.</em></h2>
-    <ul class="ticks">
-      <li><b>Kiosk mode:</b> scan each man in, scan him out. Seconds per person.</li>
-      <li><b>Train supervisors</b> start and end their crew by face, on the platform.</li>
-      <li><b>Random re-checks</b> during the shift, rung as a full-screen alarm.</li>
-      <li><b>Enrol on the spot:</b> name, face, daily pay — code in seconds.</li>
-    </ul></div>
-  <div class="frame rv">${shot('wf-maps.webp', 'Worker record and site fence map', 1200, 572)}</div>
+<section class="sec chap mist"><div class="wrap">
+  ${top('The whole company, the moment you open it.', 'Who is on duty, where each train is, what today costs, and the few things that need your answer. Clean duties settle themselves.')}
+  ${screen('wf-dashboard', 'The Workforce Dashboard: 171 of 321 people on duty, wages today, the live railway map with 12 trains, and wages by site and day')}
+  <p class="cap">${SAMPLE}</p>
 </div></section>
 
-<section class="sec"><div class="wrap split">
-  <div class="rv"><span class="eyebrow">For the office</span><h2>Only what <em>needs you.</em></h2>
-    <ul class="ticks">
-      <li><b>Live board:</b> every train run and site, with crew, cost and risk.</li>
-      <li><b>Needs you:</b> only duties with a real question. Clean ones settle themselves.</li>
-      <li><b>Pay by the train’s own days</b> — late trains answered once, for the whole run.</li>
-      <li><b>Payroll:</b> slips, EPF/ESI, the bank file and site sheets, from proven duty.</li>
-      <li><b>Reports</b> on cost, flags and who causes problems — Excel and PDF.</li>
-    </ul></div>
-  <div class="frame rv">${shot('wf-office.webp', 'Office dashboard: train runs with supervisor, crew and cost', 1100, 1249, ' style="max-height:520px;object-fit:cover;object-position:top;width:100%"')}</div>
+<section class="sec chap"><div class="wrap">
+  ${top('Every train run, one line.', 'Crew, cost, where it was last seen, and whether it is late. Pay follows the days the train’s own timetable takes.')}
+  ${screen('wf-duties', 'The Duties page: train runs with supervisor, crew, cost and where each train was last seen')}
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="head center rv"><h2>Built for the work you <em>actually</em> do.</h2></div>
-  <div class="bento">
-    <div class="card rv">${ic('train')}<h3>Bedroll & on-train cleaning</h3><p>Boarding to destination, by GPS and the train’s route. Pay by the days the train ran.</p></div>
-    <div class="card rv">${ic('pin')}<h3>Stations & sanitation</h3><p>Shifts inside the station fence, random face checks, round-the-clock posts.</p></div>
-    <div class="card rv">${ic('users')}<h3>Construction & workshops</h3><p>Site fences approved by you, kiosk crews, night shifts, re-checks.</p></div>
-    <div class="card rv">${ic('sync')}<h3>Track patrol</h3><p>Walked on the mapped rail section, with face and trail.</p></div>
-    <div class="card rv">${ic('bell')}<h3>Phones that cannot be tracked</h3><p>A list of whose Location, alarms or battery settings are off, and what to fix.</p></div>
-    <div class="card rv">${ic('rupee')}<h3>Leave & salaried staff</h3><p>Approve leave, record a duty by hand, deduct days not worked — your rules.</p></div>
-  </div>
+<section class="sec chap mist"><div class="wrap">
+  ${top('What do I still owe this month?', 'Payroll opens with that one figure. Then four steps: fix, check, pay, slips. EPF, ESI, overtime, leave and the bank file are part of it.')}
+  ${screen('wf-payroll', 'The Payroll page: 11,28,000 rupees still to pay, 9,94,040 already paid, and one duty waiting for an answer')}
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec dark"><div class="wrap">
+  <div class="head"><h2>They tried. The phone said no.</h2><p class="lead">Photos and screens held up in place of a face, from a live contract. Blurred here; your office sees them clearly, with the name.</p></div>
+  ${caught}
+</div></section>
+
+<section class="sec"><div class="wrap faq-w"><h2>Set to the way your work runs.</h2>
+  ${list([
+    ['Bedroll and on-train cleaning', 'Boarding to destination by GPS and the train’s own route. Paid by the days the train ran.'],
+    ['Stations and sanitation', 'Shifts inside the station fence, random face checks, posts that run round the clock.'],
+    ['Construction and workshops', 'Fences you approve, any shape. One supervisor phone for the crew. Night shifts.'],
+    ['Track patrol', 'Walked on the mapped rail section, with the face and the trail.'],
+    ['Security, housekeeping, offices', 'Fixed posts at the client’s place, and a register for the client’s bill.'],
+    ['Supervisors', 'They mark, re-check, enrol and end a crew’s duty by face. A phone whose Location is off is rung.'],
+  ])}
+</div></section>
+
+<section class="sec dark" id="watch"><div class="wrap">
+  <div class="head"><h2>See it work, then decide.</h2><p class="lead">First the film. Then the real product: a worker’s phone and the office side by side.</p></div>
+  <div class="films">${film}${reel}</div><p class="cap">${REAL}</p>
+</div></section>
+
+<section class="sec mist"><div class="wrap">
   <div class="head"><h2>What else is on the market.</h2><p class="lead">Four kinds of product contractors already use. Each does part of the job.</p></div>
   ${compare}
 </div></section>
-<section class="sec"><div class="wrap" style="max-width:820px">
-  <div class="head rv"><h2>Questions contractors <em>ask</em></h2></div>
-  ${faq(WF_FAQ)}
-</div></section>
+<section class="sec"><div class="wrap faq-w"><h2>Questions contractors ask</h2>${faq(WF_FAQ)}</div></section>
 ${cta()}`,
 };
 
-/* ═══ KHATA ════════════════════════════════════════════════════════════ */
-const khata = {
-  meta: { path: 'cash-book.html', title: 'Munimo Khata — the site cash book on your phone',
-    desc: 'Money in, money out, per site, on the phone. Daily balance, petty cash, labour payments and supplier advances — without a spreadsheet.', schema: [KH_APP] },
+/* ═══ MUNIMO AI ════════════════════════════════════════════════════════ */
+const AI_FAQ = [
+  ['What does Munimo AI cost?', 'It comes inside Munimo Workforce and Munimo Khata. There is no charge per question.'],
+  ['Does my data go to ChatGPT or another AI company?', 'No. Munimo AI runs on our own server, or on yours if you keep Munimo there. The figures are counted by Munimo itself, from your own records.'],
+  ['Which languages does it understand?', 'English, Hindi written in English letters, and both mixed in one line. It answers the way you ask.'],
+  ['Can it change something by mistake?', 'It shows a card first. Nothing is saved, paid or ended until a person presses the button, and that person needs the same rights as for doing it by hand.'],
+  ['What if it does not understand me?', 'It asks back. When you pick what you meant, it remembers that for your office.'],
+  ['Can we have Munimo AI for our own software?', 'Ask us. We can teach it the words and records of another system as a custom project.'],
+];
+const ai = {
+  meta: { path: 'munimo-ai.html', title: 'Munimo AI: ask your attendance, wages and cash book',
+    desc: 'Ask your own records in Hindi, Hinglish or English. Munimo AI answers with the figure, opens the page and makes the Excel. No data goes to an outside AI company.', schema: [AI_APP, faqLd(AI_FAQ)] },
   body: `
-<section class="hero"><div class="wrap split">
-  <div><span class="eyebrow">Munimo Khata</span><h1 style="margin:14px 0 16px;font-size:clamp(48px,6.4vw,92px)" data-split>The cash book, <em>in your pocket.</em></h1>
-    <p class="lead">Every rupee in and out, per site, the moment it moves.</p>
-    <ul class="ticks"><li><b>Cash in / cash out</b> in two taps.</li><li><b>Per site, per person</b> — petty cash, labour, suppliers.</li><li><b>Daily balance</b> that matches the cash in hand.</li><li><b>Grows into ConstructPro</b> when you need GST and bills.</li></ul>
-    <div class="acts" style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap"><a class="btn btn-p btn-lg" href="/contact.html?p=Khata">Get Khata <span class="ar"></span></a><a class="btn btn-s btn-lg" href="/pricing.html">Pricing</a></div></div>
-  <div style="display:flex;gap:16px;justify-content:center;align-items:flex-start">
-    <div class="frame rv" style="max-width:290px">${shot('phone-home.webp', 'Khata on the phone: today’s balance, cash in and out', 645, 1350, ' loading="eager"')}</div>
-    <div class="frame rv" style="max-width:290px;margin-top:48px">${shot('cashbook.webp', 'Khata cash book entries', 420, 880)}</div>
-  </div>
+<section class="hero dark c-ai"><div class="wrap">
+  <h1>Just ask.</h1>
+  <p class="lead">Your attendance, wages and cash book answer in the words you use. Press a question and see what Munimo AI said.</p>
+  <div style="margin-top:clamp(30px,4vw,56px)">${ask}</div>
+  <p class="cap">Real answers, word for word, from a made-up company.</p>
 </div></section>
-${cta('Close every day <em>to the rupee.</em>')}`,
+
+<section class="sec chap mist"><div class="wrap">
+  ${top('Or let it do the clicking.', '“December ka attendance register excel me nikalo.” It goes to the page, sets the dates, and the Excel is in your downloads. You watch, and Stop is always there.', btn('/contact.html?p=Munimo%20AI', 'See it live'))}
+  ${walk}
+  <p class="cap">An 11-second recording of the real product, at its real speed, on a made-up company.</p>
+</div></section>
+
+<section class="sec"><div class="wrap faq-w"><h2>Things people ask it.</h2>
+  ${list([
+    ['Who and where', 'Who is on duty now. Who did not come today. Which train is late.'],
+    ['Wages', 'What each site cost in December. How many duties a worker did. What one train’s crew cost.'],
+    ['Money', 'How much went on cement. Which site burns the diesel. What is in the bank.'],
+    ['Side by side', 'This month against last month. Every site in one list, dearest first.'],
+    ['Do it for me', 'Write the entry. Open the page with the filters set. Make the register in Excel or PDF.'],
+  ])}
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+  <div class="head"><h2>It works in your office, by your rules.</h2></div>
+  ${facts([['It sees what you may see', 'A person who cannot open Payroll gets no wages from the AI either.'], ['The computer counts', 'Every figure is the page’s own figure. The AI never makes one up.'], ['You press, then it happens', 'Entries, leave and ending a duty wait on a card for your button.'], ['It learns your words', 'Show it once what you meant. The next time it knows.'], ['It runs at home', 'On our server or on yours. Your questions are not sold and train nobody else’s AI.'], ['No meter', 'You are not charged by the question. The price of the plan stays the same.']])}
+</div></section>
+
+<section class="sec mist"><div class="wrap faq-w"><h2>Straight answers.</h2>${faq(AI_FAQ)}</div></section>
+${cta('Ask it about your own work.', 'A 20-minute call with the real product open. You ask, it answers.')}`,
+};
+
+/* ═══ KHATA ════════════════════════════════════════════════════════════ */
+const KH_FAQ = [
+  ['Is Khata an app or a website?', 'It opens in the browser, on a phone and on a computer, and shows the same book on both.'],
+  ['Can two people write in the same book?', 'Yes, each with their own login. Every entry’s number carries the initials of whoever made it.'],
+  ['Does it work with Munimo Workforce?', 'Yes. Both sit behind one login, and you move from one to the other with one press.'],
+  ['What if I need GST and bills later?', 'That is ConstructPro. Your cash book comes along.'],
+];
+const khata = {
+  meta: { path: 'cash-book.html', title: 'Munimo Khata: the site cash book on your phone',
+    desc: 'Every rupee in and out, by site, person and head. Type an entry in one line, match the bank statement, count the cash and close the month. On the phone and the computer.', schema: [KH_APP, faqLd(KH_FAQ)] },
+  body: `
+<section class="hero dark c-kh"><div class="wrap hx">
+  <div class="hx-t"><h1>The lal khata, on your phone.</h1>
+    <p class="lead">Every rupee in and out, by site, by person, by head. Written the moment it moves.</p>
+    <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Khata">Get Khata</a><a class="btn btn-s btn-lg" href="/pricing.html">Pricing</a></div></div>
+  <div style="display:flex;gap:18px;justify-content:center;align-items:flex-start">${phoneShot('kh-book-n', 'The cash book on a phone: balances on top, one line to type an entry, and the entries of the day')}<div style="margin-top:52px;flex:0 1 270px;min-width:0">${phoneShot('kh-dash-n', 'The cash book’s dashboard on a phone: balance, money in and money out')}</div></div>
+</div></section>
+${stitch}
+
+<section class="sec chap"><div class="wrap">
+  ${top('Write it the way you say it.', '“Pintu vehicle 500 ka diesel from SBI.” One line, and the head, the name, the amount and the account are filled in.')}
+  ${screen('kh-book', 'The cash book on a computer: accounts and balances on top, the entry line, and each entry with its site, head and running balance')}
+  <p class="cap">${SAMPLE}</p>
+</div></section>
+
+<section class="sec mist"><div class="wrap faq-w"><h2>Closed to the rupee.</h2>
+  ${list([
+    ['Match the bank statement', 'Give it the bank’s file. It pairs line by line and shows what is left over on either side.'],
+    ['Count the cash', 'Type what is in the drawer tonight. The difference is there at once.'],
+    ['Close the month', 'A closed month stays closed. Old entries cannot be changed quietly.'],
+    ['Rent and salaries repeat', 'Monthly entries come up by themselves and wait for your yes.'],
+    ['Cheques and vouchers', 'A cheque waits in its own list until you mark it passed. Any entry prints as a voucher.'],
+    ['Ask it', 'Munimo AI is inside: “diesel kis site pe zyada gaya”.'],
+  ])}
+</div></section>
+
+<section class="sec chap"><div class="wrap">
+  ${top('Where did it all go?', 'Money in, money out and the balance, by month, by site and by head.')}
+  ${screen('kh-dash', 'The cash book’s dashboard: balance, money in, money out and the trend')}
+</div></section>
+<section class="sec mist"><div class="wrap faq-w"><h2>Before you ask.</h2>${faq(KH_FAQ)}</div></section>
+${cta('Close every day to the rupee.', 'A 20-minute call with the real book open, on your kind of entries.')}`,
 };
 
 /* ═══ CONSTRUCTPRO ═════════════════════════════════════════════════════ */
+const cpShot = (f, alt, eager) => `<figure class="shot crop"><img src="/assets/p/${f}.webp" alt="${esc(alt)}" width="1500" height="956" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`;
 const erp = {
-  meta: { path: 'full-erp.html', title: 'Munimo ConstructPro — contractor ERP: RA bills, GST, TDS',
+  meta: { path: 'full-erp.html', title: 'Munimo ConstructPro: contractor ERP for RA bills, GST and TDS',
     desc: 'Running-account bills, retention, GST returns, TDS 194C, purchases, stock, subcontractors and site-wise P&L in one system built for Indian contractors.', schema: [CP_APP] },
   body: `
-<section class="hero center"><div class="wrap">
-  <span class="eyebrow">Munimo ConstructPro</span>
-  <h1 data-split>Your whole business, <em>one ledger.</em></h1>
-  <p class="lead">RA bills, GST, TDS, purchases, stock, subcontractors and the P&amp;L of every site — and Workforce payroll flows straight in.</p>
-  <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=ConstructPro">Book a demo <span class="ar"></span></a><a class="btn btn-s btn-lg" href="/pricing.html#erp">See pricing</a></div>
-  <div class="shot-hero"><div class="frame">${shot('sites.webp', 'ConstructPro: sites with budget, spend and margin', 1500, 900, ' loading="eager"')}</div></div>
+<section class="hero c-cp"><div class="wrap">
+  <h1>Which site makes money?</h1>
+  <p class="lead">RA bills, GST, TDS, purchases, stock, subcontractors and the profit of every site, in one book.</p>
+  <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=ConstructPro">Book a demo</a><a class="btn btn-s btn-lg" href="/pricing.html#erp">See pricing</a></div>
+  <div style="margin-top:clamp(34px,5vw,68px)">${cpShot('cp-invoices', 'ConstructPro sales invoices: invoiced, collected and outstanding, client by client', true)}</div>
+  <p class="cap">Real screens from the product, with sample data.</p>
 </div></section>
-<section class="sec"><div class="wrap">
-  <div class="bento">
-    <div class="card w3 rv">${ic('doc')}<h3>Invoices & RA bills</h3><p>Running-account bills, retention money, receivables by client.</p><div class="img">${shot('invoices.webp', 'Invoices', 1500, 900)}</div></div>
-    <div class="card w3 rv">${ic('rupee')}<h3>GST, ready to file</h3><p>GSTR-1 and 3B in GSTN JSON and Excel. TDS 194C worked out.</p><div class="img">${shot('gst.webp', 'GST returns', 1500, 900)}</div></div>
-    <div class="card w3 rv">${ic('users')}<h3>Labour & muster rolls</h3><p>Daily labour, statutory muster rolls, advances.</p><div class="img">${shot('muster.webp', 'Muster roll', 1500, 900)}</div></div>
-    <div class="card w3 rv">${ic('chart')}<h3>Reports & cash flow</h3><p>Site P&amp;L, cash flow and what changed this month.</p><div class="img">${shot('reports.webp', 'Reports', 1500, 900)}</div></div>
-  </div>
-  <p class="cap center">Real screens from the product, with sample data.</p>
+
+<section class="sec chap"><div class="wrap">
+  ${top('GST, worked out while you bill.', 'GSTR-1 and 3B come from the invoices and purchases you already entered. Send the portal’s own JSON, or Excel to your CA.')}
+  <div class="two"><div>${cpShot('cp-gst', 'GSTR-1 in ConstructPro: ten invoices with taxable value, CGST, SGST and IGST')}<p class="cap">GSTR-1, invoice by invoice.</p></div><div>${cpShot('cp-gst3b', 'GSTR-3B in ConstructPro: output tax, input credit and net GST payable')}<p class="cap">GSTR-3B, down to what is payable.</p></div></div>
 </div></section>
-${cta('Bill on time. <em>File on time.</em>')}`,
+
+<section class="sec mist"><div class="wrap split">
+  <div><h2>What needs you today.</h2><p class="lead" style="margin-top:20px">Bills past their date, payments to make, money to collect. The first page says it before anybody calls.</p></div>
+  <figure class="shot port"><img src="/assets/p/cp-today.webp" alt="ConstructPro’s Today page: in the bank, to collect, to pay, and what is overdue" width="1210" height="1341" loading="lazy" decoding="async"></figure>
+</div></section>
+
+<section class="sec"><div class="wrap faq-w"><h2>The contractor’s whole office.</h2>
+  ${list([
+    ['RA bills and retention', 'Running-account bills, retention money and what each client still owes.'],
+    ['GST and TDS', 'GSTR-1 and 3B, input credit, TDS 194C and its challans.'],
+    ['Purchases and stock', 'Purchase orders, vendor bills and material by site.'],
+    ['Subcontractors', 'Their work, their bills, their TDS.'],
+    ['Labour', 'Muster rolls, wages and advances.'],
+    ['Profit by site', 'Revenue, material, labour and what is left, site against site.'],
+  ])}
+</div></section>
+${cta('Bill on time. File on time.', 'A 20-minute call with the real product open, on your kind of bills.')}`,
+};
+
+/* ═══ MUNIMO HAND ══════════════════════════════════════════════════════ */
+const HAND_FAQ = [
+  ['Can I buy it today?', 'No. We use it ourselves and are opening it to a few people by invitation. Ask, and we call you.'],
+  ['Which phones?', 'Android 11 and newer. iPhones do not allow an app to work other apps.'],
+  ['What is the brain behind it?', 'Today it is Claude, an AI by Anthropic, under our own account. Munimo Hand is made by us; Anthropic has no part in it.'],
+  ['Is it on the Play Store?', 'No. Google does not accept apps there that plan and press by themselves in other apps. Our plan for companies is their own office phones, with fixed jobs set in advance.'],
+  ['What can it never do?', 'Open bank and payment apps, read or write a password, read SMS, or change the phone’s settings. If it is not on the card, it is not pressed.'],
+  ['Does somebody see my screen?', 'It works only while a job runs, and only in the apps on the card. Our server keeps no picture of your screen.'],
+];
+const hand = {
+  meta: { path: 'munimo-hand.html', title: 'Munimo Hand: an app that does the work on your phone',
+    desc: 'Tell Munimo Hand the job and press Start once. It opens the apps on its card, types and presses by itself, and tells you the whole story. Early access by invitation.', schema: [HAND_APP, faqLd(HAND_FAQ)] },
+  body: `
+<section class="hero dark c-hand"><div class="wrap hx">
+  <div class="hx-t"><h1>One Start. It does the rest.</h1>
+    <p class="lead">Uploading, renaming, posting, filling the same form again. Munimo Hand does it on your own phone, in the apps you already use.</p>
+    <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Munimo%20Hand">Ask for early access</a></div>
+    <p class="cap">Not on sale yet. Press Start on the phone to see a job it did for us.</p></div>
+  ${job}
+</div></section>
+
+<section class="sec mist"><div class="wrap faq-w"><h2>One job, start to end.</h2>
+  <ol class="list">
+    <li><h3>You say it</h3><p>Write or speak: “Put these four films on YouTube, one every day at midnight.”</p></li>
+    <li><h3>It shows its card</h3><p>Which apps it will touch, and which buttons it may press. This is the only question it asks.</p></li>
+    <li><h3>It works</h3><p>It opens, types, scrolls and presses. A red STOP stays on the screen the whole time.</p></li>
+    <li><h3>You sign in, when it comes to that</h3><p>It hands the phone back to you, waits, and goes on when you are in.</p></li>
+    <li><h3>It tells the story</h3><p>Every step it took, and what it did not do and why. Then it goes to sleep until the next job.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+  <div class="head"><h2>Closed doors, for good.</h2><p class="lead">An app that can press buttons must have places it cannot go. These are built in, and no job opens them.</p></div>
+  ${facts([['Money', 'Bank apps, UPI apps and payment pages.'], ['Passwords and codes', 'It neither reads nor writes them. SMS is closed too.'], ['Your phone’s settings', 'And the questions the phone itself asks you.'], ['Anything off the card', 'Send, delete, publish: pressed only if the card said so before you pressed Start.']])}
+</div></section>
+
+<section class="sec"><div class="wrap faq-w"><h2>What it is meant for.</h2>
+  ${list([
+    ['The office phone', 'The daily work that lives only in apps: uploads, listings, renaming, filling the same form again.'],
+    ['The owner’s phone', 'The ten small things that eat an hour in the evening.'],
+    ['Company phones, later', 'Fixed jobs, set in advance by the office, on phones the company owns.'],
+  ])}
+</div></section>
+<section class="sec mist"><div class="wrap faq-w"><h2>Honest answers.</h2>${faq(HAND_FAQ)}</div></section>
+<section class="cta"><div class="wrap cta-in"><div><h2>Which job would you give it?</h2><p class="lead">Tell us in one line. We pick the first users by the jobs they bring.</p></div><div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Munimo%20Hand">Ask for early access</a></div></div></section>`,
 };
 
 /* ═══ PRICING ══════════════════════════════════════════════════════════ */
@@ -350,7 +393,7 @@ const pricing = {
   meta: { path: 'pricing.html', title: 'Munimo pricing — Workforce from ₹6,500 a month',
     desc: 'Move one slider to your number of workers and see your Munimo price, with GST. Pay monthly, yearly or buy the licence once.', schema: [WF_APP, CP_APP, faqLd(TERMS)] },
   body: `
-<section class="hero center" style="padding-bottom:30px"><div class="wrap">
+<section class="hero dark center" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap">
   <span class="eyebrow">Pricing</span><h1 data-split>Your price. <em>No maths.</em></h1>
   <p class="lead">Move the slider to your number of workers. That’s it.</p>
 </div></section>
@@ -359,12 +402,12 @@ const pricing = {
   <p class="cap center">Munimo Workforce. Prices exclude 18% GST; the line under each price includes it.</p>
 </div></section>
 <section class="sec-tight" id="erp"><div class="wrap">
-  <div class="head center"><span class="eyebrow">Munimo ConstructPro</span><h2 class="rv" style="font-size:clamp(32px,4vw,52px)">Bills, GST and site P&amp;L. <em>Three sizes.</em></h2></div>
+  <div class="head center"><span class="eyebrow">Munimo ConstructPro</span><h2 style="font-size:clamp(32px,4vw,52px)">Bills, GST and site P&amp;L. <em>Three sizes.</em></h2></div>
   <div class="plans">${CONSTRUCTPRO.map((p, i) => `<div class="card plan rv${i === 1 ? ' pop' : ''}">${i === 1 ? '<span class="badge">Most chosen</span>' : ''}<h3>${esc(p.name)}</h3><span class="band">${esc(p.band)}</span>
     <span class="amt">${inr(p.monthly)}<small>/month</small></span><span class="tot">${inr(p.monthly * 1.18)} with GST</span>
     <ul><li>Or buy once: ${inr(p.licence)}</li><li>Setup ${inr(p.setup)}, one time</li><li>RA bills, GST, TDS, site P&amp;L</li></ul>
     <a class="btn ${i === 1 ? 'btn-p' : 'btn-s'}" href="/contact.html?p=ConstructPro">Choose this</a></div>`).join('')}</div>
-  <p class="center muted" style="margin-top:18px;font-size:15px">Take Workforce and ConstructPro together: <b style="color:var(--go)">25% off ConstructPro</b>.</p>
+  <p class="center muted" style="margin-top:18px;font-size:15px">Take Workforce and ConstructPro together: <b>25% off ConstructPro</b>.</p>
 </div></section>
 <section class="sec-tight"><div class="wrap" style="max-width:860px">
   <h2 style="font-size:28px;margin-bottom:14px">Add-ons</h2>
@@ -379,16 +422,16 @@ const custom = {
   meta: { path: 'custom-software.html', title: 'Custom software by Awdhex Technologies',
     desc: 'Software built around how your business works — clinics, schools, HR firms, retailers and contractors. Changes in days, with AMC included.', schema: [{ '@type': 'Service', name: 'Custom software development', provider: ORG, areaServed: 'IN', serviceType: 'Custom business software' }] },
   body: `
-<section class="hero center"><div class="wrap">
+<section class="hero dark center"><div class="wrap">
   <span class="eyebrow">Custom software · Awdhex Technologies</span>
   <h1 data-split>Built around how you <em>actually</em> work.</h1>
   <p class="lead">The team behind Munimo also builds software to order — for clinics, schools, HR firms and retailers. Your process, not a template.</p>
-  <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Custom%20software">Tell us what you need <span class="ar"></span></a></div>
+  <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html?p=Custom%20software">Tell us what you need</a></div>
 </div></section>
-<section class="sec-tight"><div class="wrap"><div class="steps">
-  <div class="card rv"><h3>A call, not a form</h3><p>We sit with the people who will use it and write down how the day really goes.</p></div>
-  <div class="card rv"><h3>Working screens in weeks</h3><p>You use it early. Changes land in days, not after a change request.</p></div>
-  <div class="card rv"><h3>Yours to keep</h3><p>Your data, your server if you want it, and AMC that actually fixes things.</p></div>
+<section class="sec-tight"><div class="wrap"><div class="steps3">
+  <div class="card"><h3>A call, not a form</h3><p>We sit with the people who will use it and write down how the day really goes.</p></div>
+  <div class="card"><h3>Working screens in weeks</h3><p>You use it early. Changes land in days, not after a change request.</p></div>
+  <div class="card"><h3>Yours to keep</h3><p>Your data, your server if you want it, and AMC that actually fixes things.</p></div>
 </div></div></section>
 <section class="sec-tight"><div class="wrap"><div class="scroller">${CLIENTS.filter((c) => c.sector !== 'Railway contracts').map(quoteCard).join('')}</div></div></section>
 ${cta('Nobody’s software <em>fits?</em>', 'Tell us in a 20-minute call. We will say honestly whether we can build it.')}`,
@@ -399,19 +442,19 @@ const clients = {
   meta: { path: 'clients.html', title: 'Munimo customers — what they say',
     desc: 'Railway contractors, clinics, schools, HR firms and retailers on software from Awdhex Technologies.', schema: CLIENTS.map((c) => ({ '@type': 'Review', itemReviewed: ORG, reviewRating: { '@type': 'Rating', ratingValue: c.rating || 5, bestRating: 5 }, author: { '@type': 'Person', name: c.name }, reviewBody: c.quote })) },
   body: `
-<section class="hero center" style="padding-bottom:0"><div class="wrap"><span class="eyebrow">Customers</span><h1 data-split>Real customers. <em>Their words.</em></h1><p class="lead">Named with their permission.</p></div></section>
+<section class="hero dark center" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap"><span class="eyebrow">Customers</span><h1 data-split>Real customers. <em>Their words.</em></h1><p class="lead">Named with their permission.</p></div></section>
 <section class="sec-tight"><div class="wrap">
-  <div class="card rv" style="padding:clamp(28px,5vw,56px);margin-bottom:16px"><p class="feat-q">“${esc(CLIENTS[0].quote)}”</p>
+  <div class="card" style="padding:clamp(28px,5vw,56px);margin-bottom:16px"><p class="feat-q">“${esc(CLIENTS[0].quote)}”</p>
     <div class="who" style="margin-top:22px"><i>${CLIENTS[0].initials}</i><div><b>${esc(CLIENTS[0].name)}</b><span>${esc(CLIENTS[0].role)}, ${esc(CLIENTS[0].sector)}</span></div></div>
     <p class="muted" style="margin-top:18px;font-size:15px">${esc(CLIENTS[0].built)}</p></div>
-  <div class="bento">${CLIENTS.slice(1).map((c) => quoteCard(c).replace('class="card quote"', 'class="card quote w3 rv"')).join('')}</div>
+  <div class="bento">${CLIENTS.slice(1).map((c) => quoteCard(c).replace('class="card quote"', 'class="card quote w3"')).join('')}</div>
 </div></section>
 ${cta()}`,
 };
 
 /* ═══ CONTACT ══════════════════════════════════════════════════════════ */
 const contact = {
-  meta: { path: 'contact.html', title: 'Book a demo — Munimo', desc: 'Book a 20-minute demo of Munimo Workforce, Khata or ConstructPro. We call back within one working day.', schema: [{ '@type': 'ContactPage', name: 'Book a demo', about: ORG }] },
+  meta: { path: 'contact.html', title: 'Book a demo — Munimo', desc: 'Book a 20-minute demo of Munimo Workforce, Munimo AI, Khata or ConstructPro, or ask for early access to Munimo Hand. We call back within one working day.', schema: [{ '@type': 'ContactPage', name: 'Book a demo', about: ORG }] },
   body: `
 <section class="hero" style="padding-bottom:clamp(48px,8vw,96px)"><div class="wrap split" style="align-items:start">
   <div><span class="eyebrow">Book a demo</span><h1 style="margin:14px 0 16px;font-size:clamp(48px,6.4vw,92px)" data-split>See it on your <em>own</em> duties.</h1>
@@ -459,5 +502,5 @@ const hello = {
 </div></section>`,
 };
 
-export const PAGES = [home, wf, khata, erp, pricing, custom, clients, contact, hello];
+export const PAGES = [home, wf, ai, khata, erp, hand, pricing, custom, clients, contact, hello];
 export const REDIRECTS = { 'ownership.html': 'pricing.html', 'software.html': '', 'engines.html': 'custom-software.html', 'legacy-vs-custom.html': 'custom-software.html', 'clinic-erp.html': 'custom-software.html', 'school-erp.html': 'custom-software.html', 'mobile-app.html': 'workforce.html' };
