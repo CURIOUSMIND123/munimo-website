@@ -15,6 +15,9 @@ node build/build.mjs      # rewrites every page, the redirects, sitemap.xml and 
 | --- | --- |
 | Header, footer, the enquiry form, the call-to-action band | `build/site.mjs` |
 | Any page's words or screens | `build/pages.mjs` |
+| The opening map's words, the Munimo AI questions, the Munimo Hand replay | `build/pieces.mjs` |
+| The trains and sites on the opening map | `build/stage.mjs` (makes `assets/stage.json`), drawn by `assets/stage.js` |
+| The small pages behind our posts (`/s/…`) | `build/share.mjs`, run it after `build.mjs` |
 | Guides (one search question per page) | `build/guides.mjs` |
 | Facts for AI assistants (`llms.txt`) | `build/llms.mjs` (built from the same prices) |
 | Prices | `build/pricing-data.mjs` |
