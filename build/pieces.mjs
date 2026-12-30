@@ -18,7 +18,7 @@ export const opener = (words) => `<section class="op dark" data-loop>
   <div class="wrap op-in"><div class="op-t">${words}</div>
     <div class="op-p"><div class="real"><video data-src="/assets/video/app.mp4" poster="/assets/video/app.webp" width="480" height="1018" muted loop playsinline preload="none" aria-label="Recording of the Munimo app: a supervisor starts a worker’s train duty by face, then a photo held up to the camera is refused"></video></div>
       <p class="cue" data-cue='${JSON.stringify(CUES)}'>${CUES[2][1]}</p></div></div>
-  <div class="op-f"><div class="wrap"><ul><li><b>440+</b> people on one live railway contract</li><li><b>410+</b> trains with their timetable inside</li><li><b>No signal?</b> The duty is kept and sent later</li><li><b>4 languages</b> in the app</li></ul><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div></div>
+  <div class="op-f"><div class="wrap"><ul><li><b>440+</b> people on one live railway contract</li><li><b>330+</b> trains with their timetable inside</li><li><b>No signal?</b> The duty is kept and sent later</li><li><b>4 languages</b> in the app</li></ul><button class="btn btn-s" type="button" data-loop-toggle>Pause</button></div></div>
 </section>`;
 
 /* ── who is it for: press what you do and the picture, the trouble and the answer change ── */

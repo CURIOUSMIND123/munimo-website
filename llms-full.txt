@@ -15,7 +15,7 @@ Contact: +91 95999 42248 · hello@munimo.online · WhatsApp +91 95999 42248 · J
 
 ## Key facts about Munimo Workforce
 - Face check on the phone with a blink; photos and screens held up to the camera are detected and sent to the office with the picture.
-- GPS at the start and end: a train duty is checked against the train's own route and timetable (410+ trains built in); stations and sites use fences.
+- GPS at the start and end: a train duty is checked against the train's own route and timetable (330+ trains built in); stations and sites use fences.
 - One supervisor phone can mark a whole crew by face (kiosk mode); train supervisors start and end their crew on the platform.
 - Works offline: everything is saved on the phone and sent when the network returns.
 - Languages: English, Hindi, Bengali, Assamese.
