@@ -36,31 +36,31 @@
   "d": "2026-12-28"
  },
  "security-guard-attendance.html": {
-  "h": "f619b8983986",
+  "h": "0712e5920649",
   "d": "2026-12-30"
  },
  "housekeeping-staff-attendance.html": {
-  "h": "6024802085ab",
+  "h": "5663472ea8d4",
   "d": "2026-12-30"
  },
  "railway-obhs-attendance.html": {
-  "h": "17a8f3ddb7de",
+  "h": "bfd7e31b7510",
   "d": "2026-12-30"
  },
  "railway-tender-gps-face-attendance.html": {
-  "h": "08103a9c66b1",
+  "h": "718432593837",
   "d": "2026-12-30"
  },
  "stop-proxy-attendance.html": {
-  "h": "5862ac19d517",
+  "h": "a54c58c76689",
   "d": "2026-12-30"
  },
  "construction-site-attendance.html": {
-  "h": "ca908d2da209",
+  "h": "37c39eaf871b",
   "d": "2026-12-30"
  },
  "contract-labour-payroll.html": {
-  "h": "161def948abc",
+  "h": "adffb539da5c",
   "d": "2026-12-30"
  },
  "s/photo.html": {
@@ -224,7 +224,7 @@
   "d": "2026-12-30"
  },
  "bedroll-linen-tenders.html": {
-  "h": "4234c5ae97c3",
+  "h": "4f3da034006d",
   "d": "2026-12-30"
  },
  "railway-coach-cleaning-tenders.html": {
@@ -461,6 +461,10 @@
  },
  "whats-new.html": {
   "h": "3bd7c14d09f8",
+  "d": "2026-12-30"
+ },
+ "missing-railway-linen-contractor.html": {
+  "h": "f42a5971b336",
   "d": "2026-12-30"
  }
 }

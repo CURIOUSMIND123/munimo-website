@@ -8,7 +8,7 @@ import { SLABS } from './pricing-data.mjs';
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const ORG = { '@id': SITE.domain + '/#org' };
 
-const PIC = { 'security-guard-attendance.html': 'guards', 'housekeeping-staff-attendance.html': 'mop', 'railway-obhs-attendance.html': 'coach', 'railway-tender-gps-face-attendance.html': 'station', 'stop-proxy-attendance.html': 'workshop', 'construction-site-attendance.html': 'site', 'contract-labour-payroll.html': 'workshop', 'shramik-kalyan-portal.html': 'tracks', 'hrms-for-contractors.html': 'workshop' };
+const PIC = { 'security-guard-attendance.html': 'guards', 'housekeeping-staff-attendance.html': 'mop', 'railway-obhs-attendance.html': 'coach', 'railway-tender-gps-face-attendance.html': 'station', 'stop-proxy-attendance.html': 'workshop', 'construction-site-attendance.html': 'site', 'contract-labour-payroll.html': 'workshop', 'shramik-kalyan-portal.html': 'tracks', 'hrms-for-contractors.html': 'workshop', 'missing-railway-linen-contractor.html': 'coach' };
 const out = (u, t) => `<a class="link" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 function guide({ path, title, desc, q, answer, sections, faqs, related, since = '2026-12-16' }) {
   const url = SITE.domain + '/' + path;
@@ -43,6 +43,7 @@ const ALL = [
   ['contract-labour-payroll.html', 'Payroll for contract labour'],
   ['hrms-for-contractors.html', 'HRMS for contractors'],
   ['shramik-kalyan-portal.html', 'The Shramik Kalyan portal, month by month'],
+  ['missing-railway-linen-contractor.html', 'Missing railway linen: who pays'],
 ];
 const rel = (p) => ALL.filter(([h]) => h !== p);
 
@@ -279,6 +280,48 @@ export const GUIDES = [
       ['Do workers see it?', 'The clause says the details stand in the public domain, and the ministry says the system can send workers an SMS about wages paid.'],
     ],
     related: [['how-to-apply-railway-tender.html', 'How to read a railway tender, and apply'], ['tenders.html', 'Railway tenders open now'], ...rel('shramik-kalyan-portal.html').slice(0, 2), ['contract-labour-payroll.html', 'Payroll for contract labour']],
+  }),
+  guide({
+    path: 'missing-railway-linen-contractor.html', since: '2026-12-30',
+    title: 'Missing railway linen: the ₹2,000 fine and the contractor’s bill',
+    desc: 'Parliament passed a ₹2,000 fine for passengers who take railway linen. What it changes for linen and OBHS contractors, what the Bombay High Court said about recovery, and what you may cut from an attendant’s wage.',
+    q: 'Who pays for missing railway linen?',
+    answer: 'Today usually <b>the contractor</b>: the railway takes the cost out of the bill, at the rate <b>your own tender paper</b> names. Parliament has now passed a <b>₹2,000 penalty for the passenger</b> who takes an item, but the Bill says nothing about contractors, so do not expect your recovery to stop. What protects you is a count at every change of hands, and a clause you read before you quoted.',
+    sections: [
+      ['What Parliament passed', `<table class="tbl"><thead><tr><th>Question</th><th>What the Bill says</th></tr></thead><tbody>
+        <tr><td>Who is fined?</td><td data-label="The Bill">A passenger who “takes away any item supplied by the railway administration for the use of passengers”</td></tr>
+        <tr><td>How much?</td><td data-label="The Bill">₹2,000</td></tr>
+        <tr><td>And who does not pay it?</td><td data-label="The Bill">Goes to court: 24 hours in prison, or a fine of up to ₹10,000</td></tr>
+        <tr><td>Where does it stand?</td><td data-label="The Bill">Clause 8, new sub-sections (3) and (4) in section 145 of the Railways Act, 1989</td></tr>
+        <tr><td>From when?</td><td data-label="The Bill">From a date the government will notify. We found no date yet on 30 December 2026</td></tr>
+        <tr><td>Does the money come to the contractor?</td><td data-label="The Bill">It does not say so. The word “contractor” is not in the Bill</td></tr></tbody></table>
+        <p>Sources: ${out('https://prsindia.org/files/bills_acts/bills_parliament/2026/Railways_(Amendment)_Bill_2026.pdf', 'the Railways (Amendment) Bill, 2026, as introduced')} and ${out('https://prsindia.org/billtrack/the-railways-amendment-bill-2026', 'PRS')}, which lists it as passed by the Rajya Sabha on 28 December and by the Lok Sabha on 29 December 2026.</p>`],
+      ['How much goes missing', `<p>An investigation by the Indian Express, built on answers from 54 railway divisions, counted <b>at least 1.27 crore bedroll items</b> gone from AC coaches between January 2022 and May 2026, and a loss of about <b>₹104.51 crore</b> to contractors (${out('https://kashmirreader.com/2026/12/27/railway-bill-to-slap-rs-2000-fine-after-1-27-crore-bedsheets-towels-blankets-pillows-stolen-from-trains/', 'as reported on 27 December 2026')}). Face towels go first, then bedsheets (${out('https://madhyamamonline.com/india/linen-theft-on-indian-railways-ac-coaches-crosses-127-crore-contractors-bear-104-cr-loss-1536791', 'July 2026')}).</p>`],
+      ['The court case every linen contractor should know', `<p>A laundry contractor of Central Railway in Mumbai was charged the price of <b>new</b> linen for lost pieces. It pointed to the Railway Board’s circular of 1 September 2015, which is milder: 100% of the last purchase price in the first half of an item’s life, 50% in the second half, 75% if nobody knows its age. The arbitrators agreed with the contractor.</p>
+        <p>On 21 November 2025 the <b>Bombay High Court took that part away again</b>. The contract said “cost of new items”, and once a contractor has agreed to that, a circular outside the contract does not help. In the same judgment the contractor <b>kept</b> what its contract did say: penalties in a bill may not go above 10% of that bill. (${out('https://indiankanoon.org/doc/8347429/', 'Central Railway against its laundry contractor, Commercial Arbitration Petition 454 of 2024')}. We did not find out whether there was an appeal.)</p>
+        <p><b>The lesson: what counts is the paper you sign, in both directions.</b></p>`],
+      ['Four things to look for before you quote', `<ol style="padding-left:22px;display:grid;gap:10px;color:var(--ink2)">
+        <li><b>The rate for a lost piece.</b> Search the paper for “new items”, “prevailing rate”, “last purchase rate”, “codal life”. Cost of new is the dearest answer.</li>
+        <li><b>Who decides that it is your fault.</b> In the case above the railway’s own decision was “final and binding”.</li>
+        <li><b>A ceiling on penalties</b>, such as 10% of the bill, and whether lost linen counts under it.</li>
+        <li><b>The records it wants from you.</b> That contract asked for computerised records of linen at each stage of work.</li></ol>
+        <p>If a point is unclear, ask in writing before the last date. After you sign, it is part of the price. How to go through the rest of the paper: <a class="link" href="/how-to-apply-railway-tender.html">how to read a railway tender</a>.</p>`],
+      ['A count at every change of hands', `<ul class="ticks">
+        <li><b>Laundry to depot, depot to coach, attendant to attendant, coach to depot.</b> Pieces, not packets, by item.</li>
+        <li><b>Two names and a time on each count</b>, one of them the railway’s where the paper allows it.</li>
+        <li><b>Which attendant, which train, from when to when.</b> Without this nobody can say where a piece was lost.</li>
+        <li><b>A short report the same day</b>, not at the end of the month when the bill is cut.</li></ul>`],
+      ['May you cut it from the attendant’s wage?', `<p>Only within limits. The Code on Wages allows a deduction for loss of goods “expressly entrusted” to a worker for custody, and only where the loss comes directly from that worker’s neglect or default (${out('https://www.advocatekhoj.com/library/bareacts/codeonwages/18.php', 'section 18')}). It may not be more than the loss, the worker must first get a chance to answer, and it goes into a register (${out('https://www.advocatekhoj.com/library/bareacts/codeonwages/21.php', 'section 21')}). All deductions of a wage period together stop at half the wage. Dividing the month’s loss over the whole crew does not meet that.</p><p class="muted">This is our reading as a software maker, not legal advice. For a dispute take your contract to a lawyer.</p>`],
+      ['Where Munimo helps, and where not', `<p>Munimo Workforce proves <b>who was on duty on which train, from when to when</b>, by face and GPS, also with no signal. That is the third line of the count above, and it stands ready on the day of the bill. <b>It does not count linen today.</b> If you want the count at each handover in the same app, tell us how you do it now and we look at it together. <a class="link" href="/railway-obhs-attendance.html">Attendance for OBHS and bedroll staff</a>.</p>`],
+    ],
+    faqs: [
+      ['Is the ₹2,000 fine already in force?', 'On 30 December 2026 we found no date for it. Both Houses have passed the Bill, and it says that it starts on a date the central government will notify.'],
+      ['Will the railway stop recovering lost linen from contractors?', 'Nothing in the Bill says so. The recovery stands in your contract, and the Bill does not touch it.'],
+      ['Is recovery 75% or 100%?', 'It depends on your contract. The Railway Board’s 2015 circular has 100%, 50% and 75%, but the Bombay High Court held in November 2025 that a contract which says “cost of new items” goes before the circular.'],
+      ['Can an attendant fine a passenger?', 'The Bill does not give an attendant that power. Report it to the train staff or the RPF, with coach, berth and time.'],
+      ['Which linen tenders are open now?', 'They are on our list with value, deposit and last date: <a class="link" href="/bedroll-linen-tenders.html">bedroll and linen tenders</a>.'],
+    ],
+    related: [['bedroll-linen-tenders.html', 'Bedroll and linen tenders open now'], ['railway-obhs-attendance.html', 'Attendance for OBHS & bedroll staff'], ['how-to-apply-railway-tender.html', 'How to read a railway tender, and apply'], ['shramik-kalyan-portal.html', 'The Shramik Kalyan portal, month by month']],
   }),
   guide({
     path: 'hrms-for-contractors.html', since: '2026-12-30',
