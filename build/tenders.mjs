@@ -265,7 +265,7 @@ const OWN = { 'GEM/2026/B/8387667': 'Laundry', 'M-41-OPML-L-UL-HTE-97': 'Laundry
 export const nameOf = (t) => OWN[t.no] || (/^RLDA/.test(t.no) ? 'Station management' : NAME[t.k]);
 const placeOf = (t) => t.place.replace(/^Running room /, '');
 const official = (t) => { const p = portal(t);
-  return !p ? ['Rail Land Development Authority', '', `<li>Open the notice below. It names the portal where the authority takes offers for this one.</li><li>Look there for <b>${esc(t.no)}</b>.</li>`]
+  return !p ? ['Rail Land Development Authority', '', `<li>Open the notice with the button above. It names the portal where the authority takes offers for this one.</li><li>Look there for <b>${esc(t.no)}</b>.</li>`]
     : p[0] === 'GeM' ? ['GeM', p[1], `<li>Copy the number: <b>${esc(t.no)}</b></li><li>Open <a class="link" href="${p[1]}" target="_blank" rel="noopener">the bids page of GeM</a> and put the number into its search box.</li><li>Press the bid number. The paper opens as a PDF. To send an offer you need a GeM seller account.</li>`]
     : ['IREPS', p[1], `<li>Copy the number: <b>${esc(t.no)}</b></li><li>Open <a class="link" href="${p[1]}" target="_blank" rel="noopener">IREPS</a>, then Quick Links, Search E-Tenders.</li><li>Without an account it asks for your mobile number and a one-time code. The code comes from the railway’s own phone app, Aapoorti, and works the whole day (<a class="link" href="https://www.ireps.gov.in/eps/guestLogin.do" target="_blank" rel="noopener">guest page of IREPS</a>).</li><li>Search for the number, open the tender and take the document and every correction.</li>`]; };
 const WARN = {
@@ -295,7 +295,7 @@ const SELL = {
   running: ['Day and night, nobody missing at the door.', 'Two shifts meet and the register shows both, by face and place. Relievers, wages, EPF and ESI come from the same record.'],
 };
 const tenderPage = (t) => { const [kindPath, kind, , im] = KINDS[t.k], nm = nameOf(t), pl = placeOf(t), path = pageOf(t), [where, url, steps] = official(t), last = day(t.close);
-  const like = TENDERS.filter((x) => x !== t && (x.k === t.k || x.state === t.state)).sort((a, b) => (b.k === t.k) - (a.k === t.k) || (b.state === t.state) - (a.state === t.state) || (a.close < b.close ? -1 : 1)).slice(0, 10);
+  const like = TENDERS.filter((x) => x !== t && (x.k === t.k || x.state === t.state)).sort((a, b) => (nameOf(b) === nm) - (nameOf(a) === nm) || (b.k === t.k) - (a.k === t.k) || (b.state === t.state) - (a.state === t.state) || (a.close < b.close ? -1 : 1)).slice(0, 10);
   const h = `${nm} tender, ${pl}`, desc = `Value ${money(t.v)}, EMD ${money(t.e)}, last date ${last}: tender ${t.no} of ${t.by} at ${pl}, ${t.state}. The way to the official paper, and what to check in it.`;
   const sums = [['Value in the notice', money(t.v)], ...(t.v ? [['Without GST, if the 18% is inside', money(t.v / 1.18)]] : []), ...(t.v && t.m ? [[`A month, over ${years(t.m)}`, money(t.v / t.m)], ['A day, every day of it', money(t.v / (t.m * 365 / 12))]] : []), ['Deposit (EMD)', money(t.e)],
     ...(t.k === 'obhs' ? [['One similar work of 35%, by the 2016 rules', money(t.v * 0.35)], ['Receipts of 150% in the same years', money(t.v * 1.5)]] : [])];
