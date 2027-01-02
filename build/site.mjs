@@ -67,7 +67,7 @@ export function graph({ title, desc, path, schema, crumbs: up = [], lang = 'en-I
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.domain + '/' }];
   for (const [p, n] of [...up, ...(path === 'index.html' ? [] : [[path, title.split(' — ')[0]]])]) crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: n, item: urlOf(p) });
   return { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': ORG_ID, name: SITE.legal, alternateName: 'Munimo', url: SITE.domain + '/', logo: SITE.domain + '/assets/munimo-logo.svg',
+    { '@type': 'Organization', '@id': ORG_ID, name: SITE.legal, alternateName: 'Munimo', url: SITE.domain + '/', logo: SITE.domain + '/assets/social/munimo-logo.jpg',
       email: SITE.email, telephone: SITE.tel, foundingLocation: 'Noida, India', areaServed: 'IN',
       address: { '@type': 'PostalAddress', streetAddress: 'Jaypee Aman, Sector 151', addressLocality: 'Noida', addressRegion: 'Uttar Pradesh', postalCode: '201310', addressCountry: 'IN' },
       contactPoint: [{ '@type': 'ContactPoint', telephone: SITE.tel, contactType: 'sales', areaServed: 'IN', availableLanguage: ['en', 'hi'] }],
