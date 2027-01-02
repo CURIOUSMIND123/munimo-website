@@ -113,11 +113,11 @@ const newsBand = `<section class="sec chap mist"><div class="wrap">
 </div></section>`;
 /* ═══ HOME ═════════════════════════════════════════════════════════════ */
 const home = {
-  meta: { path: 'index.html', js: 'stage.js', title: 'Munimo: attendance, AI, cash book and ERP for field teams in India',
-    desc: 'See every worker on duty on one screen. Face and GPS attendance with payroll, an AI that answers from your own records, a cash book and a contractor ERP. From ₹55 a worker a month.', schema: [WF_APP, AI_APP, KH_APP, CP_APP, HAND_APP, faqLd(HOME_FAQ)] },
+  meta: { path: 'index.html', js: 'stage.js', title: 'Attendance app for railway and labour contractors: Munimo',
+    desc: 'For contractors in India: face and GPS attendance at every site and train, wages with EPF and ESI, a cash book and GST bills. From ₹55 a worker a month.', schema: [WF_APP, AI_APP, KH_APP, CP_APP, HAND_APP, faqLd(HOME_FAQ)] },
   body: `
 ${opener(`<h1>Every worker on duty, on one screen.</h1>
-    <p class="lead">Munimo is the software behind field contracts. Attendance proven by face and place, payroll, a cash book, GST bills, and an AI that answers from your own records.</p>
+    <p class="lead">Munimo is the attendance and payroll app for railway and labour contractors in India. Every duty is proven by face and place. With a cash book, GST bills, and an AI that answers from your own records.</p>
     <div class="acts"><a class="btn btn-p btn-lg" href="/contact.html">Book a demo</a><a class="btn btn-s btn-lg" href="https://live.munimo.online/">Try the live demo</a></div>`)}
 
 <nav class="five" aria-label="Five products, five questions">${PRODUCTS.map(([, n, c, q], i) => `<a class="${c}" href="#${['workforce', 'ai', 'khata', 'constructpro', 'hand'][i]}">${SIGNS[i]}<q>${q}</q><span><b>${n}</b> ${['attendance and payroll', 'answers from your records', 'the cash book', 'bills, GST, site profit', 'early access'][i]}</span></a>`).join('')}</nav>
@@ -592,4 +592,6 @@ ${cta('What should we build next?', 'Show us your duty on a 20-minute call, and 
 };
 
 export const PAGES = [home, wf, ai, khata, erp, hand, labs, news, pricing, custom, clients, contact, hello];
-export const REDIRECTS = { 'ownership.html': 'pricing.html', 'ai.html': 'munimo-ai.html', 'software.html': '', 'engines.html': 'custom-software.html', 'legacy-vs-custom.html': 'custom-software.html', 'clinic-erp.html': 'custom-software.html', 'school-erp.html': 'custom-software.html', 'mobile-app.html': 'workforce.html' };
+export const REDIRECTS = { 'ownership.html': 'pricing.html', 'ai.html': 'munimo-ai.html', 'software.html': '', 'engines.html': 'custom-software.html', 'legacy-vs-custom.html': 'custom-software.html', 'clinic-erp.html': 'custom-software.html', 'school-erp.html': 'custom-software.html', 'mobile-app.html': 'workforce.html',
+  /* public from 12 July to 3 Aug 2026, then "page not found" */
+  'about.html': 'clients.html', 'start.html': 'contact.html', 'khata.html': 'cash-book.html', 'lite.html': 'cash-book.html', 'constructpro.html': 'full-erp.html', 'schools.html': 'custom-software.html', 'custom.html': 'custom-software.html' };
